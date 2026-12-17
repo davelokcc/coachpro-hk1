@@ -6,40 +6,40 @@
   <title>CoachPro HK｜自由身教練收入與堂數管家</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --success: #059669;
-      --warning: #d97706;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262626;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.14);
+      --success: #10b981;
+      --warning: #f59e0b;
       --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 
-      /* 五色分區色系 */
-      --sec-10-bg: #eff6ff;
-      --sec-10-border: #bfdbfe;
-      --sec-10-title: #1d4ed8;
+      /* 五色分區色系（純黑底色・較透明） */
+      --sec-10-bg: rgba(37, 99, 235, 0.12);
+      --sec-10-border: rgba(59, 130, 246, 0.28);
+      --sec-10-title: #93c5fd;
 
-      --sec-5-bg: #ecfdf5;
-      --sec-5-border: #a7f3d0;
-      --sec-5-title: #047857;
+      --sec-5-bg: rgba(16, 185, 129, 0.12);
+      --sec-5-border: rgba(16, 185, 129, 0.28);
+      --sec-5-title: #6ee7b7;
 
-      --sec-payg-bg: #fff7ed;
-      --sec-payg-border: #fed7aa;
-      --sec-payg-title: #c2410c;
+      --sec-payg-bg: rgba(249, 115, 22, 0.12);
+      --sec-payg-border: rgba(249, 115, 22, 0.28);
+      --sec-payg-title: #fdba74;
 
-      --sec-once-bg: #faf5ff;
-      --sec-once-border: #e9d5ff;
-      --sec-once-title: #7e22ce;
+      --sec-once-bg: rgba(168, 85, 247, 0.12);
+      --sec-once-border: rgba(168, 85, 247, 0.28);
+      --sec-once-title: #d8b4fe;
 
-      --sec-grp-bg: #eef2ff;
-      --sec-grp-border: #c7d2fe;
-      --sec-grp-title: #4338ca;
+      --sec-grp-bg: rgba(99, 102, 241, 0.14);
+      --sec-grp-border: rgba(99, 102, 241, 0.28);
+      --sec-grp-title: #a5b4fc;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,12 +59,11 @@
 
     /* 頂部導航列 */
     header {
-      background: var(--surface);
+      background: #050505;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
     }
     .nav-inner {
       max-width: 1260px;
@@ -82,7 +81,6 @@
       background: linear-gradient(135deg, #2563eb, #4f46e5);
       color: #fff; font-weight: 800; font-size: 1.05rem;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(37,99,235,0.3);
     }
     .brand-title { font-size: 1.12rem; font-weight: 800; color: var(--text); }
     .brand-sub { font-size: 0.78rem; color: var(--muted); }
@@ -91,25 +89,25 @@
     .btn {
       padding: 7px 12px; font-weight: 600; font-size: 0.84rem;
       display: inline-flex; align-items: center; gap: 4px;
-      background: #f1f5f9; color: var(--text); border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border);
     }
-    .btn:hover { background: #e2e8f0; }
-    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
-    .btn-success:hover { opacity: 0.92; }
-    .btn-warning { background: #f59e0b; color: #fff; border-color: #f59e0b; }
-    .btn-warning:hover { opacity: 0.92; }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
-    .btn-danger:hover { background: #fee2e2; }
+    .btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-primary { background: rgba(59, 130, 246, 0.22); color: #bfdbfe; border-color: rgba(59, 130, 246, 0.4); }
+    .btn-primary:hover { background: rgba(59, 130, 246, 0.32); }
+    .btn-success { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.38); }
+    .btn-success:hover { background: rgba(16, 185, 129, 0.3); }
+    .btn-warning { background: rgba(245, 158, 11, 0.2); color: #fde68a; border-color: rgba(245, 158, 11, 0.38); }
+    .btn-warning:hover { background: rgba(245, 158, 11, 0.3); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+    .btn-danger:hover { background: rgba(220, 38, 38, 0.25); }
     .btn-sm { padding: 4px 8px; font-size: 0.78rem; border-radius: 6px; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* 自訂月份切換器，與導航列按鈕風格完全一致 */
+    /* 自訂月份切換器 */
     .month-switcher {
       display: inline-flex;
       align-items: center;
-      background: #f1f5f9;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
@@ -128,7 +126,7 @@
       align-items: center;
       justify-content: center;
     }
-    .month-switcher button:hover { background: #e2e8f0; }
+    .month-switcher button:hover { background: rgba(255, 255, 255, 0.1); }
     .month-switcher .month-label {
       padding: 0 10px;
       font-size: 0.84rem;
@@ -140,7 +138,7 @@
       height: 100%;
       display: inline-flex;
       align-items: center;
-      background: #fff;
+      background: #0a0a0a;
     }
 
     /* Toast 提示 */
@@ -149,12 +147,13 @@
       display: flex; flex-direction: column; gap: 8px; pointer-events: none;
     }
     .toast {
-      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
-      font-size: 0.88rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      background: #171717; color: #fff; border: 1px solid #333;
+      padding: 10px 16px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600;
       animation: fadeInUp 0.2s ease;
     }
-    .toast.success { background: #059669; }
-    .toast.error { background: #dc2626; }
+    .toast.success { background: rgba(5, 150, 105, 0.9); border-color: #10b981; }
+    .toast.error { background: rgba(220, 38, 38, 0.9); border-color: #f87171; }
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -163,17 +162,17 @@
     /* 通用卡片區塊 */
     .panel {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); box-shadow: var(--shadow);
-      margin-top: 18px; overflow: hidden;
+      border-radius: var(--radius); margin-top: 18px; overflow: hidden;
     }
     .panel-header {
       padding: 14px 18px; display: flex; flex-wrap: wrap;
       align-items: center; justify-content: space-between; gap: 10px;
-      border-bottom: 1px solid var(--border); background: #fff;
+      border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.02);
     }
     .panel-title { font-size: 1.02rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .panel-body { padding: 16px 18px; }
     .hidden { display: none !important; }
+
     /* 儀表板 6 張統計卡 */
     .stats-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
@@ -181,24 +180,23 @@
     }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 16px;
       position: relative; overflow: hidden;
-      cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .stat-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
-      border-color: #93c5fd;
+      border-color: rgba(147, 197, 253, 0.5);
     }
     .stat-card::before {
       content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-      background: var(--primary);
+      background: rgba(59, 130, 246, 0.7);
     }
-    .stat-card.s-pt::before { background: #059669; }
-    .stat-card.s-vb::before { background: #f59e0b; }
-    .stat-card.s-other::before { background: #7c3aed; }
-    .stat-card.s-cash::before { background: #0ea5e9; }
-    .stat-card.s-year::before { background: #ec4899; }
+    .stat-card.s-pt::before { background: rgba(16, 185, 129, 0.7); }
+    .stat-card.s-vb::before { background: rgba(245, 158, 11, 0.7); }
+    .stat-card.s-other::before { background: rgba(168, 85, 247, 0.7); }
+    .stat-card.s-cash::before { background: rgba(14, 165, 233, 0.7); }
+    .stat-card.s-year::before { background: rgba(236, 72, 153, 0.7); }
     .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
     .stat-value { font-size: 1.55rem; font-weight: 800; margin-top: 4px; color: var(--text); }
     .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
@@ -215,29 +213,29 @@
       color: var(--muted); padding: 4px 0;
     }
     .cal-cell {
-      min-height: 82px; border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px; background: #fff; font-size: 0.74rem;
+      min-height: 82px; border: 1px solid #1f1f1f; border-radius: 8px;
+      padding: 6px; background: #070707; font-size: 0.74rem;
       display: flex; flex-direction: column; gap: 3px;
     }
-    .cal-cell.empty { background: #f8fafc; border-color: #f1f5f9; }
-    .cal-cell.today { border-color: var(--primary); background: #eff6ff; }
+    .cal-cell.empty { background: #000000; border-color: #141414; }
+    .cal-cell.today { border-color: var(--primary); background: rgba(37, 99, 235, 0.12); }
     .cal-day-num { font-weight: 700; color: var(--text); font-size: 0.8rem; }
     .cal-tag {
       padding: 2px 5px; border-radius: 4px; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis; font-weight: 600;
       cursor: pointer;
     }
-    .cal-tag:hover { opacity: 0.85; filter: brightness(0.95); }
-    .tag-pt { background: #dbeafe; color: #1e40af; }
-    .tag-group { background: #e0e7ff; color: #3730a3; }
-    .tag-volleyball { background: #fef3c7; color: #92400e; }
-    .tag-other { background: #f3e8ff; color: #6b21a8; }
+    .cal-tag:hover { opacity: 0.85; }
+    .tag-pt { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+    .tag-group { background: rgba(99, 102, 241, 0.16); color: #c7d2fe; }
+    .tag-volleyball { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .tag-other { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
     .cal-more-btn {
-      font-size: 0.7rem; color: var(--primary); background: #eff6ff;
-      border: 1px solid #bfdbfe; border-radius: 4px; padding: 2px 4px;
+      font-size: 0.7rem; color: #93c5fd; background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 4px; padding: 2px 4px;
       text-align: center; font-weight: 700; cursor: pointer; width: 100%;
     }
-    .cal-more-btn:hover { background: #dbeafe; }
+    .cal-more-btn:hover { background: rgba(59, 130, 246, 0.22); }
 
     /* PT 五色分區 */
     .section-box {
@@ -265,25 +263,25 @@
       gap: 12px;
     }
     .stu-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 10px;
-      padding: 13px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      background: rgba(10, 10, 10, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px; padding: 13px;
       display: flex; flex-direction: column; gap: 8px;
     }
     .stu-card.alert-dashed {
-      border: 2px dashed #dc2626 !important;
-      background: #fffafa;
+      border: 2px dashed rgba(248, 113, 113, 0.7) !important;
+      background: rgba(127, 29, 29, 0.14);
     }
     .stu-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-    .stu-name { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .stu-name { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; color: #fff; }
     .badge {
       display: inline-block; padding: 2px 7px; border-radius: 999px;
       font-size: 0.72rem; font-weight: 700;
     }
-    .badge-red { background: #fee2e2; color: #b91c1c; }
-    .badge-green { background: #dcfce7; color: #166534; }
-    .badge-blue { background: #dbeafe; color: #1e40af; }
-    .badge-amber { background: #fef3c7; color: #92400e; }
-    .badge-purple { background: #f3e8ff; color: #6b21a8; }
+    .badge-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .badge-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .badge-blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .badge-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
 
     .stu-meta { font-size: 0.83rem; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
     .stu-meta strong { color: var(--text); }
@@ -293,84 +291,87 @@
       background: transparent; border: none; padding: 2px 4px;
       font-size: 0.85rem; border-radius: 4px; color: var(--muted);
     }
-    .icon-btn:hover { background: #e2e8f0; color: var(--text); }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
 
     /* 學校排球表格 */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #1f1f1f; text-align: left; }
+    th { background: rgba(255, 255, 255, 0.04); font-weight: 700; color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
     td.center, th.center { text-align: center; }
     td.right, th.right { text-align: right; }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #f8fafc; }
+    tr:hover td { background: rgba(255, 255, 255, 0.03); }
 
-    /* 上課日子表列：不同期數套票／收費形式底色 */
-    tr.hist-cycle-1 td { background: #eff6ff; } /* 第1期：淺藍 */
-    tr.hist-cycle-1:hover td { background: #dbeafe; }
-    tr.hist-cycle-2 td { background: #ecfdf5; } /* 第2期：淺綠 */
-    tr.hist-cycle-2:hover td { background: #d1fae5; }
-    tr.hist-cycle-3 td { background: #fff7ed; } /* 第3期：淺橙 */
-    tr.hist-cycle-3:hover td { background: #ffedd5; }
-    tr.hist-cycle-4 td { background: #faf5ff; } /* 第4期或其他期數：淺紫 */
-    tr.hist-cycle-4:hover td { background: #f3e8ff; }
-    tr.hist-renew td { background: #fef9c3; }   /* Renew / 結清加堂：淺黃 */
-    tr.hist-renew:hover td { background: #fef08a; }
-    tr.hist-single td { background: #f1f5f9; }  /* 單堂 / 逐堂：淺灰 */
-    tr.hist-single:hover td { background: #e2e8f0; }
+    /* 上課日子表列：不同期數套票（較透明深色版） */
+    tr.hist-cycle-1 td { background: rgba(59, 130, 246, 0.1); }
+    tr.hist-cycle-1:hover td { background: rgba(59, 130, 246, 0.16); }
+    tr.hist-cycle-2 td { background: rgba(16, 185, 129, 0.1); }
+    tr.hist-cycle-2:hover td { background: rgba(16, 185, 129, 0.16); }
+    tr.hist-cycle-3 td { background: rgba(249, 115, 22, 0.1); }
+    tr.hist-cycle-3:hover td { background: rgba(249, 115, 22, 0.16); }
+    tr.hist-cycle-4 td { background: rgba(168, 85, 247, 0.1); }
+    tr.hist-cycle-4:hover td { background: rgba(168, 85, 247, 0.16); }
+    tr.hist-renew td { background: rgba(234, 179, 8, 0.12); }
+    tr.hist-renew:hover td { background: rgba(234, 179, 8, 0.18); }
+    tr.hist-single td { background: rgba(255, 255, 255, 0.05); }
+    tr.hist-single:hover td { background: rgba(255, 255, 255, 0.09); }
 
     /* 篩選列 */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .input, select.input {
-      padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px;
-      background: #fff; color: var(--text);
+      padding: 7px 10px; border: 1px solid #333; border-radius: 8px;
+      background: #121212; color: var(--text);
     }
-    .input:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
+    .input:focus { outline: 2px solid rgba(59, 130, 246, 0.45); border-color: var(--primary); }
 
     /* 廣東話助手 */
     .assistant-box {
-      background: linear-gradient(135deg, #eff6ff, #eef2ff);
-      border: 1px solid #c7d2fe;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.28);
     }
     .assistant-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .assistant-row input { flex: 1; min-width: 220px; }
     .assistant-hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .hint-chip {
-      background: #fff; border: 1px solid #c7d2fe; color: #3730a3;
+      background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.3); color: #c7d2fe;
       padding: 4px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
     }
-    .hint-chip:hover { background: #e0e7ff; }
+    .hint-chip:hover { background: rgba(99, 102, 241, 0.25); }
     #assistant-reply {
-      margin-top: 10px; font-size: 0.86rem; color: #1e3a8a;
-      background: rgba(255,255,255,0.75); padding: 8px 12px; border-radius: 8px;
-      display: none;
+      margin-top: 10px; font-size: 0.86rem; color: #dbeafe;
+      background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(99, 102, 241, 0.25);
+      padding: 8px 12px; border-radius: 8px; display: none;
     }
 
     /* 自訂 Modal */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
       display: none; align-items: center; justify-content: center;
       z-index: 1000; padding: 16px;
     }
     .modal-overlay.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 480px;
+      background: #0d0d0d; border: 1px solid #2a2a2a;
+      border-radius: 14px; width: 100%; max-width: 480px;
       max-height: 90vh; display: flex; flex-direction: column;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); overflow: hidden;
     }
     .modal.wide { max-width: 680px; }
     .modal-header {
       padding: 14px 18px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      font-weight: 800; font-size: 1rem;
+      font-weight: 800; font-size: 1rem; color: #fff;
     }
     .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .modal-footer {
       padding: 12px 18px; border-top: 1px solid var(--border);
-      display: flex; justify-content: flex-end; gap: 8px; background: #f8fafc;
+      display: flex; justify-content: flex-end; gap: 8px; background: #070707;
     }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
-      /* 手機版儀表板改為 2x3 格仔，並防止文字撐闊爆版 */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    @media (max-width: 768px) {
       .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
@@ -381,93 +382,29 @@
         min-width: 0;
         border-radius: 10px;
       }
-      .stat-label {
-        font-size: 0.7rem;
-        line-height: 1.25;
-        word-break: break-word;
-      }
-      .stat-value {
-        font-size: 1.05rem;
-        margin-top: 3px;
-        word-break: break-all;
-      }
-      .stat-sub {
-        font-size: 0.64rem;
-        line-height: 1.25;
-        margin-top: 2px;
-        word-break: break-word;
-      }
-      .stu-card {
-        padding: 8px 7px;
-        gap: 5px;
-        border-radius: 8px;
-      }
+      .stat-label { font-size: 0.7rem; line-height: 1.25; word-break: break-word; }
+      .stat-value { font-size: 1.05rem; margin-top: 3px; word-break: break-all; }
+      .stat-sub { font-size: 0.64rem; line-height: 1.25; margin-top: 2px; word-break: break-word; }
+      .stu-card { padding: 8px 7px; gap: 5px; border-radius: 8px; }
       .stu-name { font-size: 0.84rem; gap: 2px; }
       .stu-meta { font-size: 0.7rem; line-height: 1.3; }
       .badge { padding: 1px 5px; font-size: 0.62rem; }
       .stu-actions { gap: 3px; }
-      .stu-actions .btn-sm {
-        padding: 3px 5px;
-        font-size: 0.66rem;
-        border-radius: 5px;
-      }
+      .stu-actions .btn-sm { padding: 3px 5px; font-size: 0.66rem; border-radius: 5px; }
       .icon-btn { font-size: 0.75rem; padding: 1px 2px; }
-
-      /* 手機版月曆完整顯示 7 欄（唔使左右拉） */
       .cal-grid { gap: 2px; margin-top: 4px; }
       .cal-head { font-size: 0.68rem; padding: 2px 0; }
-      .cal-cell {
-        min-height: 46px;
-        padding: 2px;
-        border-radius: 5px;
-        gap: 2px;
-        font-size: 0.58rem;
-      }
+      .cal-cell { min-height: 46px; padding: 2px; border-radius: 5px; gap: 2px; font-size: 0.58rem; }
       .cal-day-num { font-size: 0.64rem; line-height: 1.1; }
-      .cal-tag {
-        padding: 1px 2px;
-        font-size: 0.54rem;
-        line-height: 1.15;
-        border-radius: 3px;
-      }
-      .cal-more-btn {
-        font-size: 0.52rem;
-        padding: 1px;
-        border-radius: 3px;
-      }
-
-      /* 手機版明細視窗（#modal-history）與表格縮小優化 */
-      #modal-history .modal {
-        width: 96%;
-        max-height: 88vh;
-        border-radius: 10px;
-      }
-      #modal-history .modal-header {
-        padding: 10px 12px;
-        font-size: 0.88rem;
-      }
-      #modal-history .modal-body {
-        padding: 8px 6px;
-        gap: 6px;
-      }
-      #modal-history table {
-        font-size: 0.72rem;
-      }
-      #modal-history th,
-      #modal-history td {
-        padding: 6px 4px;
-        line-height: 1.3;
-      }
-      #modal-history th {
-        font-size: 0.68rem;
-      }
-      #modal-history .btn-sm {
-        padding: 2px 5px;
-        font-size: 0.64rem;
-        border-radius: 4px;
-        margin: 1px 0;
-      }
-
+      .cal-tag { padding: 1px 2px; font-size: 0.54rem; line-height: 1.15; border-radius: 3px; }
+      .cal-more-btn { font-size: 0.52rem; padding: 1px; border-radius: 3px; }
+      #modal-history .modal { width: 96%; max-height: 88vh; border-radius: 10px; }
+      #modal-history .modal-header { padding: 10px 12px; font-size: 0.88rem; }
+      #modal-history .modal-body { padding: 8px 6px; gap: 6px; }
+      #modal-history table { font-size: 0.72rem; }
+      #modal-history th, #modal-history td { padding: 6px 4px; line-height: 1.3; }
+      #modal-history th { font-size: 0.68rem; }
+      #modal-history .btn-sm { padding: 2px 5px; font-size: 0.64rem; border-radius: 4px; margin: 1px 0; }
       .form-row { grid-template-columns: 1fr; }
       .nav-actions { width: 100%; }
     }
@@ -488,9 +425,9 @@
       <div class="nav-actions">
         <button class="btn" id="btn-undo" onclick="undoAction()" disabled title="復原上一步">↩️ 復原</button>
         <button class="btn btn-primary" onclick="openStudentModal()">+ 新增學生</button>
-        <button class="btn" style="background:#4f46e5;color:#fff;border-color:#4f46e5;" onclick="openAddGroupMemberModal()">+ 新增小組班學生</button>
+        <button class="btn" style="background:rgba(79,70,229,0.22);color:#c7d2fe;border-color:rgba(99,102,241,0.4);" onclick="openAddGroupMemberModal()">+ 新增小組班學生</button>
         <button class="btn btn-warning" onclick="openVolleyballModal()">+ 學校排球入帳</button>
-        <button class="btn" style="background:#7c3aed;color:#fff;border-color:#7c3aed;" onclick="openOtherIncomeModal()">+ 其他收入</button>
+        <button class="btn" style="background:rgba(124,58,237,0.22);color:#ddd6fe;border-color:rgba(168,85,247,0.4);" onclick="openOtherIncomeModal()">+ 其他收入</button>
         <div class="month-switcher" title="切換年份／月份">
           <button type="button" onclick="shiftMonth(-1)" aria-label="上個月">◀</button>
           <span class="month-label" id="month-display"></span>
@@ -502,7 +439,7 @@
   </header>
 
   <div class="container">
-    <!-- 儀表板 4 張統計卡 -->
+    <!-- 儀表板 6 張統計卡 -->
     <div class="stats-grid" id="dashboard-stats"></div>
 
     <!-- 每月上堂月曆總覽 -->
@@ -597,8 +534,8 @@
 
     <!-- 廣東話教練助手（置底） -->
     <div class="panel assistant-box">
-      <div class="panel-header" style="background:transparent;border-bottom-color:#c7d2fe;">
-        <div class="panel-title" style="color:#3730a3;">🗣️ 廣東話教練助手（快捷入帳／打卡）</div>
+      <div class="panel-header" style="background:transparent;border-bottom-color:rgba(99,102,241,0.25);">
+        <div class="panel-title" style="color:#a5b4fc;">🗣️ 廣東話教練助手（快捷入帳／打卡）</div>
       </div>
       <div class="panel-body">
         <div class="assistant-row">
@@ -617,8 +554,8 @@
     </div>
 
     <!-- 頁面最底：備份與匯出按鈕 -->
-    <div style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);">
-      <button class="btn" style="background:#0ea5e9;color:#fff;border-color:#0ea5e9;" onclick="openCloudModal()">☁️ 雲端同步</button>
+    <div style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
+      <button class="btn" style="background:rgba(14,165,233,0.2);color:#bae6fd;border-color:rgba(14,165,233,0.4);" onclick="openCloudModal()">☁️ 雲端同步</button>
       <button class="btn" onclick="exportJSON()">📤 備份 JSON</button>
       <button class="btn" onclick="document.getElementById('import-json-input').click()">📥 還原 JSON</button>
       <input type="file" id="import-json-input" accept=".json" style="display:none;" onchange="importJSON(event)">
@@ -678,7 +615,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: 學校排球入帳 -->
+  <!-- Modal 2: 學校排球入帳（DD / MM / YYYY 獨立三格） -->
   <div class="modal-overlay" id="modal-volleyball">
     <div class="modal">
       <div class="modal-header">
@@ -701,8 +638,14 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>日期</label>
-            <input type="text" id="vb-date" class="input" maxlength="10" oninput="formatDateInput(this)">
+            <label>日期 (日 / 月 / 年，可單獨修改)</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" id="vb-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
+              <span style="color:var(--muted);font-weight:700;">/</span>
+              <input type="number" id="vb-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
+              <span style="color:var(--muted);font-weight:700;">/</span>
+              <input type="number" id="vb-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            </div>
           </div>
           <div class="form-group">
             <label>總金額 (HK$，直接輸入總數)</label>
@@ -814,7 +757,7 @@
     </div>
   </div>
 
-  <!-- Modal 5: 📋 上課日子表列修改 -->
+  <!-- Modal 5: 上課日子表列修改 -->
   <div class="modal-overlay" id="modal-history">
     <div class="modal wide">
       <div class="modal-header">
@@ -844,7 +787,7 @@
     </div>
   </div>
 
-  <!-- Modal 6: 自訂改名 / 新增學校 Modal -->
+  <!-- Modal 6: 自訂改名 / 新增學校 -->
   <div class="modal-overlay" id="modal-rename">
     <div class="modal">
       <div class="modal-header">
@@ -864,7 +807,7 @@
     </div>
   </div>
 
-  <!-- Modal 7: 自訂確認對話框（取代 confirm） -->
+  <!-- Modal 7: 自訂確認對話框 -->
   <div class="modal-overlay" id="modal-confirm">
     <div class="modal">
       <div class="modal-header">
@@ -964,7 +907,7 @@
       </div>
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('modal-group-member')">取消</button>
-        <button class="btn btn-primary" style="background:#4f46e5;border-color:#4f46e5;" onclick="saveGroupMember()">儲存</button>
+        <button class="btn btn-primary" onclick="saveGroupMember()">儲存</button>
       </div>
     </div>
   </div>
@@ -998,219 +941,102 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. 初始資料與狀態管理
-    // =========================================================================
     const STORAGE_KEY = 'CoachProHK_State_v16';
 
-const INITIAL_STUDENTS = [
-  // --- 10 堂套票 ---
-  { id: 'stu-jason', name: 'Jason', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 2, completedInCycle: 8, note: '第2期已上8堂' },
-  { id: 'stu-douglas', name: 'Douglas', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 7, completedInCycle: 3, note: '第2期已上3堂' },
-  { id: 'stu-kit', name: 'Kit', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 8, completedInCycle: 2, note: '第1期已上2堂' },
-  { id: 'stu-hiu', name: 'Hiu', billingType: 'package', rate: 800, totalSessions: 10, remainingSessions: 0, completedInCycle: 10, note: '第2期已完・待Renew' },
-  { id: 'stu-koey', name: 'Koey', billingType: 'package', rate: 900, totalSessions: 10, remainingSessions: 0, completedInCycle: 10, note: '第3期已完・待Renew' },
-  { id: 'stu-daitsz', name: 'Daitsz', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 8, completedInCycle: 2, note: '第1期已上2堂' },
-  { id: 'stu-sheldon', name: 'Sheldon', billingType: 'package', rate: 800, totalSessions: 10, remainingSessions: 2, completedInCycle: 8, note: '第2期已上8堂' },
-  { id: 'stu-yannis', name: 'Yannis', billingType: 'package', rate: 900, totalSessions: 10, remainingSessions: 6, completedInCycle: 4, note: '第1期已上4堂' },
-  { id: 'stu-tyler', name: 'Tyler', billingType: 'package', rate: 800, totalSessions: 10, remainingSessions: 1, completedInCycle: 9, note: '第2期已上9堂・剩1堂' },
+    const INITIAL_STUDENTS = [
+      { id: 'stu-jason', name: 'Jason', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 2, completedInCycle: 8, note: '第2期已上8堂' },
+      { id: 'stu-douglas', name: 'Douglas', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 7, completedInCycle: 3, note: '第2期已上3堂' },
+      { id: 'stu-kit', name: 'Kit', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 8, completedInCycle: 2, note: '第1期已上2堂' },
+      { id: 'stu-hiu', name: 'Hiu', billingType: 'package', rate: 800, totalSessions: 10, remainingSessions: 0, completedInCycle: 10, note: '第2期已完・待Renew' },
+      { id: 'stu-koey', name: 'Koey', billingType: 'package', rate: 900, totalSessions: 10, remainingSessions: 0, completedInCycle: 10, note: '第3期已完・待Renew' },
+      { id: 'stu-daitsz', name: 'Daitsz', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 8, completedInCycle: 2, note: '第1期已上2堂' },
+      { id: 'stu-sheldon', name: 'Sheldon', billingType: 'package', rate: 800, totalSessions: 10, remainingSessions: 2, completedInCycle: 8, note: '第2期已上8堂' },
+      { id: 'stu-yannis', name: 'Yannis', billingType: 'package', rate: 900, totalSessions: 10, remainingSessions: 6, completedInCycle: 4, note: '第1期已上4堂' },
+      { id: 'stu-tyler', name: 'Tyler', billingType: 'package', rate: 800, totalSessions: 10, remainingSessions: 1, completedInCycle: 9, note: '第2期已上9堂・剩1堂' },
+      { id: 'stu-choco', name: 'Choco', billingType: 'package', rate: 300, totalSessions: 5, remainingSessions: 3, completedInCycle: 2, note: '第2期已上2堂・剩3堂' },
+      { id: 'stu-taku', name: 'Taku', billingType: 'package', rate: 500, totalSessions: 5, remainingSessions: 3, completedInCycle: 2, note: '第2期已上2堂・剩3堂' },
+      { id: 'stu-crystal', name: 'Crystal', billingType: 'pay_as_you_go', rate: 600, totalSessions: 0, remainingSessions: 0, completedInCycle: 0, note: '單堂收費' },
+      { id: 'stu-iscac', name: 'Iscac', billingType: 'pay_as_you_go', rate: 600, totalSessions: 0, remainingSessions: 0, completedInCycle: 0, note: '單堂收費' },
+      { id: 'stu-yin-aus', name: 'Yin (AUS)', billingType: 'pay_as_you_go', rate: 900, totalSessions: 0, remainingSessions: 0, completedInCycle: 0, note: '單堂收費' }
+    ];
 
-  // --- 5 堂套票 ---
-  { id: 'stu-choco', name: 'Choco', billingType: 'package', rate: 300, totalSessions: 5, remainingSessions: 3, completedInCycle: 2, note: '第2期已上2堂・剩3堂' },
-  { id: 'stu-taku', name: 'Taku', billingType: 'package', rate: 500, totalSessions: 5, remainingSessions: 3, completedInCycle: 2, note: '第2期已上2堂・剩3堂' },
-
-  // --- 單堂 / 逐堂 ---
-  { id: 'stu-crystal', name: 'Crystal', billingType: 'pay_as_you_go', rate: 600, totalSessions: 0, remainingSessions: 0, completedInCycle: 0, note: '單堂收費' },
-  { id: 'stu-iscac', name: 'Iscac', billingType: 'pay_as_you_go', rate: 600, totalSessions: 0, remainingSessions: 0, completedInCycle: 0, note: '單堂收費' },
-  { id: 'stu-yin-aus', name: 'Yin (AUS)', billingType: 'pay_as_you_go', rate: 900, totalSessions: 0, remainingSessions: 0, completedInCycle: 0, note: '單堂收費' }
-];
-
-const INITIAL_GROUP_MEMBERS = [
-  { id: 'grp-chester', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Chester', attended: 64, totalPackage: 60, rate: 250, note: '超上 4 堂未結清' },
-  { id: 'grp-grace', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Grace', attended: 60, totalPackage: 60, rate: 250, note: '已清 (60/60)' },
-  { id: 'grp-bc', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'BC', attended: 62, totalPackage: 60, rate: 250, note: '超上 2 堂未結清' },
-  { id: 'grp-bebe', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Bebe', attended: 48, totalPackage: 45, rate: 250, note: '超上 3 堂未結清' },
-  { id: 'grp-kiki', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Kiki', attended: 39, totalPackage: 40, rate: 250, note: '剩餘 1 堂' }
-];
+    const INITIAL_GROUP_MEMBERS = [
+      { id: 'grp-chester', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Chester', attended: 64, totalPackage: 60, rate: 250, note: '超上 4 堂未結清' },
+      { id: 'grp-grace', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Grace', attended: 60, totalPackage: 60, rate: 250, note: '已清 (60/60)' },
+      { id: 'grp-bc', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'BC', attended: 62, totalPackage: 60, rate: 250, note: '超上 2 堂未結清' },
+      { id: 'grp-bebe', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Bebe', attended: 48, totalPackage: 45, rate: 250, note: '超上 3 堂未結清' },
+      { id: 'grp-kiki', groupName: '健身小組班', billingMode: 'package', startDate: '2026-05-02', name: 'Kiki', attended: 39, totalPackage: 40, rate: 250, note: '剩餘 1 堂' }
+    ];
 
     const INITIAL_SCHOOLS = ['St.Andrew', 'Bhscmc', '83'];
-    // 將截圖上所有歷史上課日期轉為 App 內部紀錄 (YYYY-MM-DD)
+
     const INITIAL_LOGS = (() => {
       const logs = [];
       let idx = 1;
       const pushPt = (studentId, title, rate, isPkg, note, dates) => {
         dates.forEach(d => {
-          logs.push({
-            id: 'init-pt-' + (idx++),
-            date: d,
-            category: 'pt',
-            studentId,
-            title,
-            note,
-            amount: rate,
-            sessions: 1
-          });
+          logs.push({ id: 'init-pt-' + (idx++), date: d, category: 'pt', studentId, title, note, amount: rate, sessions: 1 });
         });
       };
 
-      // PT 10 堂 / 5 堂套票（按實際上堂日期計入單堂堂費）
-      pushPt('stu-jason', 'Jason', 600, true, '第1期套票', [
-        '2026-05-01','2026-05-17','2026-05-31','2026-06-07','2026-06-14',
-        '2026-06-21','2026-06-28','2026-07-05','2026-07-12','2026-07-19'
-      ]);
-      pushPt('stu-jason', 'Jason', 600, true, '第2期套票', [
-        '2026-08-23','2026-09-06','2026-09-13','2026-09-20','2026-09-27',
-        '2026-10-02','2026-10-06','2026-11-01'
-      ]);
-
-      pushPt('stu-douglas', 'Douglas', 600, true, '第1期套票', [
-        '2025-12-21','2026-01-25','2026-02-14','2026-03-01','2026-04-04',
-        '2026-04-19','2026-05-16','2026-07-12','2026-09-06','2026-09-20'
-      ]);
-      pushPt('stu-douglas', 'Douglas', 600, true, '第2期套票', [
-        '2026-10-11','2026-11-01','2026-11-08'
-      ]);
-
+      pushPt('stu-jason', 'Jason', 600, true, '第1期套票', ['2026-05-01','2026-05-17','2026-05-31','2026-06-07','2026-06-14','2026-06-21','2026-06-28','2026-07-05','2026-07-12','2026-07-19']);
+      pushPt('stu-jason', 'Jason', 600, true, '第2期套票', ['2026-08-23','2026-09-06','2026-09-13','2026-09-20','2026-09-27','2026-10-02','2026-10-06','2026-11-01']);
+      pushPt('stu-douglas', 'Douglas', 600, true, '第1期套票', ['2025-12-21','2026-01-25','2026-02-14','2026-03-01','2026-04-04','2026-04-19','2026-05-16','2026-07-12','2026-09-06','2026-09-20']);
+      pushPt('stu-douglas', 'Douglas', 600, true, '第2期套票', ['2026-10-11','2026-11-01','2026-11-08']);
       pushPt('stu-kit', 'Kit', 600, true, '第1期套票', ['2026-01-23','2026-09-27']);
-
-      pushPt('stu-hiu', 'Hiu', 800, true, '第1期套票', [
-        '2026-05-30','2026-06-05','2026-06-14','2026-06-21','2026-06-28',
-        '2026-07-04','2026-07-10','2026-07-17','2026-08-29','2026-09-11'
-      ]);
-      pushPt('stu-hiu', 'Hiu', 800, true, '第2期套票', [
-        '2026-09-18','2026-09-25','2026-10-04','2026-10-09','2026-10-16',
-        '2026-10-23','2026-11-06','2026-11-13','2026-11-20','2026-11-27'
-      ]);
-
-      pushPt('stu-koey', 'Koey', 900, true, '第1期套票', [
-        '2026-04-04','2026-04-11','2026-04-18','2026-04-25','2026-05-02',
-        '2026-05-09','2026-05-17','2026-05-23','2026-05-30','2026-06-14'
-      ]);
-      pushPt('stu-koey', 'Koey', 900, true, '第2期套票', [
-        '2026-06-20','2026-06-27','2026-07-01','2026-07-04','2026-07-11',
-        '2026-07-18','2026-08-29','2026-09-12','2026-09-19','2026-09-26'
-      ]);
-      pushPt('stu-koey', 'Koey', 900, true, '第3期套票', [
-        '2026-10-03','2026-10-10','2026-10-17','2026-10-24','2026-10-31',
-        '2026-11-07','2026-11-14','2026-11-21','2026-11-28','2026-12-12'
-      ]);
-
+      pushPt('stu-hiu', 'Hiu', 800, true, '第1期套票', ['2026-05-30','2026-06-05','2026-06-14','2026-06-21','2026-06-28','2026-07-04','2026-07-10','2026-07-17','2026-08-29','2026-09-11']);
+      pushPt('stu-hiu', 'Hiu', 800, true, '第2期套票', ['2026-09-18','2026-09-25','2026-10-04','2026-10-09','2026-10-16','2026-10-23','2026-11-06','2026-11-13','2026-11-20','2026-11-27']);
+      pushPt('stu-koey', 'Koey', 900, true, '第1期套票', ['2026-04-04','2026-04-11','2026-04-18','2026-04-25','2026-05-02','2026-05-09','2026-05-17','2026-05-23','2026-05-30','2026-06-14']);
+      pushPt('stu-koey', 'Koey', 900, true, '第2期套票', ['2026-06-20','2026-06-27','2026-07-01','2026-07-04','2026-07-11','2026-07-18','2026-08-29','2026-09-12','2026-09-19','2026-09-26']);
+      pushPt('stu-koey', 'Koey', 900, true, '第3期套票', ['2026-10-03','2026-10-10','2026-10-17','2026-10-24','2026-10-31','2026-11-07','2026-11-14','2026-11-21','2026-11-28','2026-12-12']);
       pushPt('stu-daitsz', 'Daitsz', 600, true, '第1期套票', ['2026-10-02','2026-10-13']);
-
-      // 單堂 / 逐堂
-      pushPt('stu-crystal', 'Crystal', 600, false, '單堂收費', [
-        '2026-06-11','2026-06-17','2026-07-15','2026-07-20','2026-10-02','2026-10-13'
-      ]);
-      pushPt('stu-iscac', 'Iscac', 600, false, '單堂收費', [
-        '2026-06-01','2026-06-12','2026-06-16','2026-06-18','2026-07-09',
-        '2026-07-17','2026-07-21','2026-10-03','2026-10-05','2026-10-13'
-      ]);
+      pushPt('stu-crystal', 'Crystal', 600, false, '單堂收費', ['2026-06-11','2026-06-17','2026-07-15','2026-07-20','2026-10-02','2026-10-13']);
+      pushPt('stu-iscac', 'Iscac', 600, false, '單堂收費', ['2026-06-01','2026-06-12','2026-06-16','2026-06-18','2026-07-09','2026-07-17','2026-07-21','2026-10-03','2026-10-05','2026-10-13']);
       pushPt('stu-yin-aus', 'Yin (AUS)', 900, false, '單堂收費', ['2026-12-04','2026-12-14']);
+      pushPt('stu-sheldon', 'Sheldon', 800, true, '第1期套票', ['2026-06-08','2026-06-12','2026-06-16','2026-06-18','2026-06-22','2026-06-25','2026-06-29','2026-07-02','2026-07-06','2026-08-17']);
+      pushPt('stu-sheldon', 'Sheldon', 800, true, '第2期套票', ['2026-08-26','2026-09-11','2026-09-25','2026-11-02','2026-11-09','2026-11-16','2026-11-23','2026-12-14']);
+      pushPt('stu-yannis', 'Yannis', 900, true, '第1期套票', ['2026-10-28','2026-11-04','2026-11-11','2026-12-02']);
+      pushPt('stu-tyler', 'Tyler', 800, true, '第1期套票', ['2026-06-29','2026-07-05','2026-07-20','2026-07-23','2026-08-16','2026-08-23','2026-08-30','2026-09-06','2026-09-13']);
+      pushPt('stu-tyler', 'Tyler', 800, true, '第2期套票', ['2026-09-20','2026-09-27','2026-09-27','2026-10-25','2026-11-01','2026-11-08','2026-11-08','2026-11-15','2026-11-15']);
+      pushPt('stu-choco', 'Choco', 300, true, '第1期套票 (5堂)', ['2026-07-08','2026-09-03','2026-09-16','2026-10-01','2026-10-14']);
+      pushPt('stu-choco', 'Choco', 300, true, '第2期套票 (5堂)', ['2026-10-28','2026-11-05']);
+      pushPt('stu-taku', 'Taku', 500, true, '第1期套票 (5堂)', ['2026-07-10','2026-07-17','2026-08-18','2026-09-18','2026-10-17']);
+      pushPt('stu-taku', 'Taku', 500, true, '第2期套票 (5堂)', ['2026-11-22','2026-12-10']);
 
-      pushPt('stu-sheldon', 'Sheldon', 800, true, '第1期套票', [
-        '2026-06-08','2026-06-12','2026-06-16','2026-06-18','2026-06-22',
-        '2026-06-25','2026-06-29','2026-07-02','2026-07-06','2026-08-17'
-      ]);
-      pushPt('stu-sheldon', 'Sheldon', 800, true, '第2期套票', [
-        '2026-08-26','2026-09-11','2026-09-25','2026-11-02','2026-11-09',
-        '2026-11-16','2026-11-23','2026-12-14'
-      ]);
-
-      pushPt('stu-yannis', 'Yannis', 900, true, '第1期套票', [
-        '2026-10-28','2026-11-04','2026-11-11','2026-12-02'
-      ]);
-
-      pushPt('stu-tyler', 'Tyler', 800, true, '第1期套票', [
-        '2026-06-29','2026-07-05','2026-07-20','2026-07-23','2026-08-16',
-        '2026-08-23','2026-08-30','2026-09-06','2026-09-13'
-      ]);
-      pushPt('stu-tyler', 'Tyler', 800, true, '第2期套票', [
-        '2026-09-20','2026-09-27','2026-09-27','2026-10-25','2026-11-01',
-        '2026-11-08','2026-11-08','2026-11-15','2026-11-15'
-      ]);
-
-      pushPt('stu-choco', 'Choco', 300, true, '第1期套票 (5堂)', [
-        '2026-07-08','2026-09-03','2026-09-16','2026-10-01','2026-10-14'
-      ]);
-      pushPt('stu-choco', 'Choco', 300, true, '第2期套票 (5堂)', [
-        '2026-10-28','2026-11-05'
-      ]);
-
-      pushPt('stu-taku', 'Taku', 500, true, '第1期套票 (5堂)', [
-        '2026-07-10','2026-07-17','2026-08-18','2026-09-18','2026-10-17'
-      ]);
-      pushPt('stu-taku', 'Taku', 500, true, '第2期套票 (5堂)', [
-        '2026-11-22','2026-12-10'
-      ]);
-
-      // 健身小組班上課日期（[日期, Chester, Grace, BC, Bebe, Kiki]）
       const grpRows = [
-        ['2026-05-02',40,39,39,33,29],
-        ['2026-05-09',41,40,40,34,30],
-        ['2026-05-17',42,41,41,35,31],
-        ['2026-05-23',null,null,42,null,null],
-        ['2026-05-30',null,null,43,36,32],
-        ['2026-06-06',43,42,44,37,33],
-        ['2026-06-13',44,43,45,null,null],
-        ['2026-06-20',45,44,46,38,34],
-        ['2026-06-27',46,45,47,39,35],
-        ['2026-07-02',null,null,null,40,36],
-        ['2026-07-04',47,46,48,null,null],
-        ['2026-07-11',48,47,null,41,37],
-        ['2026-07-18',49,48,49,42,null],
-        ['2026-08-29',50,49,50,43,null],
-        ['2026-09-05',51,50,51,null,null],
-        ['2026-09-12',52,51,52,null,null],
-        ['2026-09-19',53,null,53,null,null],
-        ['2026-09-26',54,52,54,null,null],
-        ['2026-10-03',55,null,55,44,null],
-        ['2026-10-10',56,53,56,null,null],
-        ['2026-10-17',57,null,57,45,38],
-        ['2026-10-24',58,54,58,46,null],
-        ['2026-10-31',59,55,null,null,null],
-        ['2026-11-07',60,56,59,null,null],
-        ['2026-11-14',61,57,60,null,null],
-        ['2026-11-21',62,58,null,47,39],
-        ['2026-11-28',63,59,61,null,null],
+        ['2026-05-02',40,39,39,33,29],['2026-05-09',41,40,40,34,30],['2026-05-17',42,41,41,35,31],
+        ['2026-05-23',null,null,42,null,null],['2026-05-30',null,null,43,36,32],['2026-06-06',43,42,44,37,33],
+        ['2026-06-13',44,43,45,null,null],['2026-06-20',45,44,46,38,34],['2026-06-27',46,45,47,39,35],
+        ['2026-07-02',null,null,null,40,36],['2026-07-04',47,46,48,null,null],['2026-07-11',48,47,null,41,37],
+        ['2026-07-18',49,48,49,42,null],['2026-08-29',50,49,50,43,null],['2026-09-05',51,50,51,null,null],
+        ['2026-09-12',52,51,52,null,null],['2026-09-19',53,null,53,null,null],['2026-09-26',54,52,54,null,null],
+        ['2026-10-03',55,null,55,44,null],['2026-10-10',56,53,56,null,null],['2026-10-17',57,null,57,45,38],
+        ['2026-10-24',58,54,58,46,null],['2026-10-31',59,55,null,null,null],['2026-11-07',60,56,59,null,null],
+        ['2026-11-14',61,57,60,null,null],['2026-11-21',62,58,null,47,39],['2026-11-28',63,59,61,null,null],
         ['2026-12-12',64,60,62,48,null]
       ];
-      const grpMeta = [
-        ['grp-chester', 'Chester'],
-        ['grp-grace', 'Grace'],
-        ['grp-bc', 'BC'],
-        ['grp-bebe', 'Bebe'],
-        ['grp-kiki', 'Kiki']
-      ];
+      const grpMeta = [['grp-chester','Chester'],['grp-grace','Grace'],['grp-bc','BC'],['grp-bebe','Bebe'],['grp-kiki','Kiki']];
       grpRows.forEach(row => {
         const d = row[0];
         grpMeta.forEach((m, i) => {
           const num = row[i + 1];
           if (num !== null) {
-            logs.push({
-              id: 'init-grp-' + (idx++),
-              date: d,
-              category: 'group',
-              memberId: m[0],
-              title: m[1],
-              note: '健身小組班 第 ' + num + ' 堂',
-              amount: 250,
-              sessions: 1
-            });
+            logs.push({ id: 'init-grp-' + (idx++), date: d, category: 'group', memberId: m[0], title: m[1], note: '健身小組班 第 ' + num + ' 堂', amount: 250, sessions: 1 });
           }
         });
       });
 
-      // 按日期由新到舊排序
       logs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       return logs;
     })();
 
     let state = null;
     let undoStack = [];
-    let currentMonth = getTodayISO().slice(0, 7); // YYYY-MM
+    let currentMonth = getTodayISO().slice(0, 7);
     let collapsedSections = { sec10: false, sec5: false, secPayg: false, secOnce: false, secGrp: false };
     let renameCallback = null;
     let confirmCallback = null;
+    let expandedCalDays = {};
 
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -1252,15 +1078,10 @@ const INITIAL_GROUP_MEMBERS = [
       }
     }
 
-    // =========================================================================
-    // 1.5 Google Drive (Apps Script) 雲端自動雙向同步
-    // =========================================================================
     const CLOUD_URL_KEY = 'CoachProHK_CloudUrl';
     let cloudPushTimer = null;
 
-    function getCloudUrl() {
-      return (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
-    }
+    function getCloudUrl() { return (localStorage.getItem(CLOUD_URL_KEY) || '').trim(); }
 
     function openCloudModal() {
       const url = getCloudUrl();
@@ -1284,14 +1105,10 @@ const INITIAL_GROUP_MEMBERS = [
 
     async function pushToCloud(showMsg) {
       const url = getCloudUrl();
-      if (!url) {
-        if (showMsg) showToast('請先輸入並儲存雲端網址', 'error');
-        return;
-      }
+      if (!url) { if (showMsg) showToast('請先輸入並儲存雲端網址', 'error'); return; }
       try {
         await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
+          method: 'POST', mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(state)
         });
@@ -1303,10 +1120,7 @@ const INITIAL_GROUP_MEMBERS = [
 
     async function pullFromCloud(showMsg) {
       const url = getCloudUrl();
-      if (!url) {
-        if (showMsg) showToast('請先輸入並儲存雲端網址', 'error');
-        return;
-      }
+      if (!url) { if (showMsg) showToast('請先輸入並儲存雲端網址', 'error'); return; }
       try {
         const res = await fetch(url + '?t=' + Date.now());
         const data = await res.json();
@@ -1348,22 +1162,13 @@ const INITIAL_GROUP_MEMBERS = [
       if (btn) btn.disabled = undoStack.length === 0;
     }
 
-    function genId(prefix) {
-      return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
-    }
+    function genId(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
 
     function escapeHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function fmtMoney(n) {
-      const num = Number(n) || 0;
-      return 'HK$' + num.toLocaleString('en-HK');
-    }
+    function fmtMoney(n) { return 'HK$' + (Number(n) || 0).toLocaleString('en-HK'); }
 
     function showToast(msg, type) {
       const c = document.getElementById('toast-container');
@@ -1374,22 +1179,15 @@ const INITIAL_GROUP_MEMBERS = [
       setTimeout(() => el.remove(), 2600);
     }
 
-    // =========================================================================
-    // 2. 日期格式轉換（對外一律 DD-MM-YYYY，內部一律 YYYY-MM-DD）
-    // =========================================================================
     function getTodayISO() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return y + '-' + m + '-' + day;
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
     function isoToDisplay(iso) {
       if (!iso || typeof iso !== 'string') return '';
       const parts = iso.split('-');
-      if (parts.length !== 3) return iso;
-      return parts[2] + '-' + parts[1] + '-' + parts[0];
+      return parts.length === 3 ? parts[2] + '-' + parts[1] + '-' + parts[0] : iso;
     }
 
     function displayToIso(str) {
@@ -1398,9 +1196,7 @@ const INITIAL_GROUP_MEMBERS = [
       let m = clean.match(/^(\d{2})-(\d{2})-(\d{4})$/);
       if (m) {
         const day = Number(m[1]), mon = Number(m[2]), yr = Number(m[3]);
-        if (mon >= 1 && mon <= 12 && day >= 1 && day <= 31 && yr >= 2000 && yr <= 2100) {
-          return m[3] + '-' + m[2] + '-' + m[1];
-        }
+        if (mon >= 1 && mon <= 12 && day >= 1 && day <= 31 && yr >= 2000 && yr <= 2100) return m[3] + '-' + m[2] + '-' + m[1];
       }
       m = clean.match(/^(\d{2})(\d{2})(\d{4})$/);
       if (m) return m[3] + '-' + m[2] + '-' + m[1];
@@ -1411,18 +1207,11 @@ const INITIAL_GROUP_MEMBERS = [
 
     function formatDateInput(input) {
       let digits = input.value.replace(/\D/g, '').slice(0, 8);
-      if (digits.length > 4) {
-        input.value = digits.slice(0, 2) + '-' + digits.slice(2, 4) + '-' + digits.slice(4);
-      } else if (digits.length > 2) {
-        input.value = digits.slice(0, 2) + '-' + digits.slice(2);
-      } else {
-        input.value = digits;
-      }
+      if (digits.length > 4) input.value = digits.slice(0, 2) + '-' + digits.slice(2, 4) + '-' + digits.slice(4);
+      else if (digits.length > 2) input.value = digits.slice(0, 2) + '-' + digits.slice(2);
+      else input.value = digits;
     }
 
-    // =========================================================================
-    // 3. 通用 Modal 與折疊控制
-    // =========================================================================
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -1460,17 +1249,13 @@ const INITIAL_GROUP_MEMBERS = [
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-message').textContent = message;
       confirmCallback = callback;
-      const okBtn = document.getElementById('confirm-ok-btn');
-      okBtn.onclick = function () {
+      document.getElementById('confirm-ok-btn').onclick = function () {
         closeModal('modal-confirm');
         if (confirmCallback) confirmCallback();
       };
       openModal('modal-confirm');
     }
 
-    // =========================================================================
-    // 4. 渲染總控
-    // =========================================================================
     function formatMonthDisplay(ym) {
       if (!ym || !ym.includes('-')) return ym;
       const [y, m] = ym.split('-');
@@ -1480,9 +1265,7 @@ const INITIAL_GROUP_MEMBERS = [
     function shiftMonth(delta) {
       const [yStr, mStr] = currentMonth.split('-');
       const d = new Date(Number(yStr), Number(mStr) - 1 + delta, 1);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      onMonthChange(y + '-' + m);
+      onMonthChange(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
     }
 
     function renderAll() {
@@ -1507,21 +1290,15 @@ const INITIAL_GROUP_MEMBERS = [
       renderLogsTable();
     }
 
-    // =========================================================================
-    // 5. 儀表板統計卡渲染
-    // =========================================================================
     function isBookIncomeLog(l) {
       const amt = Number(l.amount) || 0;
       if (amt <= 0) return false;
-      // 學校排球、其他收入、或套票 Renew/結清 (sessions === 0) 都屬於一次過帳面實收
       if (l.category === 'volleyball' || l.category === 'other') return true;
       if (Number(l.sessions) === 0) return true;
-      // PT 逐堂 / 1 次性學生照計入帳面實收
       if (l.category === 'pt' && l.studentId) {
         const stu = state.students.find(s => s.id === l.studentId);
         if (stu && stu.billingType !== 'package') return true;
       }
-      // 小組班逐堂 / 分攤學員照計入帳面實收
       if (l.category === 'group' && l.memberId) {
         const mem = state.groupMembers.find(m => m.id === l.memberId);
         if (mem && mem.billingMode !== 'package') return true;
@@ -1535,116 +1312,53 @@ const INITIAL_GROUP_MEMBERS = [
       const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-'));
 
       let total = 0, ptAndGrp = 0, vb = 0, other = 0, totalSessions = 0;
-      let vbCheck = 0, vbOut = 0;
-      let monthBookIncome = 0;
+      let vbCheck = 0, vbOut = 0, monthBookIncome = 0;
 
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         const ses = Number(l.sessions) || 0;
-        total += amt;
-        totalSessions += ses;
+        total += amt; totalSessions += ses;
         if (l.category === 'pt' || l.category === 'group') ptAndGrp += amt;
         else if (l.category === 'volleyball') {
           vb += amt;
-          if (l.payMethod === '學校支票') vbCheck += amt;
-          else vbOut += amt;
+          if (l.payMethod === '學校支票') vbCheck += amt; else vbOut += amt;
         } else if (l.category === 'other') other += amt;
-
         if (isBookIncomeLog(l)) monthBookIncome += amt;
       });
 
       let yearBookIncome = 0;
-      yLogs.forEach(l => {
-        if (isBookIncomeLog(l)) yearBookIncome += (Number(l.amount) || 0);
-      });
+      yLogs.forEach(l => { if (isBookIncomeLog(l)) yearBookIncome += (Number(l.amount) || 0); });
 
-      const html =
-        '<div class="stat-card" onclick="openStatBreakdownModal(\'total\')" title="點擊查看本月總收入來源明細">' +
-          '<div class="stat-label">本月總收入 (' + currentMonth + ') <span style="font-size:0.75em;opacity:0.65;">🔍</span></div>' +
-          '<div class="stat-value">' + fmtMoney(total) + '</div>' +
-          '<div class="stat-sub">共 ' + mLogs.length + ' 筆紀錄</div>' +
-        '</div>' +
-        '<div class="stat-card s-pt" onclick="openStatBreakdownModal(\'pt\')" title="點擊查看本月 PT 與小組班收入明細">' +
-          '<div class="stat-label">本月 PT 收入（含小組班） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div>' +
-          '<div class="stat-value">' + fmtMoney(ptAndGrp) + '</div>' +
-          '<div class="stat-sub">本月累計上堂：' + totalSessions + ' 堂</div>' +
-        '</div>' +
-        '<div class="stat-card s-vb" onclick="openStatBreakdownModal(\'volleyball\')" title="點擊查看本月學校排球收入明細">' +
-          '<div class="stat-label">本月學校排球收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div>' +
-          '<div class="stat-value">' + fmtMoney(vb) + '</div>' +
-          '<div class="stat-sub">支票 ' + fmtMoney(vbCheck) + ' / 外展 ' + fmtMoney(vbOut) + '</div>' +
-        '</div>' +
-        '<div class="stat-card s-other" onclick="openStatBreakdownModal(\'other\')" title="點擊查看本月其他收入明細">' +
-          '<div class="stat-label">本月其他收入 / 總堂數 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div>' +
-          '<div class="stat-value">' + fmtMoney(other) + '</div>' +
-          '<div class="stat-sub">總上堂節數：' + totalSessions + ' 堂</div>' +
-        '</div>' +
-        '<div class="stat-card s-cash" onclick="openStatBreakdownModal(\'monthBook\')" title="點擊查看本月帳面實收來源明細">' +
-          '<div class="stat-label">本月帳面收入（一次過實收） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div>' +
-          '<div class="stat-value">' + fmtMoney(monthBookIncome) + '</div>' +
-          '<div class="stat-sub">套票Renew + 單堂 + 排球 + 其他</div>' +
-        '</div>' +
-        '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')" title="點擊查看全年帳面實收來源明細">' +
-          '<div class="stat-label">本年收入 (' + currentYear + ' 年帳面累計) <span style="font-size:0.75em;opacity:0.65;">🔍</span></div>' +
-          '<div class="stat-value">' + fmtMoney(yearBookIncome) + '</div>' +
-          '<div class="stat-sub">全年各月帳面實收總和</div>' +
-        '</div>';
-
-      document.getElementById('dashboard-stats').innerHTML = html;
+      document.getElementById('dashboard-stats').innerHTML =
+        '<div class="stat-card" onclick="openStatBreakdownModal(\'total\')"><div class="stat-label">本月總收入 (' + currentMonth + ') <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(total) + '</div><div class="stat-sub">共 ' + mLogs.length + ' 筆紀錄</div></div>' +
+        '<div class="stat-card s-pt" onclick="openStatBreakdownModal(\'pt\')"><div class="stat-label">本月 PT 收入（含小組班） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(ptAndGrp) + '</div><div class="stat-sub">本月累計上堂：' + totalSessions + ' 堂</div></div>' +
+        '<div class="stat-card s-vb" onclick="openStatBreakdownModal(\'volleyball\')"><div class="stat-label">本月學校排球收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(vb) + '</div><div class="stat-sub">支票 ' + fmtMoney(vbCheck) + ' / 外展 ' + fmtMoney(vbOut) + '</div></div>' +
+        '<div class="stat-card s-other" onclick="openStatBreakdownModal(\'other\')"><div class="stat-label">本月其他收入 / 總堂數 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(other) + '</div><div class="stat-sub">總上堂節數：' + totalSessions + ' 堂</div></div>' +
+        '<div class="stat-card s-cash" onclick="openStatBreakdownModal(\'monthBook\')"><div class="stat-label">本月帳面收入（一次過實收） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(monthBookIncome) + '</div><div class="stat-sub">套票Renew + 單堂 + 排球 + 其他</div></div>' +
+        '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')"><div class="stat-label">本年收入 (' + currentYear + ' 年帳面累計) <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(yearBookIncome) + '</div><div class="stat-sub">全年各月帳面實收總和</div></div>';
     }
 
     function openStatBreakdownModal(type) {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth));
       const currentYear = currentMonth.slice(0, 4);
       const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-'));
-
-      let title = '收入來源明細';
-      let list = [];
-      if (type === 'total') {
-        title = '本月總收入明細 (' + currentMonth + ')';
-        list = mLogs;
-      } else if (type === 'pt') {
-        title = '本月 PT 收入明細（含小組班，' + currentMonth + '）';
-        list = mLogs.filter(l => l.category === 'pt' || l.category === 'group');
-      } else if (type === 'volleyball') {
-        title = '本月學校排球收入明細 (' + currentMonth + ')';
-        list = mLogs.filter(l => l.category === 'volleyball');
-      } else if (type === 'other') {
-        title = '本月其他收入明細 (' + currentMonth + ')';
-        list = mLogs.filter(l => l.category === 'other');
-      } else if (type === 'monthBook') {
-        title = '本月帳面收入（一次過實收，' + currentMonth + '）';
-        list = mLogs.filter(isBookIncomeLog);
-      } else if (type === 'yearBook') {
-        title = '本年收入明細（' + currentYear + ' 年帳面累計）';
-        list = yLogs.filter(isBookIncomeLog);
-      }
+      let title = '收入來源明細', list = [];
+      if (type === 'total') { title = '本月總收入明細 (' + currentMonth + ')'; list = mLogs; }
+      else if (type === 'pt') { title = '本月 PT 收入明細（含小組班，' + currentMonth + '）'; list = mLogs.filter(l => l.category === 'pt' || l.category === 'group'); }
+      else if (type === 'volleyball') { title = '本月學校排球收入明細 (' + currentMonth + ')'; list = mLogs.filter(l => l.category === 'volleyball'); }
+      else if (type === 'other') { title = '本月其他收入明細 (' + currentMonth + ')'; list = mLogs.filter(l => l.category === 'other'); }
+      else if (type === 'monthBook') { title = '本月帳面收入（一次過實收，' + currentMonth + '）'; list = mLogs.filter(isBookIncomeLog); }
+      else if (type === 'yearBook') { title = '本年收入明細（' + currentYear + ' 年帳面累計）'; list = yLogs.filter(isBookIncomeLog); }
 
       const sumAmt = list.reduce((acc, l) => acc + (Number(l.amount) || 0), 0);
       document.getElementById('history-title').textContent = '📊 ' + title + '｜合計 ' + fmtMoney(sumAmt);
-
       const tbody = document.getElementById('history-tbody');
       if (list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" class="center" style="color:var(--muted);padding:20px;">此項目暫時未有紀錄</td></tr>';
       } else {
         tbody.innerHTML = list.map(l => {
-          const catLabel = l.category === 'pt' ? 'PT'
-            : l.category === 'group' ? '小組班'
-            : l.category === 'volleyball' ? ('排球·' + (l.payMethod || ''))
-            : '其他收入';
-          return (
-            '<tr>' +
-              '<td>' + isoToDisplay(l.date) + '</td>' +
-              '<td><strong>' + escapeHtml(l.title) + '</strong> <span style="font-size:0.74rem;color:var(--muted);">(' + escapeHtml(catLabel) + ')</span></td>' +
-              '<td>' + escapeHtml(l.note || '') + '</td>' +
-              '<td class="center">' + (l.sessions || 0) + '</td>' +
-              '<td class="right"><strong>' + fmtMoney(l.amount) + '</strong></td>' +
-              '<td class="center">' +
-                '<button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> ' +
-                '<button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button>' +
-              '</td>' +
-            '</tr>'
-          );
+          const catLabel = l.category === 'pt' ? 'PT' : l.category === 'group' ? '小組班' : l.category === 'volleyball' ? ('排球·' + (l.payMethod || '')) : '其他收入';
+          return '<tr><td>' + isoToDisplay(l.date) + '</td><td><strong>' + escapeHtml(l.title) + '</strong> <span style="font-size:0.74rem;color:var(--muted);">(' + escapeHtml(catLabel) + ')</span></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + fmtMoney(l.amount) + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button></td></tr>';
         }).join('');
       }
       openModal('modal-history');
@@ -1655,43 +1369,11 @@ const INITIAL_GROUP_MEMBERS = [
       const groupTitle = state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班';
       document.getElementById('history-title').textContent = '📋 ' + isoToDisplay(dayIso) + ' ' + groupTitle + '紀錄';
       const tbody = document.getElementById('history-tbody');
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="center" style="color:var(--muted);padding:20px;">暫時未有紀錄</td></tr>';
-      } else {
-        const getHistoryRowClass = (l) => {
-          const note = (l.note || '').toLowerCase();
-          const title = (l.title || '').toLowerCase();
-          if (title.includes('renew') || title.includes('結清') || note.includes('renew') || note.includes('加購') || Number(l.sessions) === 0) {
-            return 'hist-renew';
-          }
-          if (note.includes('第1期')) return 'hist-cycle-1';
-          if (note.includes('第2期')) return 'hist-cycle-2';
-          if (note.includes('第3期')) return 'hist-cycle-3';
-          if (/第\s*\d+\s*期/.test(note)) return 'hist-cycle-4';
-          if (note.includes('單堂') || note.includes('逐堂') || note.includes('1次')) return 'hist-single';
-          return '';
-        };
-        tbody.innerHTML = list.map(l =>
-          '<tr class="' + getHistoryRowClass(l) + '">' +
-            '<td>' + isoToDisplay(l.date) + '</td>' +
-            '<td>' + escapeHtml(l.title) + '</td>' +
-            '<td>' + escapeHtml(l.note || '') + '</td>' +
-            '<td class="center">' + (l.sessions || 0) + '</td>' +
-            '<td class="right">' + fmtMoney(l.amount) + '</td>' +
-            '<td class="center">' +
-              '<button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> ' +
-              '<button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button>' +
-            '</td>' +
-          '</tr>'
-        ).join('');
-      }
+      tbody.innerHTML = list.length === 0
+        ? '<tr><td colspan="6" class="center" style="color:var(--muted);padding:20px;">暫時未有紀錄</td></tr>'
+        : list.map(l => '<tr><td>' + isoToDisplay(l.date) + '</td><td>' + escapeHtml(l.title) + '</td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right">' + fmtMoney(l.amount) + '</td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button></td></tr>').join('');
       openModal('modal-history');
     }
-
-    // =========================================================================
-    // 6. 每月上堂月曆總覽（小組班合併顯示、+X項展開、點擊直接編輯、略過學校排球）
-    // =========================================================================
-    let expandedCalDays = {};
 
     function toggleCalDayExpand(dayIso) {
       expandedCalDays[dayIso] = !expandedCalDays[dayIso];
@@ -1704,83 +1386,45 @@ const INITIAL_GROUP_MEMBERS = [
       if (!grid) return;
 
       const [yStr, mStr] = currentMonth.split('-');
-      const year = Number(yStr);
-      const month = Number(mStr); // 1-12
+      const year = Number(yStr), month = Number(mStr);
       if (label) label.textContent = '(' + year + ' 年 ' + month + ' 月)';
 
-      const firstDay = new Date(year, month - 1, 1).getDay(); // 0=Sun
+      const firstDay = new Date(year, month - 1, 1).getDay();
       const daysInMonth = new Date(year, month, 0).getDate();
       const todayIso = getTodayISO();
 
-      const heads = ['日', '一', '二', '三', '四', '五', '六'];
-      let html = heads.map(h => '<div class="cal-head">' + h + '</div>').join('');
-
-      for (let i = 0; i < firstDay; i++) {
-        html += '<div class="cal-cell empty"></div>';
-      }
+      let html = ['日', '一', '二', '三', '四', '五', '六'].map(h => '<div class="cal-head">' + h + '</div>').join('');
+      for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dayIso = year + '-' + String(month).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-        const isToday = dayIso === todayIso;
-        // 略過學校排球收入，不在月曆上顯示
         const dayLogs = state.logs.filter(l => l.date === dayIso && l.category !== 'volleyball');
-
-        // 合併同一日嘅健身小組班
         const groupLogs = dayLogs.filter(l => l.category === 'group');
         const otherLogs = dayLogs.filter(l => l.category !== 'group');
 
         const displayItems = [];
         otherLogs.forEach(l => {
-          const cls = l.category === 'pt' ? 'tag-pt' : 'tag-other';
           const amtTxt = Number(l.amount) > 0 ? ' $' + Number(l.amount) : '';
-          displayItems.push({
-            cls,
-            text: escapeHtml(l.title) + amtTxt,
-            title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt),
-            onclick: 'openEditLogModal(\'' + l.id + '\')'
-          });
+          displayItems.push({ cls: l.category === 'pt' ? 'tag-pt' : 'tag-other', text: escapeHtml(l.title) + amtTxt, title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt), onclick: "openEditLogModal('" + l.id + "')" });
         });
-
         if (groupLogs.length > 0) {
           const groupSum = groupLogs.reduce((acc, g) => acc + (Number(g.amount) || 0), 0);
           const groupTitle = state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班';
-          const namesList = groupLogs.map(g => g.title).join('、');
-          displayItems.push({
-            cls: 'tag-group',
-            text: escapeHtml(groupTitle) + ' $' + groupSum,
-            title: escapeHtml(groupTitle + '（' + namesList + '）合計 $' + groupSum),
-            onclick: 'openDayGroupLogsModal(\'' + dayIso + '\')'
-          });
+          displayItems.push({ cls: 'tag-group', text: escapeHtml(groupTitle) + ' $' + groupSum, title: escapeHtml(groupTitle + '（' + groupLogs.map(g => g.title).join('、') + '）合計 $' + groupSum), onclick: "openDayGroupLogsModal('" + dayIso + "')" });
         }
 
         const isExpanded = !!expandedCalDays[dayIso];
         const limit = isExpanded ? displayItems.length : 4;
-        const shown = displayItems.slice(0, limit);
+        let tagsHtml = displayItems.slice(0, limit).map(item => '<div class="cal-tag ' + item.cls + '" title="' + item.title + '" onclick="' + item.onclick + '">' + item.text + '</div>').join('');
         const hiddenCount = displayItems.length - limit;
+        if (hiddenCount > 0) tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">+' + hiddenCount + ' 項 (展開)</button>';
+        else if (isExpanded && displayItems.length > 4) tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">收起 ▲</button>';
 
-        let tagsHtml = shown.map(item =>
-          '<div class="cal-tag ' + item.cls + '" title="' + item.title + '" onclick="' + item.onclick + '">' + item.text + '</div>'
-        ).join('');
-
-        if (hiddenCount > 0) {
-          tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">+' + hiddenCount + ' 項 (展開)</button>';
-        } else if (isExpanded && displayItems.length > 4) {
-          tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">收起 ▲</button>';
-        }
-
-        html +=
-          '<div class="cal-cell' + (isToday ? ' today' : '') + '">' +
-            '<div class="cal-day-num">' + d + '</div>' +
-            tagsHtml +
-          '</div>';
+        html += '<div class="cal-cell' + (dayIso === todayIso ? ' today' : '') + '"><div class="cal-day-num">' + d + '</div>' + tagsHtml + '</div>';
       }
-
       grid.innerHTML = html;
     }
 
-    // =========================================================================
-    // 7. PT 學生五色分區與小組班渲染
-    // =========================================================================
     function renderPtSections() {
       const container = document.getElementById('pt-sections-container');
       if (!container) return;
@@ -1793,25 +1437,10 @@ const INITIAL_GROUP_MEMBERS = [
 
       const buildGroupSection = (key, cls, title, list) => {
         const isCol = !!collapsedSections[key];
-        const body = isCol ? '' : (
-          '<div class="section-content">' +
-            (list.length === 0
-              ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學生</div>'
-              : '<div class="cards-grid">' + list.map(buildStudentCard).join('') + '</div>') +
-          '</div>'
-        );
-        return (
-          '<div class="section-box ' + cls + '">' +
-            '<div class="section-head">' +
-              '<span>' + title + ' (' + list.length + ')</span>' +
-              '<button class="btn btn-sm" onclick="togglePtSection(\'' + key + '\')">' + (isCol ? '展開 ▼' : '隱藏 ▲') + '</button>' +
-            '</div>' +
-            body +
-          '</div>'
-        );
+        const body = isCol ? '' : ('<div class="section-content">' + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學生</div>' : '<div class="cards-grid">' + list.map(buildStudentCard).join('') + '</div>') + '</div>');
+        return '<div class="section-box ' + cls + '"><div class="section-head"><span>' + title + ' (' + list.length + ')</span><button class="btn btn-sm" onclick="togglePtSection(\'' + key + '\')">' + (isCol ? '展開 ▼' : '隱藏 ▲') + '</button></div>' + body + '</div>';
       };
 
-      const grpCollapsed = !!collapsedSections.secGrp;
       const grpNames = [...new Set(grpMembers.map(m => m.groupName || '健身小組班'))];
       if (grpNames.length === 0) grpNames.push('健身小組班');
 
@@ -1819,23 +1448,7 @@ const INITIAL_GROUP_MEMBERS = [
         const list = grpMembers.filter(m => (m.groupName || '健身小組班') === gName);
         const secKey = 'secGrp_' + idx;
         const isCol = !!collapsedSections[secKey];
-        return (
-          '<div class="section-box sec-grp">' +
-            '<div class="section-head">' +
-              '<span>👥 ' + escapeHtml(gName) + ' (' + list.length + ') ' +
-                '<button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button>' +
-              '</span>' +
-              '<button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '展開 ▼' : '隱藏 ▲') + '</button>' +
-            '</div>' +
-            (isCol ? '' : (
-              '<div class="section-content">' +
-                (list.length === 0
-                  ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>'
-                  : '<div class="cards-grid">' + list.map(buildGroupMemberCard).join('') + '</div>') +
-              '</div>'
-            )) +
-          '</div>'
-        );
+        return '<div class="section-box sec-grp"><div class="section-head"><span>👥 ' + escapeHtml(gName) + ' (' + list.length + ') <button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button></span><button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '展開 ▼' : '隱藏 ▲') + '</button></div>' + (isCol ? '' : ('<div class="section-content">' + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>' : '<div class="cards-grid">' + list.map(buildGroupMemberCard).join('') + '</div>') + '</div>')) + '</div>';
       }).join('');
 
       container.innerHTML =
@@ -1849,76 +1462,22 @@ const INITIAL_GROUP_MEMBERS = [
     function buildStudentCard(s) {
       const isPkg = s.billingType === 'package';
       const rem = Number(s.remainingSessions) || 0;
-      const needRenew = isPkg && rem <= 0;
-      const statusBadge = isPkg
-        ? (needRenew ? '<span class="badge badge-red">需 Renew</span>' : '<span class="badge badge-green">正常</span>')
-        : (s.billingType === 'onetime' ? '<span class="badge badge-purple">1次性</span>' : '<span class="badge badge-amber">逐堂</span>');
-
-      return (
-        '<div class="stu-card' + (needRenew ? ' alert-dashed' : '') + '">' +
-          '<div class="stu-top">' +
-            '<div class="stu-name">' + escapeHtml(s.name) +
-              ' <button class="icon-btn" title="改名" data-id="' + s.id + '" onclick="renameStudent(this.dataset.id)">✏️</button>' +
-            '</div>' +
-            statusBadge +
-          '</div>' +
-          '<div class="stu-meta">' +
-            '<div>每堂：<strong>' + fmtMoney(s.rate) + '</strong></div>' +
-            (isPkg ? '<div>剩餘：<strong>' + rem + ' / ' + (s.totalSessions || 0) + ' 堂</strong></div>' : '') +
-          '</div>' +
-          '<div class="stu-actions">' +
-            '<button class="btn btn-sm btn-success" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'attend\')">✅ 打卡</button>' +
-            (isPkg ? '<button class="btn btn-sm btn-primary" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'renew\')">🔄 Renew</button>' : '') +
-            '<button class="btn btn-sm" data-id="' + s.id + '" onclick="openHistoryModal(\'pt\', this.dataset.id)">📋 上課日子</button>' +
-            '<button class="btn btn-sm" data-id="' + s.id + '" onclick="openStudentModal(this.dataset.id)">編輯</button>' +
-            '<button class="btn btn-sm btn-danger" data-id="' + s.id + '" onclick="deleteStudent(this.dataset.id)">刪除</button>' +
-          '</div>' +
-        '</div>'
-      );
+      const needRenew = isPkg && rem <= 2;
+      const statusBadge = isPkg ? (needRenew ? '<span class="badge badge-red">需 Renew</span>' : '<span class="badge badge-green">正常</span>') : (s.billingType === 'onetime' ? '<span class="badge badge-purple">1次性</span>' : '<span class="badge badge-amber">逐堂</span>');
+      return '<div class="stu-card' + (needRenew ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(s.name) + ' <button class="icon-btn" title="改名" data-id="' + s.id + '" onclick="renameStudent(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(s.rate) + '</strong></div>' + (isPkg ? '<div>剩餘：<strong>' + rem + ' / ' + (s.totalSessions || 0) + ' 堂</strong></div>' : '') + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isPkg ? '<button class="btn btn-sm btn-primary" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'renew\')">🔄 Renew</button>' : '') + '<button class="btn btn-sm" data-id="' + s.id + '" onclick="openHistoryModal(\'pt\', this.dataset.id)">📋 上課日子</button><button class="btn btn-sm" data-id="' + s.id + '" onclick="openStudentModal(this.dataset.id)">編輯</button><button class="btn btn-sm btn-danger" data-id="' + s.id + '" onclick="deleteStudent(this.dataset.id)">刪除</button></div></div>';
     }
 
     function buildGroupMemberCard(m) {
       const isSingle = m.billingMode === 'pay_as_you_go';
-      const att = Number(m.attended) || 0;
-      const pkg = Number(m.totalPackage) || 0;
-      const over = att - pkg;
+      const att = Number(m.attended) || 0, pkg = Number(m.totalPackage) || 0, over = att - pkg;
       const isAlert = !isSingle && over > 0;
-      const statusBadge = isSingle
-        ? '<span class="badge badge-amber">單堂</span>'
-        : (over > 0
-            ? '<span class="badge badge-red">超上 ' + over + ' 堂</span>'
-            : (over === 0 ? '<span class="badge badge-amber">已滿 (' + att + '/' + pkg + ')</span>' : '<span class="badge badge-green">剩 ' + (-over) + ' 堂</span>'));
-
-      return (
-        '<div class="stu-card' + (isAlert ? ' alert-dashed' : '') + '">' +
-          '<div class="stu-top">' +
-            '<div class="stu-name">' + escapeHtml(m.name) +
-              ' <button class="icon-btn" title="改名" data-id="' + m.id + '" onclick="renameGroupMember(this.dataset.id)">✏️</button>' +
-            '</div>' +
-            statusBadge +
-          '</div>' +
-          '<div class="stu-meta">' +
-            '<div>每堂：<strong>' + fmtMoney(m.rate) + '</strong></div>' +
-            (isSingle
-              ? '<div>已上：<strong>' + att + ' 堂（逐堂計）</strong></div>'
-              : '<div>已上：<strong>' + att + ' / ' + pkg + ' 堂</strong></div>') +
-          '</div>' +
-          '<div class="stu-actions">' +
-            '<button class="btn btn-sm btn-success" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'attend\')">✅ 打卡</button>' +
-            (isSingle ? '' : '<button class="btn btn-sm btn-primary" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'settle\')">💰 結清/加堂</button>') +
-            '<button class="btn btn-sm" data-id="' + m.id + '" onclick="openHistoryModal(\'group\', this.dataset.id)">📋 上課日子</button>' +
-          '</div>' +
-        '</div>'
-      );
+      const statusBadge = isSingle ? '<span class="badge badge-amber">單堂</span>' : (over > 0 ? '<span class="badge badge-red">超上 ' + over + ' 堂</span>' : (over === 0 ? '<span class="badge badge-amber">已滿 (' + att + '/' + pkg + ')</span>' : '<span class="badge badge-green">剩 ' + (-over) + ' 堂</span>'));
+      return '<div class="stu-card' + (isAlert ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(m.name) + ' <button class="icon-btn" title="改名" data-id="' + m.id + '" onclick="renameGroupMember(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(m.rate) + '</strong></div>' + (isSingle ? '<div>已上：<strong>' + att + ' 堂（逐堂計）</strong></div>' : '<div>已上：<strong>' + att + ' / ' + pkg + ' 堂</strong></div>') + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isSingle ? '' : '<button class="btn btn-sm btn-primary" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'settle\')">💰 結清加堂</button>') + '<button class="btn btn-sm" data-id="' + m.id + '" onclick="openHistoryModal(\'group\', this.dataset.id)">📋 上課日子</button></div></div>';
     }
 
-    // =========================================================================
-    // 8. PT 學生與小組班 CRUD（含改名、刪除、同步修改歷史堂費）
-    // =========================================================================
     function onBillingTypeChange() {
       const bt = document.getElementById('stu-billing').value;
-      const pkgFields = document.getElementById('stu-pkg-fields');
-      if (pkgFields) pkgFields.style.display = bt === 'package' ? 'grid' : 'none';
+      document.getElementById('stu-pkg-fields').style.display = bt === 'package' ? 'grid' : 'none';
     }
 
     function openStudentModal(id) {
@@ -1956,115 +1515,61 @@ const INITIAL_GROUP_MEMBERS = [
       const totalSessions = billingType === 'package' ? (Number(document.getElementById('stu-total').value) || 0) : 0;
       const remainingSessions = billingType === 'package' ? (Number(document.getElementById('stu-rem').value) || 0) : 0;
       const note = document.getElementById('stu-note').value.trim();
-
       if (!name) { showToast('請輸入學生姓名', 'error'); return; }
       pushUndo();
-
       if (id) {
         const s = state.students.find(x => x.id === id);
         if (s) {
           const oldRate = Number(s.rate) || 0;
-          s.name = name;
-          s.billingType = billingType;
-          s.rate = rate;
-          s.totalSessions = totalSessions;
-          s.remainingSessions = remainingSessions;
-          s.note = note;
-          // 更改堂費時，同步更新該學生所有歷史上堂紀錄 (sessions > 0) 的金額
-          if (oldRate !== rate) {
-            state.logs.forEach(l => {
-              if (l.category === 'pt' && l.studentId === s.id && Number(l.sessions) > 0) {
-                l.amount = Number(l.sessions) * rate;
-              }
-            });
-          }
+          s.name = name; s.billingType = billingType; s.rate = rate; s.totalSessions = totalSessions; s.remainingSessions = remainingSessions; s.note = note;
+          if (oldRate !== rate) state.logs.forEach(l => { if (l.category === 'pt' && l.studentId === s.id && Number(l.sessions) > 0) l.amount = Number(l.sessions) * rate; });
         }
-        showToast('已更新學生資料（含同步月曆堂費）', 'success');
+        showToast('已更新學生資料', 'success');
       } else {
-        state.students.push({
-          id: genId('stu'),
-          name, billingType, rate, totalSessions, remainingSessions, completedInCycle: 0, note
-        });
+        state.students.push({ id: genId('stu'), name, billingType, rate, totalSessions, remainingSessions, completedInCycle: 0, note });
         showToast('已新增學生：' + name, 'success');
       }
-      saveState();
-      closeModal('modal-student');
-      renderAll();
+      saveState(); closeModal('modal-student'); renderAll();
     }
 
     function deleteStudent(id) {
       const s = state.students.find(x => x.id === id);
       if (!s) return;
       openConfirmModal('刪除學生', '確定要刪除學生「' + s.name + '」嗎？（歷史紀錄會保留）', () => {
-        pushUndo();
-        state.students = state.students.filter(x => x.id !== id);
-        saveState();
-        renderAll();
-        showToast('已刪除學生：' + s.name, 'success');
+        pushUndo(); state.students = state.students.filter(x => x.id !== id); saveState(); renderAll(); showToast('已刪除學生：' + s.name, 'success');
       });
     }
 
     function renameStudent(id) {
       const s = state.students.find(x => x.id === id);
       if (!s) return;
-      openRenameModal('修改學生名稱', '新名稱', s.name, newName => {
-        pushUndo();
-        s.name = newName;
-        saveState();
-        renderPtSections();
-        showToast('已更新學生名稱為：' + newName, 'success');
-      });
+      openRenameModal('修改學生名稱', '新名稱', s.name, newName => { pushUndo(); s.name = newName; saveState(); renderPtSections(); showToast('已更新名稱', 'success'); });
     }
 
     function renameGroupMember(id) {
       const m = state.groupMembers.find(x => x.id === id);
       if (!m) return;
-      openRenameModal('修改小組班學員名稱', '新名稱', m.name, newName => {
-        pushUndo();
-        m.name = newName;
-        saveState();
-        renderPtSections();
-        showToast('已更新學員名稱為：' + newName, 'success');
-      });
+      openRenameModal('修改小組班學員名稱', '新名稱', m.name, newName => { pushUndo(); m.name = newName; saveState(); renderPtSections(); showToast('已更新名稱', 'success'); });
     }
 
     function renameGroupTitle(targetGroupName) {
       const current = targetGroupName || (state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班');
       openRenameModal('修改小組班名稱', '新小組班名稱', current, newName => {
-        pushUndo();
-        state.groupMembers.forEach(m => {
-          if ((m.groupName || '健身小組班') === current) {
-            m.groupName = newName;
-          }
-        });
-        saveState();
-        renderAll();
-        showToast('已更新小組班名稱為：' + newName, 'success');
+        pushUndo(); state.groupMembers.forEach(m => { if ((m.groupName || '健身小組班') === current) m.groupName = newName; });
+        saveState(); renderAll(); showToast('已更新小組班名稱', 'success');
       });
     }
 
-    function onGroupSelectChange() {
-      const sel = document.getElementById('gm-group-select');
-      const wrap = document.getElementById('gm-new-group-wrap');
-      if (wrap) wrap.style.display = sel.value === '__new__' ? 'flex' : 'none';
-    }
-
-    function onGroupBillingModeChange() {
-      const mode = document.getElementById('gm-billing-mode').value;
-      const totalWrap = document.getElementById('gm-total-wrap');
-      if (totalWrap) totalWrap.style.display = mode === 'package' ? 'flex' : 'none';
-    }
+    function onGroupSelectChange() { document.getElementById('gm-new-group-wrap').style.display = document.getElementById('gm-group-select').value === '__new__' ? 'flex' : 'none'; }
+    function onGroupBillingModeChange() { document.getElementById('gm-total-wrap').style.display = document.getElementById('gm-billing-mode').value === 'package' ? 'flex' : 'none'; }
 
     function openAddGroupMemberModal() {
       const sel = document.getElementById('gm-group-select');
       const grpNames = [...new Set((state.groupMembers || []).map(m => m.groupName || '健身小組班'))];
       if (grpNames.length === 0) grpNames.push('健身小組班');
-
-      sel.innerHTML = grpNames.map(g => '<option value="' + escapeHtml(g) + '">' + escapeHtml(g) + '</option>').join('')
-        + '<option value="__new__">＋ 建立新小組班...</option>';
+      sel.innerHTML = grpNames.map(g => '<option value="' + escapeHtml(g) + '">' + escapeHtml(g) + '</option>').join('') + '<option value="__new__">＋ 建立新小組班...</option>';
       document.getElementById('gm-new-group-name').value = '';
       onGroupSelectChange();
-
       document.getElementById('gm-name').value = '';
       document.getElementById('gm-billing-mode').value = 'package';
       onGroupBillingModeChange();
@@ -2072,108 +1577,58 @@ const INITIAL_GROUP_MEMBERS = [
       document.getElementById('gm-total').value = 10;
       document.getElementById('gm-note').value = '';
       openModal('modal-group-member');
-      setTimeout(() => document.getElementById('gm-name').focus(), 50);
     }
 
     function saveGroupMember() {
       const selVal = document.getElementById('gm-group-select').value;
-      const groupName = selVal === '__new__'
-        ? document.getElementById('gm-new-group-name').value.trim()
-        : selVal;
+      const groupName = selVal === '__new__' ? document.getElementById('gm-new-group-name').value.trim() : selVal;
       if (!groupName) { showToast('請輸入新小組班名稱', 'error'); return; }
-
-      const rawNames = document.getElementById('gm-name').value;
-      const names = rawNames
-        .split(/[\n,，、]+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-
+      const names = document.getElementById('gm-name').value.split(/[\n,，、]+/).map(s => s.trim()).filter(Boolean);
       if (names.length === 0) { showToast('請輸入至少一位學員姓名', 'error'); return; }
-
       const billingMode = document.getElementById('gm-billing-mode').value;
       const rate = Number(document.getElementById('gm-rate').value) || 0;
       const totalPackage = billingMode === 'package' ? (Number(document.getElementById('gm-total').value) || 0) : 0;
       const note = document.getElementById('gm-note').value.trim();
-
       pushUndo();
-      names.forEach(name => {
-        state.groupMembers.push({
-          id: genId('grp'),
-          groupName,
-          billingMode,
-          startDate: getTodayISO(),
-          name,
-          attended: 0,
-          totalPackage,
-          rate,
-          note
-        });
-      });
-      saveState();
-      closeModal('modal-group-member');
-      renderAll();
-      showToast('已加入 ' + names.length + ' 位學員至「' + groupName + '」', 'success');
+      names.forEach(name => state.groupMembers.push({ id: genId('grp'), groupName, billingMode, startDate: getTodayISO(), name, attended: 0, totalPackage, rate, note }));
+      saveState(); closeModal('modal-group-member'); renderAll(); showToast('已加入 ' + names.length + ' 位學員', 'success');
     }
 
-    // =========================================================================
-    // 9. 打卡 / Renew / 結清與「📋 上課日子」
-    // =========================================================================
     function openCheckinModal(targetType, targetId, action) {
       document.getElementById('ci-target-type').value = targetType;
       document.getElementById('ci-target-id').value = targetId;
       document.getElementById('ci-action').value = action;
-
-      const todayParts = getTodayISO().split('-');
-      document.getElementById('ci-year').value = todayParts[0];
-      document.getElementById('ci-month').value = Number(todayParts[1]);
-      document.getElementById('ci-day').value = Number(todayParts[2]);
+      const p = getTodayISO().split('-');
+      document.getElementById('ci-year').value = p[0]; document.getElementById('ci-month').value = Number(p[1]); document.getElementById('ci-day').value = Number(p[2]);
       document.getElementById('ci-note').value = '';
-
-      const titleEl = document.getElementById('checkin-title');
-      const sesLabel = document.getElementById('ci-sessions-label');
-      const sesInp = document.getElementById('ci-sessions');
-      const amtInp = document.getElementById('ci-amount');
-      const cycleGroup = document.getElementById('ci-cycle-group');
-      const cycleSel = document.getElementById('ci-cycle');
-      if (cycleGroup) cycleGroup.style.display = 'none';
+      const titleEl = document.getElementById('checkin-title'), sesLabel = document.getElementById('ci-sessions-label');
+      const sesInp = document.getElementById('ci-sessions'), amtInp = document.getElementById('ci-amount');
+      const cycleGroup = document.getElementById('ci-cycle-group'), cycleSel = document.getElementById('ci-cycle');
+      cycleGroup.style.display = 'none';
 
       if (targetType === 'pt') {
         const s = state.students.find(x => x.id === targetId);
         if (!s) return;
         if (action === 'attend') {
-          titleEl.textContent = '✅ 打卡上堂：' + s.name;
-          sesLabel.textContent = '上堂節數';
-          sesInp.value = 1;
-          amtInp.value = Number(s.rate) || 0;
-          if (cycleGroup && cycleSel && s.billingType === 'package') {
+          titleEl.textContent = '✅ 打卡上堂：' + s.name; sesLabel.textContent = '上堂節數'; sesInp.value = 1; amtInp.value = Number(s.rate) || 0;
+          if (s.billingType === 'package') {
             cycleGroup.style.display = 'flex';
-            const noteStr = (s.note || '');
-            if (noteStr.includes('第4期')) cycleSel.value = '第4期套票';
-            else if (noteStr.includes('第3期')) cycleSel.value = '第3期套票';
-            else if (noteStr.includes('第2期')) cycleSel.value = '第2期套票';
-            else cycleSel.value = '第1期套票';
+            const n = s.note || '';
+            cycleSel.value = n.includes('第4期') ? '第4期套票' : n.includes('第3期') ? '第3期套票' : n.includes('第2期') ? '第2期套票' : '第1期套票';
           }
         } else {
-          titleEl.textContent = '🔄 Renew 套票：' + s.name;
-          sesLabel.textContent = 'Renew 堂數';
+          titleEl.textContent = '🔄 Renew 套票：' + s.name; sesLabel.textContent = 'Renew 堂數';
           const pkgNum = Number(s.totalSessions) || 10;
-          sesInp.value = pkgNum;
-          amtInp.value = pkgNum * (Number(s.rate) || 0);
+          sesInp.value = pkgNum; amtInp.value = pkgNum * (Number(s.rate) || 0);
         }
       } else {
         const m = state.groupMembers.find(x => x.id === targetId);
         if (!m) return;
-        if (action === 'attend') {
-          titleEl.textContent = '✅ 小組班打卡：' + m.name;
-          sesLabel.textContent = '上堂節數';
-          sesInp.value = 1;
-          amtInp.value = Number(m.rate) || 0;
-        } else {
+        if (action === 'attend') { titleEl.textContent = '✅ 小組班打卡：' + m.name; sesLabel.textContent = '上堂節數'; sesInp.value = 1; amtInp.value = Number(m.rate) || 0; }
+        else {
           const over = Math.max(0, (Number(m.attended) || 0) - (Number(m.totalPackage) || 0));
-          titleEl.textContent = '💰 結清 / 加堂：' + m.name;
-          sesLabel.textContent = '加購堂數';
-          sesInp.value = over > 0 ? over : 5;
-          amtInp.value = (over > 0 ? over : 5) * (Number(m.rate) || 0);
+          titleEl.textContent = '💰 結清 / 加堂：' + m.name; sesLabel.textContent = '加購堂數';
+          sesInp.value = over > 0 ? over : 5; amtInp.value = (over > 0 ? over : 5) * (Number(m.rate) || 0);
         }
       }
       openModal('modal-checkin');
@@ -2183,23 +1638,13 @@ const INITIAL_GROUP_MEMBERS = [
       const targetType = document.getElementById('ci-target-type').value;
       const targetId = document.getElementById('ci-target-id').value;
       const action = document.getElementById('ci-action').value;
-
-      const dNum = Number(document.getElementById('ci-day').value);
-      const mNum = Number(document.getElementById('ci-month').value);
-      const yNum = Number(document.getElementById('ci-year').value);
-      const rawDate = String(dNum).padStart(2, '0') + '-' + String(mNum).padStart(2, '0') + '-' + String(yNum);
-      const isoDate = (dNum >= 1 && dNum <= 31 && mNum >= 1 && mNum <= 12 && yNum >= 2000 && yNum <= 2100)
-        ? displayToIso(rawDate)
-        : null;
+      const d = Number(document.getElementById('ci-day').value), mo = Number(document.getElementById('ci-month').value), y = Number(document.getElementById('ci-year').value);
+      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100) ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y)) : null;
       if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
-
       const sessions = Math.max(0, Number(document.getElementById('ci-sessions').value) || 0);
       const amount = Number(document.getElementById('ci-amount').value) || 0;
       const note = document.getElementById('ci-note').value.trim();
-      const cycleGroup = document.getElementById('ci-cycle-group');
-      const selectedCycle = (cycleGroup && cycleGroup.style.display !== 'none')
-        ? document.getElementById('ci-cycle').value
-        : '';
+      const selectedCycle = document.getElementById('ci-cycle-group').style.display !== 'none' ? document.getElementById('ci-cycle').value : '';
 
       pushUndo();
       if (targetType === 'pt') {
@@ -2210,56 +1655,34 @@ const INITIAL_GROUP_MEMBERS = [
             s.remainingSessions = (Number(s.remainingSessions) || 0) - sessions;
             s.completedInCycle = (Number(s.completedInCycle) || 0) + sessions;
           }
-          const finalNote = selectedCycle
-            ? (note ? selectedCycle + '｜' + note : selectedCycle)
-            : (note || '上堂打卡');
-          state.logs.unshift({
-            id: genId('log'), date: isoDate, category: 'pt',
-            studentId: s.id, title: s.name, note: finalNote,
-            amount, sessions
-          });
-          showToast('已打卡：' + s.name + (selectedCycle ? '（' + selectedCycle + '）' : ''), 'success');
+          const finalNote = selectedCycle ? (note ? selectedCycle + '｜' + note : selectedCycle) : (note || '上堂打卡');
+          state.logs.unshift({ id: genId('log'), date: isoDate, category: 'pt', studentId: s.id, title: s.name, note: finalNote, amount, sessions });
+          showToast('已打卡：' + s.name, 'success');
         } else {
           s.totalSessions = sessions || s.totalSessions || 10;
           s.remainingSessions = (Number(s.remainingSessions) || 0) + sessions;
           s.completedInCycle = 0;
-          state.logs.unshift({
-            id: genId('log'), date: isoDate, category: 'pt',
-            studentId: s.id, title: s.name + ' (Renew)', note: note || ('Renew ' + sessions + ' 堂'),
-            amount, sessions: 0
-          });
-          showToast('已 Renew：' + s.name + ' (' + sessions + '堂)', 'success');
+          state.logs.unshift({ id: genId('log'), date: isoDate, category: 'pt', studentId: s.id, title: s.name + ' (Renew)', note: note || ('Renew ' + sessions + ' 堂'), amount, sessions: 0 });
+          showToast('已 Renew：' + s.name, 'success');
         }
       } else {
         const m = state.groupMembers.find(x => x.id === targetId);
         if (!m) return;
         if (action === 'attend') {
           m.attended = (Number(m.attended) || 0) + sessions;
-          state.logs.unshift({
-            id: genId('log'), date: isoDate, category: 'group',
-            memberId: m.id, title: m.name, note: note || '小組班打卡',
-            amount, sessions
-          });
+          state.logs.unshift({ id: genId('log'), date: isoDate, category: 'group', memberId: m.id, title: m.name, note: note || '小組班打卡', amount, sessions });
           showToast('已打卡：' + m.name, 'success');
         } else {
           m.totalPackage = (Number(m.totalPackage) || 0) + sessions;
-          state.logs.unshift({
-            id: genId('log'), date: isoDate, category: 'group',
-            memberId: m.id, title: m.name + ' (結清/加堂)', note: note || ('加購 ' + sessions + ' 堂'),
-            amount, sessions: 0
-          });
+          state.logs.unshift({ id: genId('log'), date: isoDate, category: 'group', memberId: m.id, title: m.name + ' (結清加堂)', note: note || ('加購 ' + sessions + ' 堂'), amount, sessions: 0 });
           showToast('已結清／加堂：' + m.name, 'success');
         }
       }
-
-      saveState();
-      closeModal('modal-checkin');
-      renderAll();
+      saveState(); closeModal('modal-checkin'); renderAll();
     }
 
     function openHistoryModal(targetType, targetId) {
-      let title = '';
-      let list = [];
+      let title = '', list = [];
       if (targetType === 'pt') {
         const s = state.students.find(x => x.id === targetId);
         title = s ? ('📋 ' + s.name + ' 上課日子') : '📋 上課日子';
@@ -2274,129 +1697,67 @@ const INITIAL_GROUP_MEMBERS = [
       if (list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" class="center" style="color:var(--muted);padding:20px;">暫時未有紀錄</td></tr>';
       } else {
-        // 按日期由舊到新計算累計上到第幾堂（只計算 sessions > 0 的上堂紀錄）
         const chronoList = [...list].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
         const lessonNoMap = {};
         let runningNo = 0;
-        chronoList.forEach(l => {
-          const ses = Number(l.sessions) || 0;
-          if (ses > 0) {
-            runningNo += ses;
-            lessonNoMap[l.id] = runningNo;
-          }
-        });
-
-        const getHistoryRowClass = (l) => {
-          const note = (l.note || '').toLowerCase();
-          const title = (l.title || '').toLowerCase();
-          if (title.includes('renew') || title.includes('結清') || note.includes('renew') || note.includes('加購') || Number(l.sessions) === 0) {
-            return 'hist-renew';
-          }
-          if (note.includes('第1期')) return 'hist-cycle-1';
-          if (note.includes('第2期')) return 'hist-cycle-2';
-          if (note.includes('第3期')) return 'hist-cycle-3';
-          if (/第\s*\d+\s*期/.test(note)) return 'hist-cycle-4';
-          if (note.includes('單堂') || note.includes('逐堂') || note.includes('1次')) return 'hist-single';
+        chronoList.forEach(l => { const ses = Number(l.sessions) || 0; if (ses > 0) { runningNo += ses; lessonNoMap[l.id] = runningNo; } });
+        const getCls = l => {
+          const n = (l.note || '').toLowerCase(), t = (l.title || '').toLowerCase();
+          if (t.includes('renew') || t.includes('結清') || n.includes('renew') || n.includes('加購') || Number(l.sessions) === 0) return 'hist-renew';
+          if (n.includes('第1期')) return 'hist-cycle-1';
+          if (n.includes('第2期')) return 'hist-cycle-2';
+          if (n.includes('第3期')) return 'hist-cycle-3';
+          if (/第\s*\d+\s*期/.test(n)) return 'hist-cycle-4';
+          if (n.includes('單堂') || n.includes('逐堂') || n.includes('1次')) return 'hist-single';
           return '';
         };
         tbody.innerHTML = list.map(l => {
-          const noBadge = lessonNoMap[l.id]
-            ? ' <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(37,99,235,0.12);color:#1d4ed8;font-size:0.72rem;font-weight:700;">第' + lessonNoMap[l.id] + '堂</span>'
-            : '';
-          return (
-            '<tr class="' + getHistoryRowClass(l) + '">' +
-              '<td style="white-space:nowrap;">' + isoToDisplay(l.date) + noBadge + '</td>' +
-              '<td>' + escapeHtml(l.title) + '</td>' +
-              '<td>' + escapeHtml(l.note || '') + '</td>' +
-              '<td class="center">' + (l.sessions || 0) + '</td>' +
-              '<td class="right">' + fmtMoney(l.amount) + '</td>' +
-              '<td class="center">' +
-                '<button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> ' +
-                '<button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button>' +
-              '</td>' +
-            '</tr>'
-          );
+          const noBadge = lessonNoMap[l.id] ? ' <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(59,130,246,0.2);color:#93c5fd;font-size:0.72rem;font-weight:700;">第' + lessonNoMap[l.id] + '堂</span>' : '';
+          return '<tr class="' + getCls(l) + '"><td style="white-space:nowrap;">' + isoToDisplay(l.date) + noBadge + '</td><td>' + escapeHtml(l.title) + '</td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right">' + fmtMoney(l.amount) + '</td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button></td></tr>';
         }).join('');
       }
       openModal('modal-history');
     }
 
-    // =========================================================================
-    // 10. 學校排球總覽與入帳
-    // =========================================================================
     function renderVolleyballSummary() {
       const tbody = document.getElementById('vb-summary-tbody');
       if (state.schools.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" class="center" style="color:var(--muted);">暫時未有學校，請按「＋ 新增學校」</td></tr>';
         return;
       }
-
       let grandCheck = 0, grandOut = 0, grandAll = 0;
       const rows = state.schools.map(school => {
         const sLogs = state.logs.filter(l => l.category === 'volleyball' && l.title === school);
         const mLogs = sLogs.filter(l => (l.date || '').startsWith(currentMonth));
         const mCheck = mLogs.filter(l => l.payMethod === '學校支票').reduce((a, b) => a + (Number(b.amount) || 0), 0);
         const mOut = mLogs.filter(l => l.payMethod === '外展').reduce((a, b) => a + (Number(b.amount) || 0), 0);
-        const mSum = mCheck + mOut;
         const allSum = sLogs.reduce((a, b) => a + (Number(b.amount) || 0), 0);
         grandCheck += mCheck; grandOut += mOut; grandAll += allSum;
-
-        return (
-          '<tr>' +
-            '<td><strong>' + escapeHtml(school) + '</strong></td>' +
-            '<td class="center">' + fmtMoney(mCheck) + '</td>' +
-            '<td class="center">' + fmtMoney(mOut) + '</td>' +
-            '<td class="center"><strong>' + fmtMoney(mSum) + '</strong></td>' +
-            '<td class="center" style="color:var(--muted);">' + fmtMoney(allSum) + '</td>' +
-            '<td class="center">' +
-              '<button class="btn btn-sm btn-danger" data-school="' + escapeHtml(school) + '" onclick="confirmRemoveSchool(this.dataset.school)">✕ 移除學校</button>' +
-            '</td>' +
-          '</tr>'
-        );
+        return '<tr><td><strong>' + escapeHtml(school) + '</strong></td><td class="center">' + fmtMoney(mCheck) + '</td><td class="center">' + fmtMoney(mOut) + '</td><td class="center"><strong>' + fmtMoney(mCheck + mOut) + '</strong></td><td class="center" style="color:var(--muted);">' + fmtMoney(allSum) + '</td><td class="center"><button class="btn btn-sm btn-danger" data-school="' + escapeHtml(school) + '" onclick="confirmRemoveSchool(this.dataset.school)">✕ 移除學校</button></td></tr>';
       });
-
-      rows.push(
-        '<tr style="background:#f8fafc;font-weight:800;">' +
-          '<td>合計</td>' +
-          '<td class="center">' + fmtMoney(grandCheck) + '</td>' +
-          '<td class="center">' + fmtMoney(grandOut) + '</td>' +
-          '<td class="center">' + fmtMoney(grandCheck + grandOut) + '</td>' +
-          '<td class="center">' + fmtMoney(grandAll) + '</td>' +
-          '<td></td>' +
-        '</tr>'
-      );
-
+      rows.push('<tr style="background:rgba(255,255,255,0.04);font-weight:800;"><td>合計</td><td class="center">' + fmtMoney(grandCheck) + '</td><td class="center">' + fmtMoney(grandOut) + '</td><td class="center">' + fmtMoney(grandCheck + grandOut) + '</td><td class="center">' + fmtMoney(grandAll) + '</td><td></td></tr>');
       tbody.innerHTML = rows.join('');
     }
 
     function openAddSchoolModal() {
       openRenameModal('＋ 新增學校', '學校名稱', '', newName => {
-        if (state.schools.includes(newName)) {
-          showToast('呢間學校已經存在', 'error');
-          return;
-        }
-        pushUndo();
-        state.schools.push(newName);
-        saveState();
-        renderVolleyballSummary();
-        showToast('已新增學校：' + newName, 'success');
+        if (state.schools.includes(newName)) { showToast('呢間學校已經存在', 'error'); return; }
+        pushUndo(); state.schools.push(newName); saveState(); renderVolleyballSummary(); showToast('已新增學校：' + newName, 'success');
       });
     }
 
     function confirmRemoveSchool(school) {
       openConfirmModal('移除學校', '確定要移除「' + school + '」嗎？（歷史入帳紀錄會保留）', () => {
-        pushUndo();
-        state.schools = state.schools.filter(s => s !== school);
-        saveState();
-        renderVolleyballSummary();
-        showToast('已移除學校：' + school, 'success');
+        pushUndo(); state.schools = state.schools.filter(s => s !== school); saveState(); renderVolleyballSummary(); showToast('已移除學校：' + school, 'success');
       });
     }
 
     function openVolleyballModal() {
-      const sel = document.getElementById('vb-school');
-      sel.innerHTML = state.schools.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
-      document.getElementById('vb-date').value = isoToDisplay(getTodayISO());
+      document.getElementById('vb-school').innerHTML = state.schools.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
+      const p = getTodayISO().split('-');
+      document.getElementById('vb-year').value = p[0];
+      document.getElementById('vb-month').value = Number(p[1]);
+      document.getElementById('vb-day').value = Number(p[2]);
       document.getElementById('vb-amount').value = '';
       document.getElementById('vb-note').value = '';
       openModal('modal-volleyball');
@@ -2405,31 +1766,29 @@ const INITIAL_GROUP_MEMBERS = [
     function saveVolleyballIncome() {
       const school = document.getElementById('vb-school').value;
       const method = document.getElementById('vb-method').value;
-      const isoDate = displayToIso(document.getElementById('vb-date').value);
+      const d = Number(document.getElementById('vb-day').value);
+      const mo = Number(document.getElementById('vb-month').value);
+      const y = Number(document.getElementById('vb-year').value);
+      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
+        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
+        : null;
       const amount = Number(document.getElementById('vb-amount').value) || 0;
       const note = document.getElementById('vb-note').value.trim();
 
       if (!school) { showToast('請先新增並選擇學校', 'error'); return; }
-      if (!isoDate) { showToast('日期格式錯誤，請用 DD-MM-YYYY', 'error'); return; }
+      if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
       if (amount <= 0) { showToast('請輸入大於 0 的總金額', 'error'); return; }
 
       pushUndo();
-      state.logs.unshift({
-        id: genId('log'), date: isoDate, category: 'volleyball',
-        payMethod: method, title: school, note: note || method,
-        amount, sessions: 0
-      });
-      saveState();
-      closeModal('modal-volleyball');
-      renderAll();
-      showToast('已入帳：' + school + ' ' + method + ' ' + fmtMoney(amount), 'success');
+      state.logs.unshift({ id: genId('log'), date: isoDate, category: 'volleyball', payMethod: method, title: school, note: note || method, amount, sessions: 0 });
+      saveState(); closeModal('modal-volleyball'); renderAll(); showToast('已入帳：' + school + ' ' + fmtMoney(amount), 'success');
     }
 
     function openOtherIncomeModal() {
-      const todayParts = getTodayISO().split('-');
-      document.getElementById('other-year').value = todayParts[0];
-      document.getElementById('other-month').value = Number(todayParts[1]);
-      document.getElementById('other-day').value = Number(todayParts[2]);
+      const p = getTodayISO().split('-');
+      document.getElementById('other-year').value = p[0];
+      document.getElementById('other-month').value = Number(p[1]);
+      document.getElementById('other-day').value = Number(p[2]);
       document.getElementById('other-amount').value = '';
       document.getElementById('other-title').value = '';
       document.getElementById('other-note').value = '';
@@ -2437,12 +1796,11 @@ const INITIAL_GROUP_MEMBERS = [
     }
 
     function saveOtherIncome() {
-      const dNum = Number(document.getElementById('other-day').value);
-      const mNum = Number(document.getElementById('other-month').value);
-      const yNum = Number(document.getElementById('other-year').value);
-      const rawDate = String(dNum).padStart(2, '0') + '-' + String(mNum).padStart(2, '0') + '-' + String(yNum);
-      const isoDate = (dNum >= 1 && dNum <= 31 && mNum >= 1 && mNum <= 12 && yNum >= 2000 && yNum <= 2100)
-        ? displayToIso(rawDate)
+      const d = Number(document.getElementById('other-day').value);
+      const mo = Number(document.getElementById('other-month').value);
+      const y = Number(document.getElementById('other-year').value);
+      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
+        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
         : null;
       const amount = Number(document.getElementById('other-amount').value) || 0;
       const title = document.getElementById('other-title').value.trim() || '其他收入';
@@ -2452,58 +1810,23 @@ const INITIAL_GROUP_MEMBERS = [
       if (amount <= 0) { showToast('請輸入金額', 'error'); return; }
 
       pushUndo();
-      state.logs.unshift({
-        id: genId('log'), date: isoDate, category: 'other',
-        title, note, amount, sessions: 0
-      });
-      saveState();
-      closeModal('modal-other');
-      renderAll();
-      showToast('已新增其他收入：' + fmtMoney(amount), 'success');
+      state.logs.unshift({ id: genId('log'), date: isoDate, category: 'other', title, note, amount, sessions: 0 });
+      saveState(); closeModal('modal-other'); renderAll(); showToast('已新增其他收入：' + fmtMoney(amount), 'success');
     }
 
-    // =========================================================================
-    // 11. 明細紀錄表與篩選
-    // =========================================================================
     function renderLogsTable() {
       const cat = document.getElementById('log-filter-cat').value;
       const q = document.getElementById('log-search').value.trim().toLowerCase();
-
       const filtered = state.logs.filter(l => {
         if (cat !== 'all' && l.category !== cat) return false;
-        if (q) {
-          const hay = ((l.title || '') + ' ' + (l.note || '') + ' ' + (l.payMethod || '')).toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !((l.title || '') + ' ' + (l.note || '') + ' ' + (l.payMethod || '')).toLowerCase().includes(q)) return false;
         return true;
       });
-
       const tbody = document.getElementById('logs-tbody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="center" style="color:var(--muted);padding:24px;">暫時未有符合條件的紀錄</td></tr>';
-        return;
-      }
-
+      if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="center" style="color:var(--muted);padding:24px;">暫時未有符合條件的紀錄</td></tr>'; return; }
       tbody.innerHTML = filtered.map(l => {
-        const badge = l.category === 'pt' ? '<span class="badge badge-blue">PT</span>'
-          : l.category === 'group' ? '<span class="badge badge-blue" style="background:#e0e7ff;color:#3730a3;">小組班</span>'
-          : l.category === 'volleyball' ? '<span class="badge badge-amber">排球·' + escapeHtml(l.payMethod || '') + '</span>'
-          : '<span class="badge badge-purple">其他收入</span>';
-
-        return (
-          '<tr>' +
-            '<td>' + isoToDisplay(l.date) + '</td>' +
-            '<td>' + badge + '</td>' +
-            '<td><strong>' + escapeHtml(l.title) + '</strong></td>' +
-            '<td>' + escapeHtml(l.note || '') + '</td>' +
-            '<td class="center">' + (l.sessions || 0) + '</td>' +
-            '<td class="right"><strong>' + fmtMoney(l.amount) + '</strong></td>' +
-            '<td class="center">' +
-              '<button class="btn btn-sm" data-id="' + l.id + '" onclick="openEditLogModal(this.dataset.id)">編輯</button> ' +
-              '<button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, false)">刪除</button>' +
-            '</td>' +
-          '</tr>'
-        );
+        const badge = l.category === 'pt' ? '<span class="badge badge-blue">PT</span>' : l.category === 'group' ? '<span class="badge badge-blue" style="background:rgba(99,102,241,0.2);color:#c7d2fe;">小組班</span>' : l.category === 'volleyball' ? '<span class="badge badge-amber">排球·' + escapeHtml(l.payMethod || '') + '</span>' : '<span class="badge badge-purple">其他收入</span>';
+        return '<tr><td>' + isoToDisplay(l.date) + '</td><td>' + badge + '</td><td><strong>' + escapeHtml(l.title) + '</strong></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + fmtMoney(l.amount) + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, false)">刪除</button></td></tr>';
       }).join('');
     }
 
@@ -2526,212 +1849,111 @@ const INITIAL_GROUP_MEMBERS = [
       const l = state.logs.find(x => x.id === id);
       if (!l) return;
       pushUndo();
-      l.date = isoDate;
-      l.sessions = Number(document.getElementById('el-sessions').value) || 0;
-      l.title = document.getElementById('el-title').value.trim();
-      l.amount = Number(document.getElementById('el-amount').value) || 0;
-      l.note = document.getElementById('el-note').value.trim();
-      saveState();
-      closeModal('modal-edit-log');
-      renderAll();
-      showToast('已更新紀錄', 'success');
+      l.date = isoDate; l.sessions = Number(document.getElementById('el-sessions').value) || 0;
+      l.title = document.getElementById('el-title').value.trim(); l.amount = Number(document.getElementById('el-amount').value) || 0; l.note = document.getElementById('el-note').value.trim();
+      saveState(); closeModal('modal-edit-log'); renderAll(); showToast('已更新紀錄', 'success');
     }
 
     function deleteLog(id, fromHistory) {
       openConfirmModal('刪除紀錄', '確定要刪除呢筆紀錄嗎？', () => {
-        pushUndo();
-        state.logs = state.logs.filter(x => x.id !== id);
-        saveState();
-        renderAll();
+        pushUndo(); state.logs = state.logs.filter(x => x.id !== id); saveState(); renderAll();
         if (fromHistory) closeModal('modal-history');
         showToast('已刪除紀錄', 'success');
       });
     }
 
-    // =========================================================================
-    // 12. 廣東話教練助手
-    // =========================================================================
-    function fillAssistant(txt) {
-      const inp = document.getElementById('assistant-input');
-      inp.value = txt;
-      inp.focus();
-    }
+    function fillAssistant(txt) { const inp = document.getElementById('assistant-input'); inp.value = txt; inp.focus(); }
 
     function runAssistant() {
       const raw = document.getElementById('assistant-input').value.trim();
       const replyEl = document.getElementById('assistant-reply');
       if (!raw) return;
-
       const today = getTodayISO();
       let reply = '';
 
-      // 1) 其他收入 xxx 備註
       const otherMatch = raw.match(/其他收入\s*(\d+)\s*(.*)/);
       if (otherMatch) {
-        const amt = Number(otherMatch[1]);
-        const note = otherMatch[2].trim() || '其他收入';
-        pushUndo();
-        state.logs.unshift({
-          id: genId('log'), date: today, category: 'other',
-          title: note, note: '助手快捷入帳', amount: amt, sessions: 0
-        });
-        saveState(); renderAll();
-        reply = '已幫你入咗一筆其他收入：' + note + ' ' + fmtMoney(amt) + ' ✅';
+        const amt = Number(otherMatch[1]), note = otherMatch[2].trim() || '其他收入';
+        pushUndo(); state.logs.unshift({ id: genId('log'), date: today, category: 'other', title: note, note: '助手快捷入帳', amount: amt, sessions: 0 });
+        saveState(); renderAll(); reply = '已幫你入咗一筆其他收入：' + note + ' ' + fmtMoney(amt) + ' ✅';
       } else {
-        // 2) 學校排球 支票 / 外展
         const schoolHit = state.schools.find(sc => raw.toLowerCase().includes(sc.toLowerCase()));
         if (schoolHit && (raw.includes('支票') || raw.includes('外展'))) {
           const amtMatch = raw.match(/(\d+(?:\.\d+)?)/);
           if (amtMatch) {
-            const amt = Number(amtMatch[1]);
-            const method = raw.includes('外展') ? '外展' : '學校支票';
-            pushUndo();
-            state.logs.unshift({
-              id: genId('log'), date: today, category: 'volleyball',
-              payMethod: method, title: schoolHit, note: '助手快捷入帳', amount: amt, sessions: 0
-            });
-            saveState(); renderAll();
-            reply = '已幫你入帳：' + schoolHit + ' ' + method + ' ' + fmtMoney(amt) + ' 🏐✅';
+            const amt = Number(amtMatch[1]), method = raw.includes('外展') ? '外展' : '學校支票';
+            pushUndo(); state.logs.unshift({ id: genId('log'), date: today, category: 'volleyball', payMethod: method, title: schoolHit, note: '助手快捷入帳', amount: amt, sessions: 0 });
+            saveState(); renderAll(); reply = '已幫你入帳：' + schoolHit + ' ' + method + ' ' + fmtMoney(amt) + ' 🏐✅';
           }
         }
       }
 
-      // 3) PT 學生打卡 / Renew
       if (!reply) {
         const stu = state.students.find(s => raw.toLowerCase().includes(s.name.toLowerCase()));
         if (stu) {
           if (raw.toLowerCase().includes('renew') || raw.includes('續')) {
-            const m = raw.match(/(\d+)\s*堂/);
-            const num = m ? Number(m[1]) : (stu.totalSessions || 10);
-            const amt = num * stu.rate;
-            pushUndo();
-            stu.totalSessions = num;
-            stu.remainingSessions = Number(stu.remainingSessions) + num;
-            stu.completedInCycle = 0;
-            state.logs.unshift({
-              id: genId('log'), date: today, category: 'pt',
-              studentId: stu.id, title: stu.name + ' (Renew)', note: '助手 Renew ' + num + ' 堂', amount: amt, sessions: 0
-            });
-            saveState(); renderAll();
-            reply = '已幫 ' + stu.name + ' Renew ' + num + ' 堂套票，入帳 ' + fmtMoney(amt) + ' 🔄✅';
+            const m = raw.match(/(\d+)\s*堂/), num = m ? Number(m[1]) : (stu.totalSessions || 10), amt = num * stu.rate;
+            pushUndo(); stu.totalSessions = num; stu.remainingSessions = Number(stu.remainingSessions) + num; stu.completedInCycle = 0;
+            state.logs.unshift({ id: genId('log'), date: today, category: 'pt', studentId: stu.id, title: stu.name + ' (Renew)', note: '助手 Renew ' + num + ' 堂', amount: amt, sessions: 0 });
+            saveState(); renderAll(); reply = '已幫 ' + stu.name + ' Renew ' + num + ' 堂套票，入帳 ' + fmtMoney(amt) + ' 🔄✅';
           } else if (raw.includes('上堂') || raw.includes('打卡')) {
-            const amt = stu.rate;
             pushUndo();
-            if (stu.billingType === 'package') {
-              stu.remainingSessions = Math.max(0, Number(stu.remainingSessions) - 1);
-              stu.completedInCycle = (Number(stu.completedInCycle) || 0) + 1;
-            }
-            state.logs.unshift({
-              id: genId('log'), date: today, category: 'pt',
-              studentId: stu.id, title: stu.name, note: '助手打卡上堂', amount: amt, sessions: 1
-            });
-            saveState(); renderAll();
-            reply = '已幫 ' + stu.name + ' 打卡上 1 堂，計入 ' + fmtMoney(amt) + (stu.billingType === 'package' ? '（套票剩餘 ' + stu.remainingSessions + ' 堂）' : '') + ' ✅';
+            if (stu.billingType === 'package') { stu.remainingSessions = Math.max(0, Number(stu.remainingSessions) - 1); stu.completedInCycle = (Number(stu.completedInCycle) || 0) + 1; }
+            state.logs.unshift({ id: genId('log'), date: today, category: 'pt', studentId: stu.id, title: stu.name, note: '助手打卡上堂', amount: stu.rate, sessions: 1 });
+            saveState(); renderAll(); reply = '已幫 ' + stu.name + ' 打卡上 1 堂，計入 ' + fmtMoney(stu.rate) + ' ✅';
           }
         }
       }
 
-      // 4) 小組班打卡
       if (!reply) {
         const mem = state.groupMembers.find(m => raw.toLowerCase().includes(m.name.toLowerCase()));
         if (mem && (raw.includes('上堂') || raw.includes('打卡'))) {
-          const amt = mem.rate;
-          pushUndo();
-          mem.attended = (Number(mem.attended) || 0) + 1;
-          state.logs.unshift({
-            id: genId('log'), date: today, category: 'group',
-            memberId: mem.id, title: mem.name, note: '助手小組打卡', amount: amt, sessions: 1
-          });
-          saveState(); renderAll();
-          reply = '已幫小組學員 ' + mem.name + ' 打卡上 1 堂，計入 ' + fmtMoney(amt) + '（累計已上 ' + mem.attended + ' 堂）✅';
+          pushUndo(); mem.attended = (Number(mem.attended) || 0) + 1;
+          state.logs.unshift({ id: genId('log'), date: today, category: 'group', memberId: mem.id, title: mem.name, note: '助手小組打卡', amount: mem.rate, sessions: 1 });
+          saveState(); renderAll(); reply = '已幫小組學員 ' + mem.name + ' 打卡上 1 堂 ✅';
         }
       }
 
-      if (!reply) {
-        reply = '唔好意思，暫時聽唔明呢句指令 😅 試下：「Jason 今日上堂」、「St.Andrew 支票 3600」、「Koey renew 10堂」或「其他收入 500」';
-      } else {
-        document.getElementById('assistant-input').value = '';
-      }
-      replyEl.textContent = reply;
-      replyEl.style.display = 'block';
+      if (!reply) reply = '唔好意思，暫時聽唔明呢句指令 😅 試下：「Jason 今日上堂」、「St.Andrew 支票 3600」、「Koey renew 10堂」或「其他收入 500」';
+      else document.getElementById('assistant-input').value = '';
+      replyEl.textContent = reply; replyEl.style.display = 'block';
     }
 
-    // =========================================================================
-    // 13. JSON 備份/還原、CSV 匯出與重設
-    // =========================================================================
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'CoachProHK_backup_' + getTodayISO() + '.json';
-      a.click();
-      URL.revokeObjectURL(a.href);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'CoachProHK_backup_' + getTodayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href);
       showToast('已匯出 JSON 備份', 'success');
     }
 
     function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed || !Array.isArray(parsed.students)) {
-            showToast('JSON 格式不正確', 'error');
-            return;
-          }
+          if (!parsed || !Array.isArray(parsed.students)) { showToast('JSON 格式不正確', 'error'); return; }
           pushUndo();
-          state = {
-            students: parsed.students,
-            groupMembers: Array.isArray(parsed.groupMembers) ? parsed.groupMembers : clone(INITIAL_GROUP_MEMBERS),
-            schools: Array.isArray(parsed.schools) ? parsed.schools : clone(INITIAL_SCHOOLS),
-            logs: Array.isArray(parsed.logs) ? parsed.logs : []
-          };
-          saveState();
-          renderAll();
-          showToast('已成功還原 JSON 備份', 'success');
-        } catch (err) {
-          showToast('讀取 JSON 失敗', 'error');
-        }
+          state = { students: parsed.students, groupMembers: Array.isArray(parsed.groupMembers) ? parsed.groupMembers : clone(INITIAL_GROUP_MEMBERS), schools: Array.isArray(parsed.schools) ? parsed.schools : clone(INITIAL_SCHOOLS), logs: Array.isArray(parsed.logs) ? parsed.logs : [] };
+          saveState(); renderAll(); showToast('已成功還原 JSON 備份', 'success');
+        } catch (err) { showToast('讀取 JSON 失敗', 'error'); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      reader.readAsText(file); event.target.value = '';
     }
 
     function exportCSV() {
       const headers = ['日期', '類別', '方式', '項目', '備註', '堂數', '金額'];
-      const rows = state.logs.map(l => [
-        isoToDisplay(l.date),
-        l.category,
-        l.payMethod || '',
-        '"' + String(l.title || '').replace(/"/g, '""') + '"',
-        '"' + String(l.note || '').replace(/"/g, '""') + '"',
-        l.sessions || 0,
-        l.amount || 0
-      ].join(','));
-      const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'CoachProHK_logs_' + getTodayISO() + '.csv';
-      a.click();
-      URL.revokeObjectURL(a.href);
+      const rows = state.logs.map(l => [isoToDisplay(l.date), l.category, l.payMethod || '', '"' + String(l.title || '').replace(/"/g, '""') + '"', '"' + String(l.note || '').replace(/"/g, '""') + '"', l.sessions || 0, l.amount || 0].join(','));
+      const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'CoachProHK_logs_' + getTodayISO() + '.csv'; a.click(); URL.revokeObjectURL(a.href);
       showToast('已匯出 CSV 明細表', 'success');
     }
 
     function confirmReset() {
       openConfirmModal('重設所有資料', '確定要重設為初始名單並清除所有收入紀錄嗎？此操作可透過「復原」取消。', () => {
-        pushUndo();
-        state = createDefaultState();
-        saveState();
-        renderAll();
-        showToast('已重設為初始資料', 'success');
+        pushUndo(); state = createDefaultState(); saveState(); renderAll(); showToast('已重設為初始資料', 'success');
       });
     }
 
-    // =========================================================================
-    // 14. 啟動
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderAll();
