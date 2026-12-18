@@ -353,6 +353,123 @@
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+    /* 本月總收入圓型圖 Modal 樣式 */
+    .chart-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 6px 0;
+    }
+    .donut-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 20px;
+    }
+    .donut-center-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .donut-center-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .chart-legend-list {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .chart-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .chart-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .chart-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .chart-cat-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .chart-legend-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .chart-cat-amt {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .chart-cat-pct {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 54px;
+      text-align: center;
+    }
+    .chart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 560px) {
+      .chart-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .chart-legend-list {
+        flex: 1;
+      }
+    }
+
     @media (max-width: 768px) {
       .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -785,6 +902,22 @@
       </div>
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('modal-history')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5b: 本月總收入圓型圖分佈（純 SVG） -->
+  <div class="modal-overlay" id="modal-total-chart">
+    <div class="modal wide">
+      <div class="modal-header">
+        <span id="total-chart-title">📊 本月收入與支出佔比</span>
+        <button class="icon-btn" onclick="closeModal('modal-total-chart')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="total-chart-content"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-total-chart')">關閉</button>
       </div>
     </div>
   </div>
@@ -1318,6 +1451,76 @@
       return false;
     }
 
+    // 判斷是否為套票 Renew／結清加堂紀錄（不計入本月總收入、圓型圖及本月 PT 收入）
+    function isRenewPackageLog(l) {
+      if (!l || (l.category !== 'pt' && l.category !== 'group')) return false;
+      if (Number(l.sessions) === 0) return true;
+      const text = ((l.title || '') + ' ' + (l.note || '')).toLowerCase();
+      return text.includes('renew') || text.includes('結清加堂');
+    }
+
+    // 共用：渲染純 SVG Donut Chart Modal
+    function renderDonutChartModal(title, centerLabel, centerValue, items, centerColor, emptyText) {
+      document.getElementById('total-chart-title').textContent = title;
+      const contentEl = document.getElementById('total-chart-content');
+      const totalVolume = items.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+
+      if (totalVolume <= 0) {
+        contentEl.innerHTML = '<div class="chart-empty">' + escapeHtml(emptyText || '本月暫時未有相關紀錄') + '</div>';
+        openModal('modal-total-chart');
+        return;
+      }
+
+      const radius = 78;
+      const circumference = 2 * Math.PI * radius;
+      let cumulativeOffset = 0;
+
+      const segmentsSvg = items
+        .filter(item => item.amount > 0)
+        .map(item => {
+          const frac = item.amount / totalVolume;
+          const dashLen = frac * circumference;
+          const seg = '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="' + item.color + '" stroke-width="26" stroke-dasharray="' + dashLen.toFixed(2) + ' ' + circumference.toFixed(2) + '" stroke-dashoffset="' + (-cumulativeOffset).toFixed(2) + '" stroke-linecap="butt"></circle>';
+          cumulativeOffset += dashLen;
+          return seg;
+        }).join('');
+
+      const legendHtml = items.map(item => {
+        const pct = totalVolume > 0 ? ((item.amount / totalVolume) * 100).toFixed(1) : '0.0';
+        const amtText = item.isExpense && item.amount > 0 ? ('-' + fmtMoney(item.amount)) : fmtMoney(item.amount);
+        const amtStyle = item.isExpense && item.amount > 0 ? 'color:#fca5a5;' : '';
+        return '<div class="chart-legend-item">' +
+          '<div class="chart-legend-left">' +
+            '<span class="chart-color-dot" style="background:' + item.color + ';"></span>' +
+            '<span class="chart-cat-name">' + escapeHtml(item.label) + '</span>' +
+          '</div>' +
+          '<div class="chart-legend-right">' +
+            '<span class="chart-cat-amt" style="' + amtStyle + '">' + amtText + '</span>' +
+            '<span class="chart-cat-pct">' + pct + '%</span>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      const centerAmtText = centerValue < 0 ? ('-' + fmtMoney(Math.abs(centerValue))) : fmtMoney(centerValue);
+
+      contentEl.innerHTML =
+        '<div class="chart-layout">' +
+          '<div class="donut-wrap">' +
+            '<svg class="donut-svg" viewBox="0 0 200 200" role="img" aria-label="' + escapeHtml(title) + '">' +
+              '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="#1f1f1f" stroke-width="26"></circle>' +
+              segmentsSvg +
+            '</svg>' +
+            '<div class="donut-center">' +
+              '<div class="donut-center-label">' + escapeHtml(centerLabel) + '</div>' +
+              '<div class="donut-center-value" style="color:' + (centerColor || '#ffffff') + ';">' + centerAmtText + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="chart-legend-list">' + legendHtml + '</div>' +
+        '</div>';
+
+      openModal('modal-total-chart');
+    }
+
     function renderDashboard() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth));
       const currentYear = currentMonth.slice(0, 4);
@@ -1329,12 +1532,13 @@
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         const ses = Number(l.sessions) || 0;
+        const isRenew = isRenewPackageLog(l);
         if (l.category === 'expense') {
           expense += amt;
         } else {
-          grossTotal += amt;
+          if (!isRenew) grossTotal += amt;
           if (l.category === 'pt' || l.category === 'group') {
-            ptAndGrp += amt;
+            if (!isRenew) ptAndGrp += amt;
             ptSessions += ses;
           } else if (l.category === 'volleyball') {
             vb += amt;
@@ -1360,17 +1564,212 @@
         '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')"><div class="stat-label">本年收入 (' + currentYear + ' 年帳面累計) <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(yearBookIncome) + '</div><div class="stat-sub">全年各月帳面實收總和</div></div>';
     }
 
-    function openStatBreakdownModal(type) {
+    // 開啟「本月總收入」圓型圖 Modal（純 SVG Donut Chart）
+    function openTotalChartModal() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth));
+      let pt = 0, grp = 0, vb = 0, other = 0, exp = 0;
+
+      mLogs.forEach(l => {
+        const amt = Number(l.amount) || 0;
+        if (isRenewPackageLog(l)) return;
+        if (l.category === 'pt') pt += amt;
+        else if (l.category === 'group') grp += amt;
+        else if (l.category === 'volleyball') vb += amt;
+        else if (l.category === 'other') other += amt;
+        else if (l.category === 'expense') exp += amt;
+      });
+
+      const netIncome = (pt + grp + vb + other) - exp;
+      const items = [
+        { key: 'pt', label: 'PT 課堂', color: '#3b82f6', amount: pt, isExpense: false },
+        { key: 'group', label: '小組班', color: '#6366f1', amount: grp, isExpense: false },
+        { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
+        { key: 'other', label: '其他收入', color: '#a855f7', amount: other, isExpense: false },
+        { key: 'expense', label: '支出', color: '#f87171', amount: exp, isExpense: true }
+      ];
+
+      renderDonutChartModal(
+        '📊 本月收入與支出佔比 (' + currentMonth + ')',
+        '本月淨收入',
+        netIncome,
+        items,
+        netIncome < 0 ? '#fca5a5' : '#ffffff',
+        '本月暫時未有收入或支出紀錄'
+      );
+    }
+
+    // 開啟「本月 PT 收入（含小組班）」圓型圖 Modal（按學生人名／小組班名稱分類）
+    function openPtChartModal() {
+      const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && (l.category === 'pt' || l.category === 'group') && !isRenewPackageLog(l));
+      const palette = [
+        '#3b82f6', '#22d3ee', '#10b981', '#f97316', '#a855f7',
+        '#6366f1', '#ec4899', '#eab308', '#14b8a6', '#f43f5e',
+        '#84cc16', '#38bdf8', '#fb923c', '#c084fc'
+      ];
+      const bucket = {};
+
+      mLogs.forEach(l => {
+        const amt = Number(l.amount) || 0;
+        if (amt <= 0) return;
+
+        let label = '';
+        if (l.category === 'group') {
+          const mem = state.groupMembers.find(m => m.id === l.memberId);
+          label = (mem && mem.groupName) ? mem.groupName : (state.groupMembers.length > 0 ? (state.groupMembers[0].groupName || '健身小組班') : '健身小組班');
+        } else {
+          const stu = state.students.find(s => s.id === l.studentId);
+          label = (stu && stu.name) ? stu.name : (l.title || '未知學生');
+        }
+
+        bucket[label] = (bucket[label] || 0) + amt;
+      });
+
+      const entries = Object.entries(bucket).sort((a, b) => b[1] - a[1]);
+      const ptTotal = entries.reduce((acc, entry) => acc + entry[1], 0);
+      const items = entries.map(([label, amount], idx) => ({
+        key: 'pt_' + idx,
+        label,
+        color: palette[idx % palette.length],
+        amount,
+        isExpense: false
+      }));
+
+      renderDonutChartModal(
+        '💪 本月 PT 收入佔比 (' + currentMonth + ')',
+        '本月 PT 總收入',
+        ptTotal,
+        items,
+        '#ffffff',
+        '本月暫時未有 PT 或小組班上堂收入紀錄'
+      );
+    }
+
+    // 開啟「本月帳面收入（一次過實收）」圓型圖 Modal
+    function openBookIncomeChartModal() {
+      const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && isBookIncomeLog(l));
+      let renew = 0, singlePt = 0, singleGrp = 0, vb = 0, other = 0;
+
+      mLogs.forEach(l => {
+        const amt = Number(l.amount) || 0;
+        if (l.category === 'volleyball') vb += amt;
+        else if (l.category === 'other') other += amt;
+        else if (isRenewPackageLog(l)) renew += amt;
+        else if (l.category === 'pt') singlePt += amt;
+        else if (l.category === 'group') singleGrp += amt;
+      });
+
+      const bookTotal = renew + singlePt + singleGrp + vb + other;
+      const items = [
+        { key: 'renew', label: '套票 Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
+        { key: 'singlePt', label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
+        { key: 'singleGrp', label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
+        { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
+        { key: 'other', label: '其他收入', color: '#a855f7', amount: other, isExpense: false }
+      ];
+
+      renderDonutChartModal(
+        '💰 本月帳面收入佔比 (' + currentMonth + ')',
+        '本月帳面收入',
+        bookTotal,
+        items,
+        '#ffffff',
+        '本月暫時未有帳面實收紀錄'
+      );
+    }
+
+    // 開啟「本月學校排球收入」圓型圖 Modal（按學校名稱顯示百分比）
+    function openVolleyballChartModal() {
+      const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && l.category === 'volleyball');
+      const palette = ['#f59e0b', '#fb923c', '#eab308', '#38bdf8', '#10b981', '#a855f7', '#ec4899'];
+      const bucket = {};
+
+      // 先確保現有學校都有機會顯示，或只集計當月有收入的學校
+      mLogs.forEach(l => {
+        const amt = Number(l.amount) || 0;
+        if (amt <= 0) return;
+        const schoolName = (l.title || '其他學校').trim();
+        bucket[schoolName] = (bucket[schoolName] || 0) + amt;
+      });
+
+      const entries = Object.entries(bucket).sort((a, b) => b[1] - a[1]);
+      const vbTotal = entries.reduce((acc, entry) => acc + entry[1], 0);
+      const items = entries.map(([label, amount], idx) => ({
+        key: 'vb_' + idx,
+        label,
+        color: palette[idx % palette.length],
+        amount,
+        isExpense: false
+      }));
+
+      renderDonutChartModal(
+        '🏐 本月學校排球收入佔比 (' + currentMonth + ')',
+        '本月排球總收入',
+        vbTotal,
+        items,
+        '#fcd34d',
+        '本月暫時未有學校排球入帳紀錄'
+      );
+    }
+
+    // 開啟「本年收入（帳面累計）」圓型圖 Modal
+    function openYearBookChartModal() {
       const currentYear = currentMonth.slice(0, 4);
-      const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-'));
+      const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-') && isBookIncomeLog(l));
+      let renew = 0, singlePt = 0, singleGrp = 0, vb = 0, other = 0;
+
+      yLogs.forEach(l => {
+        const amt = Number(l.amount) || 0;
+        if (l.category === 'volleyball') vb += amt;
+        else if (l.category === 'other') other += amt;
+        else if (isRenewPackageLog(l)) renew += amt;
+        else if (l.category === 'pt') singlePt += amt;
+        else if (l.category === 'group') singleGrp += amt;
+      });
+
+      const yearTotal = renew + singlePt + singleGrp + vb + other;
+      const items = [
+        { key: 'renew', label: '套票 Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
+        { key: 'singlePt', label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
+        { key: 'singleGrp', label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
+        { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
+        { key: 'other', label: '其他收入', color: '#a855f7', amount: other, isExpense: false }
+      ];
+
+      renderDonutChartModal(
+        '📈 本年收入佔比（' + currentYear + ' 年帳面累計）',
+        '本年帳面總收入',
+        yearTotal,
+        items,
+        '#f472b6',
+        currentYear + ' 年暫時未有帳面實收紀錄'
+      );
+    }
+
+    function openStatBreakdownModal(type) {
+      if (type === 'total') {
+        openTotalChartModal();
+        return;
+      }
+      if (type === 'pt') {
+        openPtChartModal();
+        return;
+      }
+      if (type === 'volleyball') {
+        openVolleyballChartModal();
+        return;
+      }
+      if (type === 'monthBook') {
+        openBookIncomeChartModal();
+        return;
+      }
+      if (type === 'yearBook') {
+        openYearBookChartModal();
+        return;
+      }
+
+      const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth));
       let title = '收入來源明細', list = [];
-      if (type === 'total') { title = '本月總收入明細 (' + currentMonth + ')'; list = mLogs; }
-      else if (type === 'pt') { title = '本月 PT 收入明細（含小組班，' + currentMonth + '）'; list = mLogs.filter(l => l.category === 'pt' || l.category === 'group'); }
-      else if (type === 'volleyball') { title = '本月學校排球收入明細 (' + currentMonth + ')'; list = mLogs.filter(l => l.category === 'volleyball'); }
-      else if (type === 'other') { title = '本月其他收入明細 (' + currentMonth + ')'; list = mLogs.filter(l => l.category === 'other'); }
-      else if (type === 'monthBook') { title = '本月帳面收入（一次過實收，' + currentMonth + '）'; list = mLogs.filter(isBookIncomeLog); }
-      else if (type === 'yearBook') { title = '本年收入明細（' + currentYear + ' 年帳面累計）'; list = yLogs.filter(isBookIncomeLog); }
+      if (type === 'other') { title = '本月其他收入明細 (' + currentMonth + ')'; list = mLogs.filter(l => l.category === 'other'); }
 
       const sumAmt = list.reduce((acc, l) => acc + (l.category === 'expense' ? -(Number(l.amount) || 0) : (Number(l.amount) || 0)), 0);
       document.getElementById('history-title').textContent = '📊 ' + title + '｜合計 ' + fmtMoney(sumAmt);
