@@ -163,6 +163,31 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* 雲端同步狀態燈 */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6b7280;
+      flex-shrink: 0;
+    }
+    .sync-dot.synced { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.65); }
+    .sync-dot.syncing { background: #f59e0b; }
+    .sync-dot.error { background: #f87171; }
+
     /* 通用卡片區塊 */
     .panel {
       background: var(--surface); border: 1px solid var(--border);
@@ -639,10 +664,15 @@
     <!-- 頁面最底：備份與匯出按鈕 -->
     <div style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
       <button class="btn" style="background:rgba(14,165,233,0.2);color:#bae6fd;border-color:rgba(14,165,233,0.4);" onclick="openCloudModal()">☁️ 雲端同步</button>
+      <span class="sync-pill" onclick="openCloudModal()" title="點擊設定雲端同步">
+        <span class="sync-dot" id="sync-status-dot"></span>
+        <span id="sync-status-label">未設定雲端</span>
+      </span>
       <button class="btn" onclick="exportJSON()">📤 備份 JSON</button>
       <button class="btn" onclick="document.getElementById('import-json-input').click()">📥 還原 JSON</button>
       <input type="file" id="import-json-input" accept=".json" style="display:none;" onchange="importJSON(event)">
       <button class="btn" onclick="exportCSV()">📊 匯出 CSV</button>
+      <button class="btn" style="background:rgba(236,72,153,0.2);color:#fbcfe8;border-color:rgba(236,72,153,0.4);" onclick="openTaxSummaryModal()">📑 年度月結／報稅表</button>
     </div>
   </div>
 
@@ -904,6 +934,7 @@
         </div>
       </div>
       <div class="modal-footer">
+        <button class="btn btn-success hidden" id="btn-copy-whatsapp" onclick="copyWhatsappReport()">📋 複製 WhatsApp 對數訊息</button>
         <button class="btn" onclick="closeModal('modal-history')">關閉</button>
       </div>
     </div>
@@ -971,6 +1002,7 @@
       </div>
       <div class="modal-body">
         <input type="hidden" id="el-id">
+        <div id="el-meta-hint" style="font-size:0.8rem;color:#93c5fd;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.28);padding:6px 10px;border-radius:8px;display:none;"></div>
         <div class="form-row">
           <div class="form-group">
             <label>日期 (日 / 月 / 年，可單獨修改)</label>
@@ -1084,6 +1116,46 @@
     </div>
   </div>
 
+  <!-- Modal 11: 年度報稅／月結總表 -->
+  <div class="modal-overlay" id="modal-tax">
+    <div class="modal wide">
+      <div class="modal-header">
+        <span id="tax-modal-title">📑 年度月結／報稅總表</span>
+        <button class="icon-btn" onclick="closeModal('modal-tax')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:0.86rem;color:var(--muted);">選擇年份：</span>
+            <div class="month-switcher">
+              <button type="button" onclick="shiftTaxYear(-1)" aria-label="上一年">◀</button>
+              <span class="month-label" id="tax-year-display">2026 年</span>
+              <button type="button" onclick="shiftTaxYear(1)" aria-label="下一年">▶</button>
+            </div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);">計算口徑：帳面實收 − 支出 ＝ 淨利潤</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>月份</th>
+                <th class="right">帳面實收</th>
+                <th class="right">支出</th>
+                <th class="right">淨利潤</th>
+              </tr>
+            </thead>
+            <tbody id="tax-summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="exportTaxCSV()">📥 匯出報稅 CSV</button>
+        <button class="btn" onclick="closeModal('modal-tax')">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'CoachProHK_State_v16';
 
@@ -1181,7 +1253,8 @@
     let renameCallback = null;
     let confirmCallback = null;
     let expandedCalDays = {};
-
+    let currentHistoryTarget = null;
+    let taxModalYear = Number(getTodayISO().slice(0, 4));
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
     // 將舊有 onetime 學生自動歸入逐堂收費 pay_as_you_go
@@ -1233,41 +1306,83 @@
     }
 
     const CLOUD_URL_KEY = 'CoachProHK_CloudUrl';
+    const CLOUD_LAST_SYNC_KEY = 'CoachProHK_LastSyncTime';
     let cloudPushTimer = null;
 
     function getCloudUrl() { return (localStorage.getItem(CLOUD_URL_KEY) || '').trim(); }
 
+    function getNowTimeStr() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function updateSyncStatus(stateStr, text) {
+      const dot = document.getElementById('sync-status-dot');
+      const label = document.getElementById('sync-status-label');
+      const modalText = document.getElementById('cloud-status-text');
+      if (dot) {
+        dot.className = 'sync-dot' + (stateStr ? ' ' + stateStr : '');
+      }
+      if (label && text) label.textContent = text;
+      if (modalText && text) modalText.textContent = text;
+    }
+
+    function initSyncStatus() {
+      const url = getCloudUrl();
+      if (!url) {
+        updateSyncStatus('', '未設定雲端');
+        return;
+      }
+      const last = localStorage.getItem(CLOUD_LAST_SYNC_KEY);
+      if (last) {
+        updateSyncStatus('synced', '已同步 ' + last);
+      } else {
+        updateSyncStatus('synced', '已連線（待同步）');
+      }
+    }
+
     function openCloudModal() {
       const url = getCloudUrl();
       document.getElementById('cloud-url-input').value = url;
-      document.getElementById('cloud-status-text').textContent = url ? '已連線（自動同步中）' : '未設定';
+      initSyncStatus();
       openModal('modal-cloud');
     }
 
     function saveCloudUrl() {
       const url = document.getElementById('cloud-url-input').value.trim();
       localStorage.setItem(CLOUD_URL_KEY, url);
-      document.getElementById('cloud-status-text').textContent = url ? '已儲存（自動同步中）' : '已清除網址';
+      if (url) {
+        const last = localStorage.getItem(CLOUD_LAST_SYNC_KEY);
+        updateSyncStatus('synced', last ? '已同步 ' + last : '已連線（待同步）');
+      } else {
+        updateSyncStatus('', '未設定雲端');
+      }
       showToast(url ? '已儲存雲端網址' : '已停用雲端同步', 'success');
     }
 
     function scheduleCloudPush() {
       if (!getCloudUrl()) return;
       clearTimeout(cloudPushTimer);
+      updateSyncStatus('syncing', '準備同步...');
       cloudPushTimer = setTimeout(() => pushToCloud(false), 1200);
     }
 
     async function pushToCloud(showMsg) {
       const url = getCloudUrl();
       if (!url) { if (showMsg) showToast('請先輸入並儲存雲端網址', 'error'); return; }
+      updateSyncStatus('syncing', '同步中...');
       try {
         await fetch(url, {
           method: 'POST', mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(state)
         });
+        const t = getNowTimeStr();
+        localStorage.setItem(CLOUD_LAST_SYNC_KEY, t);
+        updateSyncStatus('synced', '已同步 ' + t);
         if (showMsg) showToast('已上傳到 Google Drive ☁️', 'success');
       } catch (e) {
+        updateSyncStatus('error', '同步失敗');
         if (showMsg) showToast('上傳失敗，請檢查網址或網絡', 'error');
       }
     }
@@ -1275,6 +1390,7 @@
     async function pullFromCloud(showMsg) {
       const url = getCloudUrl();
       if (!url) { if (showMsg) showToast('請先輸入並儲存雲端網址', 'error'); return; }
+      updateSyncStatus('syncing', '下載中...');
       try {
         const res = await fetch(url + '?t=' + Date.now());
         const data = await res.json();
@@ -1286,12 +1402,17 @@
             logs: Array.isArray(data.logs) ? data.logs : []
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const t = getNowTimeStr();
+          localStorage.setItem(CLOUD_LAST_SYNC_KEY, t);
+          updateSyncStatus('synced', '已同步 ' + t);
           renderAll();
           if (showMsg) showToast('已從 Google Drive 下載最新資料 ✅', 'success');
-        } else if (showMsg) {
-          showToast('雲端暫時未有資料，請先按「上傳到雲端」', 'error');
+        } else {
+          initSyncStatus();
+          if (showMsg) showToast('雲端暫時未有資料，請先按「上傳到雲端」', 'error');
         }
       } catch (e) {
+        updateSyncStatus('error', '下載失敗');
         if (showMsg) showToast('下載失敗，請確認 Apps Script 已設為「所有人」', 'error');
       }
     }
@@ -1347,16 +1468,21 @@
     function displayToIso(str) {
       if (!str) return null;
       const clean = str.trim().replace(/\//g, '-');
+      let day = 0, mon = 0, yr = 0;
       let m = clean.match(/^(\d{2})-(\d{2})-(\d{4})$/);
       if (m) {
-        const day = Number(m[1]), mon = Number(m[2]), yr = Number(m[3]);
-        if (mon >= 1 && mon <= 12 && day >= 1 && day <= 31 && yr >= 2000 && yr <= 2100) return m[3] + '-' + m[2] + '-' + m[1];
+        day = Number(m[1]); mon = Number(m[2]); yr = Number(m[3]);
+      } else if ((m = clean.match(/^(\d{2})(\d{2})(\d{4})$/))) {
+        day = Number(m[1]); mon = Number(m[2]); yr = Number(m[3]);
+      } else if ((m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/))) {
+        yr = Number(m[1]); mon = Number(m[2]); day = Number(m[3]);
+      } else {
+        return null;
       }
-      m = clean.match(/^(\d{2})(\d{2})(\d{4})$/);
-      if (m) return m[3] + '-' + m[2] + '-' + m[1];
-      m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (m) return clean;
-      return null;
+      if (mon < 1 || mon > 12 || day < 1 || day > 31 || yr < 2000 || yr > 2100) return null;
+      const dt = new Date(yr, mon - 1, day);
+      if (dt.getFullYear() !== yr || dt.getMonth() !== mon - 1 || dt.getDate() !== day) return null;
+      return String(yr) + '-' + String(mon).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -1773,6 +1899,9 @@
       if (type === 'other') { title = '本月其他收入明細 (' + currentMonth + ')'; list = mLogs.filter(l => l.category === 'other'); }
 
       const sumAmt = list.reduce((acc, l) => acc + (l.category === 'expense' ? -(Number(l.amount) || 0) : (Number(l.amount) || 0)), 0);
+      currentHistoryTarget = null;
+      const waBtn = document.getElementById('btn-copy-whatsapp');
+      if (waBtn) waBtn.classList.add('hidden');
       document.getElementById('history-title').textContent = '📊 ' + title + '｜合計 ' + fmtMoney(sumAmt);
       const tbody = document.getElementById('history-tbody');
       if (list.length === 0) {
@@ -1790,6 +1919,9 @@
     function openDayGroupLogsModal(dayIso) {
       const list = state.logs.filter(l => l.date === dayIso && l.category === 'group');
       const groupTitle = state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班';
+      currentHistoryTarget = null;
+      const waBtn = document.getElementById('btn-copy-whatsapp');
+      if (waBtn) waBtn.classList.add('hidden');
       document.getElementById('history-title').textContent = '📋 ' + isoToDisplay(dayIso) + ' ' + groupTitle + '紀錄';
       const tbody = document.getElementById('history-tbody');
       tbody.innerHTML = list.length === 0
@@ -1960,10 +2092,8 @@
         const s = state.students.find(x => x.id === id);
         if (s) {
           const oldName = s.name;
-          const oldRate = Number(s.rate) || 0;
           s.name = name; s.billingType = billingType; s.rate = rate; s.totalSessions = totalSessions; s.remainingSessions = remainingSessions; s.note = note;
           if (oldName !== name) syncLogTitles('pt', 'studentId', s.id, oldName, name);
-          if (oldRate !== rate) state.logs.forEach(l => { if (l.category === 'pt' && l.studentId === s.id && Number(l.sessions) > 0) l.amount = Number(l.sessions) * rate; });
         }
         showToast('已更新學生資料', 'success');
       } else {
@@ -2006,6 +2136,19 @@
         saveState();
         renderAll();
         showToast('已更新名稱', 'success');
+      });
+    }
+
+    function renameGroupTitle(targetGroupName) {
+      const current = targetGroupName || (state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班');
+      openRenameModal('修改小組班名稱', '新小組班名稱', current, newName => {
+        pushUndo();
+        state.groupMembers.forEach(m => {
+          if ((m.groupName || '健身小組班') === current) m.groupName = newName;
+        });
+        saveState();
+        renderAll();
+        showToast('已更新小組班名稱', 'success');
       });
     }
 
@@ -2132,6 +2275,9 @@
 
     function openHistoryModal(targetType, targetId) {
       let title = '', list = [];
+      currentHistoryTarget = { type: targetType, id: targetId };
+      const waBtn = document.getElementById('btn-copy-whatsapp');
+      if (waBtn) waBtn.classList.remove('hidden');
       if (targetType === 'pt') {
         const s = state.students.find(x => x.id === targetId);
         title = s ? ('📋 ' + s.name + ' 上課日子') : '📋 上課日子';
@@ -2168,6 +2314,96 @@
       openModal('modal-history');
     }
 
+    // 一鍵複製學生／小組班學員堂數報告去 WhatsApp
+    function copyWhatsappReport() {
+      if (!currentHistoryTarget) return;
+      const { type, id } = currentHistoryTarget;
+      const todayStr = isoToDisplay(getTodayISO());
+      let msg = '';
+
+      if (type === 'pt') {
+        const s = state.students.find(x => x.id === id);
+        if (!s) return;
+        const recentDates = state.logs
+          .filter(l => l.category === 'pt' && l.studentId === id && Number(l.sessions) > 0)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+          .slice(0, 10)
+          .map(l => isoToDisplay(l.date));
+        const listCount = Math.max(10, recentDates.length);
+        const dateLines = [];
+        for (let i = 0; i < listCount; i++) {
+          dateLines.push((i + 1) + ' - ' + (recentDates[i] || ''));
+        }
+        const datesBlock = dateLines.join('\n');
+
+        if (s.billingType === 'package') {
+          const total = Number(s.totalSessions) || 0;
+          const rem = Number(s.remainingSessions) || 0;
+          const used = total - rem;
+          msg = 'Hi ' + s.name + '👋截至 ' + todayStr + '：\n' +
+            '🏋️‍♂️課堂進度：已上' + used + '/' + total + '堂（剩' + rem + '堂）\n' +
+            '🗒️最近上堂日期：\n' +
+            datesBlock + '\n\n' +
+            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
+        } else {
+          msg = 'Hi ' + s.name + '👋截至 ' + todayStr + '：\n' +
+            '🏋️‍♂️收費模式：逐堂收費（' + fmtMoney(s.rate) + '/堂）\n' +
+            '🗒️最近上堂日期：\n' +
+            datesBlock + '\n\n' +
+            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
+        }
+      } else {
+        const m = state.groupMembers.find(x => x.id === id);
+        if (!m) return;
+        const recentDates = state.logs
+          .filter(l => l.category === 'group' && l.memberId === id && Number(l.sessions) > 0)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+          .slice(0, 10)
+          .map(l => isoToDisplay(l.date));
+        const listCount = Math.max(10, recentDates.length);
+        const dateLines = [];
+        for (let i = 0; i < listCount; i++) {
+          dateLines.push((i + 1) + ' - ' + (recentDates[i] || ''));
+        }
+        const datesBlock = dateLines.join('\n');
+        const att = Number(m.attended) || 0;
+        const pkg = Number(m.totalPackage) || 0;
+        const over = att - pkg;
+
+        if (m.billingMode === 'pay_as_you_go') {
+          msg = 'Hi ' + m.name + '👋截至 ' + todayStr + '：\n' +
+            '🏋️‍♂️課堂進度：' + (m.groupName || '健身小組班') + '（已上' + att + '堂）\n' +
+            '🗒️最近上堂日期：\n' +
+            datesBlock + '\n\n' +
+            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
+        } else {
+          const statusLine = over > 0
+            ? ('超上' + over + '堂未結清')
+            : (over === 0 ? '已滿堂數' : ('剩' + (-over) + '堂'));
+          msg = 'Hi ' + m.name + '👋截至 ' + todayStr + '：\n' +
+            '🏋️‍♂️課堂進度：已上' + att + '/' + pkg + '堂（' + statusLine + '）\n' +
+            '🗒️最近上堂日期：\n' +
+            datesBlock + '\n\n' +
+            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
+        }
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 WhatsApp 對數訊息 📋', 'success');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
     function renderVolleyballSummary() {
       const tbody = document.getElementById('vb-summary-tbody');
       if (state.schools.length === 0) {
@@ -2182,7 +2418,7 @@
         const mOut = mLogs.filter(l => l.payMethod === '外展').reduce((a, b) => a + (Number(b.amount) || 0), 0);
         const allSum = sLogs.reduce((a, b) => a + (Number(b.amount) || 0), 0);
         grandCheck += mCheck; grandOut += mOut; grandAll += allSum;
-        return '<tr><td><strong>' + escapeHtml(school) + '</strong></td><td class="center">' + fmtMoney(mCheck) + '</td><td class="center">' + fmtMoney(mOut) + '</td><td class="center"><strong>' + fmtMoney(mCheck + mOut) + '</strong></td><td class="center" style="color:var(--muted);">' + fmtMoney(allSum) + '</td><td class="center"><button class="btn btn-sm btn-danger" data-school="' + escapeHtml(school) + '" onclick="confirmRemoveSchool(this.dataset.school)">✕ 移除學校</button></td></tr>';
+        return '<tr><td><strong>' + escapeHtml(school) + '</strong></td><td class="center">' + fmtMoney(mCheck) + '</td><td class="center">' + fmtMoney(mOut) + '</td><td class="center"><strong>' + fmtMoney(mCheck + mOut) + '</strong></td><td class="center" style="color:var(--muted);">' + fmtMoney(allSum) + '</td><td class="center" style="white-space:nowrap;"><button class="btn btn-sm btn-warning" data-school="' + escapeHtml(school) + '" onclick="openVolleyballModal(this.dataset.school)">+ 入帳</button> <button class="btn btn-sm btn-danger" data-school="' + escapeHtml(school) + '" onclick="confirmRemoveSchool(this.dataset.school)">✕ 移除學校</button></td></tr>';
       });
       rows.push('<tr style="background:rgba(255,255,255,0.04);font-weight:800;"><td>合計</td><td class="center">' + fmtMoney(grandCheck) + '</td><td class="center">' + fmtMoney(grandOut) + '</td><td class="center">' + fmtMoney(grandCheck + grandOut) + '</td><td class="center">' + fmtMoney(grandAll) + '</td><td></td></tr>');
       tbody.innerHTML = rows.join('');
@@ -2197,12 +2433,20 @@
 
     function confirmRemoveSchool(school) {
       openConfirmModal('移除學校', '確定要移除「' + school + '」嗎？（歷史入帳紀錄會保留）', () => {
-        pushUndo(); state.schools = state.schools.filter(s => s !== school); saveState(); renderVolleyballSummary(); showToast('已移除學校：' + school, 'success');
+        pushUndo();
+        state.schools = state.schools.filter(s => s !== school);
+        saveState();
+        renderVolleyballSummary();
+        showToast('已移除學校：' + school, 'success');
       });
     }
 
-    function openVolleyballModal() {
-      document.getElementById('vb-school').innerHTML = state.schools.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
+    function openVolleyballModal(preselectSchool) {
+      const sel = document.getElementById('vb-school');
+      sel.innerHTML = state.schools.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
+      if (preselectSchool && state.schools.includes(preselectSchool)) {
+        sel.value = preselectSchool;
+      }
       const p = getTodayISO().split('-');
       document.getElementById('vb-year').value = p[0];
       document.getElementById('vb-month').value = Number(p[1]);
@@ -2314,6 +2558,18 @@
       const l = state.logs.find(x => x.id === id);
       if (!l) return;
       document.getElementById('el-id').value = l.id;
+      const hintEl = document.getElementById('el-meta-hint');
+      if (hintEl) {
+        const catMap = {
+          pt: 'PT 課堂',
+          group: '小組班',
+          volleyball: '學校排球' + (l.payMethod ? '・' + l.payMethod : ''),
+          other: '其他收入',
+          expense: '支出'
+        };
+        hintEl.textContent = '目前編輯：' + (catMap[l.category] || '紀錄') + (l.title ? '｜' + l.title : '');
+        hintEl.style.display = 'block';
+      }
       const parts = (l.date || getTodayISO()).split('-');
       document.getElementById('el-year').value = parts[0] || '';
       document.getElementById('el-month').value = Number(parts[1]) || '';
@@ -2343,10 +2599,49 @@
     }
 
     function deleteLog(id, fromHistory) {
-      openConfirmModal('刪除紀錄', '確定要刪除呢筆紀錄嗎？', () => {
-        pushUndo(); state.logs = state.logs.filter(x => x.id !== id); saveState(); renderAll();
-        if (fromHistory) closeModal('modal-history');
-        showToast('已刪除紀錄', 'success');
+      const target = state.logs.find(x => x.id === id);
+      if (!target) return;
+      openConfirmModal('刪除紀錄', '確定要刪除呢筆紀錄嗎？（會自動還原對應堂數）', () => {
+        pushUndo();
+        const ses = Number(target.sessions) || 0;
+        if (target.category === 'pt' && target.studentId) {
+          const s = state.students.find(x => x.id === target.studentId);
+          if (s && s.billingType === 'package') {
+            if (ses > 0 && !(target.note || '').includes('單堂收費')) {
+              s.remainingSessions = (Number(s.remainingSessions) || 0) + ses;
+              s.completedInCycle = Math.max(0, (Number(s.completedInCycle) || 0) - ses);
+            } else if (isRenewPackageLog(target)) {
+              const m = (target.note || '').match(/(\d+)\s*堂/);
+              if (m) s.remainingSessions = (Number(s.remainingSessions) || 0) - Number(m[1]);
+            }
+          }
+        } else if (target.category === 'group' && target.memberId) {
+          const mem = state.groupMembers.find(x => x.id === target.memberId);
+          if (mem) {
+            if (ses > 0) {
+              mem.attended = Math.max(0, (Number(mem.attended) || 0) - ses);
+            } else if (isRenewPackageLog(target)) {
+              const m = (target.note || '').match(/(\d+)\s*堂/);
+              if (m) mem.totalPackage = Math.max(0, (Number(mem.totalPackage) || 0) - Number(m[1]));
+            }
+          }
+        }
+        state.logs = state.logs.filter(x => x.id !== id);
+        saveState();
+        renderAll();
+        if (fromHistory) {
+          if (currentHistoryTarget) {
+            openHistoryModal(currentHistoryTarget.type, currentHistoryTarget.id);
+          } else {
+            const titleTxt = (document.getElementById('history-title').textContent || '');
+            if (titleTxt.includes('其他收入')) {
+              openStatBreakdownModal('other');
+            } else {
+              closeModal('modal-history');
+            }
+          }
+        }
+        showToast('已刪除紀錄並還原堂數', 'success');
       });
     }
 
@@ -2379,9 +2674,106 @@
       showToast('已匯出 CSV 明細表', 'success');
     }
 
+    function openTaxSummaryModal() {
+      taxModalYear = Number((currentMonth || getTodayISO()).slice(0, 4)) || new Date().getFullYear();
+      renderTaxSummaryTable();
+      openModal('modal-tax');
+    }
+
+    function shiftTaxYear(delta) {
+      taxModalYear += delta;
+      renderTaxSummaryTable();
+    }
+
+    function getTaxMonthlyData(year) {
+      const yStr = String(year);
+      const months = [];
+      for (let m = 1; m <= 12; m++) {
+        const ym = yStr + '-' + String(m).padStart(2, '0');
+        let income = 0, expense = 0;
+        state.logs.forEach(l => {
+          if (!(l.date || '').startsWith(ym)) return;
+          const amt = Number(l.amount) || 0;
+          if (l.category === 'expense') expense += amt;
+          else if (isBookIncomeLog(l)) income += amt;
+        });
+        months.push({ month: m, ym, income, expense, net: income - expense });
+      }
+      return months;
+    }
+
+    function renderTaxSummaryTable() {
+      const yearLabel = document.getElementById('tax-year-display');
+      const titleEl = document.getElementById('tax-modal-title');
+      if (yearLabel) yearLabel.textContent = taxModalYear + ' 年';
+      if (titleEl) titleEl.textContent = '📑 年度月結／報稅總表 (' + taxModalYear + ')';
+
+      const data = getTaxMonthlyData(taxModalYear);
+      let totalInc = 0, totalExp = 0;
+      const rows = data.map(row => {
+        totalInc += row.income;
+        totalExp += row.expense;
+        const netColor = row.net < 0 ? 'color:#fca5a5;' : (row.net > 0 ? 'color:#6ee7b7;' : 'color:var(--muted);');
+        const expText = row.expense > 0 ? ('-' + fmtMoney(row.expense)) : fmtMoney(0);
+        const netText = row.net < 0 ? ('-' + fmtMoney(Math.abs(row.net))) : fmtMoney(row.net);
+        return '<tr>' +
+          '<td><strong>' + row.month + ' 月</strong></td>' +
+          '<td class="right">' + fmtMoney(row.income) + '</td>' +
+          '<td class="right" style="color:' + (row.expense > 0 ? '#fca5a5' : 'var(--muted)') + ';">' + expText + '</td>' +
+          '<td class="right" style="' + netColor + 'font-weight:700;">' + netText + '</td>' +
+        '</tr>';
+      });
+
+      const totalNet = totalInc - totalExp;
+      const totalNetColor = totalNet < 0 ? 'color:#fca5a5;' : 'color:#6ee7b7;';
+      const totalNetText = totalNet < 0 ? ('-' + fmtMoney(Math.abs(totalNet))) : fmtMoney(totalNet);
+      rows.push(
+        '<tr style="background:rgba(255,255,255,0.06);font-weight:800;">' +
+          '<td>全年合計</td>' +
+          '<td class="right">' + fmtMoney(totalInc) + '</td>' +
+          '<td class="right" style="color:#fca5a5;">' + (totalExp > 0 ? ('-' + fmtMoney(totalExp)) : fmtMoney(0)) + '</td>' +
+          '<td class="right" style="' + totalNetColor + '">' + totalNetText + '</td>' +
+        '</tr>'
+      );
+
+      const tbody = document.getElementById('tax-summary-tbody');
+      if (tbody) tbody.innerHTML = rows.join('');
+    }
+
+    function exportTaxCSV() {
+      const data = getTaxMonthlyData(taxModalYear);
+      let totalInc = 0, totalExp = 0;
+      const headers = ['年份', '月份', '帳面實收 (HK$)', '支出 (HK$)', '淨利潤 (HK$)'];
+      const rows = data.map(row => {
+        totalInc += row.income;
+        totalExp += row.expense;
+        return [taxModalYear, row.month + '月', row.income, row.expense, row.net].join(',');
+      });
+      rows.push([taxModalYear, '全年合計', totalInc, totalExp, totalInc - totalExp].join(','));
+      const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'CoachProHK_tax_' + taxModalYear + '.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('已匯出 ' + taxModalYear + ' 年報稅 CSV 📥', 'success');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderAll();
+      initSyncStatus();
+      document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', e => {
+          if (e.target === overlay) overlay.classList.remove('open');
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          const openModals = Array.from(document.querySelectorAll('.modal-overlay.open'));
+          if (openModals.length > 0) openModals[openModals.length - 1].classList.remove('open');
+        }
+      });
       if (getCloudUrl()) pullFromCloud(false);
     });
   </script>
