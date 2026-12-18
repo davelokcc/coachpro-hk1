@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CoachPro HK">
+  <meta name="theme-color" content="#000000">
   <title>CoachPro HK｜自由身教練收入與堂數管家</title>
   <style>
     :root {
@@ -228,7 +232,6 @@
     .cal-tag:hover { opacity: 0.85; }
     .tag-pt { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
     .tag-group { background: rgba(99, 102, 241, 0.16); color: #c7d2fe; }
-    .tag-volleyball { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
     .tag-other { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
     .tag-expense { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
     .cal-more-btn {
@@ -970,8 +973,14 @@
         <input type="hidden" id="el-id">
         <div class="form-row">
           <div class="form-group">
-            <label>日期</label>
-            <input type="text" id="el-date" class="input" maxlength="10" oninput="formatDateInput(this)">
+            <label>日期 (日 / 月 / 年，可單獨修改)</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" id="el-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
+              <span style="color:var(--muted);font-weight:700;">/</span>
+              <input type="number" id="el-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
+              <span style="color:var(--muted);font-weight:700;">/</span>
+              <input type="number" id="el-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            </div>
           </div>
           <div class="form-group">
             <label>堂數</label>
@@ -1289,7 +1298,7 @@
 
     function pushUndo() {
       undoStack.push(clone(state));
-      if (undoStack.length > 25) undoStack.shift();
+      if (undoStack.length > 15) undoStack.shift();
       updateUndoButton();
     }
 
@@ -1348,13 +1357,6 @@
       m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (m) return clean;
       return null;
-    }
-
-    function formatDateInput(input) {
-      let digits = input.value.replace(/\D/g, '').slice(0, 8);
-      if (digits.length > 4) input.value = digits.slice(0, 2) + '-' + digits.slice(2, 4) + '-' + digits.slice(4);
-      else if (digits.length > 2) input.value = digits.slice(0, 2) + '-' + digits.slice(2);
-      else input.value = digits;
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -1683,7 +1685,6 @@
       const palette = ['#f59e0b', '#fb923c', '#eab308', '#38bdf8', '#10b981', '#a855f7', '#ec4899'];
       const bucket = {};
 
-      // 先確保現有學校都有機會顯示，或只集計當月有收入的學校
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         if (amt <= 0) return;
@@ -1829,12 +1830,12 @@
           const isExp = l.category === 'expense';
           const amtTxt = Number(l.amount) > 0 ? (isExp ? ' -$' : ' $') + Number(l.amount) : '';
           const tagCls = l.category === 'pt' ? 'tag-pt' : isExp ? 'tag-expense' : 'tag-other';
-          displayItems.push({ cls: tagCls, text: escapeHtml(l.title) + amtTxt, title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt), onclick: "openEditLogModal('" + l.id + "')" });
+          displayItems.push({ cls: tagCls, text: escapeHtml(l.title), title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt), onclick: "openEditLogModal('" + l.id + "')" });
         });
         if (groupLogs.length > 0) {
           const groupSum = groupLogs.reduce((acc, g) => acc + (Number(g.amount) || 0), 0);
           const groupTitle = state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班';
-          displayItems.push({ cls: 'tag-group', text: escapeHtml(groupTitle) + ' $' + groupSum, title: escapeHtml(groupTitle + '（' + groupLogs.map(g => g.title).join('、') + '）合計 $' + groupSum), onclick: "openDayGroupLogsModal('" + dayIso + "')" });
+          displayItems.push({ cls: 'tag-group', text: escapeHtml(groupTitle), title: escapeHtml(groupTitle + '（' + groupLogs.map(g => g.title).join('、') + '）合計 $' + groupSum), onclick: "openDayGroupLogsModal('" + dayIso + "')" });
         }
 
         const isExpanded = !!expandedCalDays[dayIso];
@@ -1856,7 +1857,7 @@
       const sec20 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) >= 20);
       const sec10 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) >= 10 && Number(s.totalSessions) < 20);
       const sec5 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) > 0 && Number(s.totalSessions) < 10);
-      const secPayg = state.students.filter(s => s.billingType === 'pay_as_you_go' || s.billingType === 'onetime');
+      const secPayg = state.students.filter(s => s.billingType === 'pay_as_you_go');
       const grpMembers = state.groupMembers || [];
 
       const buildGroupSection = (key, cls, title, list) => {
@@ -1931,6 +1932,20 @@
       openModal('modal-student');
     }
 
+    // 同步更新歷史紀錄標題（保留例如 " (Renew)" 或 " (結清加堂)" 後綴）
+    function syncLogTitles(category, idField, targetId, oldName, newName) {
+      if (!oldName || !newName || oldName === newName) return;
+      state.logs.forEach(l => {
+        if (l.category === category && l[idField] === targetId && typeof l.title === 'string') {
+          if (l.title === oldName) {
+            l.title = newName;
+          } else if (l.title.startsWith(oldName + ' (')) {
+            l.title = newName + l.title.slice(oldName.length);
+          }
+        }
+      });
+    }
+
     function saveStudent() {
       const id = document.getElementById('stu-edit-id').value;
       const name = document.getElementById('stu-name').value.trim();
@@ -1944,8 +1959,10 @@
       if (id) {
         const s = state.students.find(x => x.id === id);
         if (s) {
+          const oldName = s.name;
           const oldRate = Number(s.rate) || 0;
           s.name = name; s.billingType = billingType; s.rate = rate; s.totalSessions = totalSessions; s.remainingSessions = remainingSessions; s.note = note;
+          if (oldName !== name) syncLogTitles('pt', 'studentId', s.id, oldName, name);
           if (oldRate !== rate) state.logs.forEach(l => { if (l.category === 'pt' && l.studentId === s.id && Number(l.sessions) > 0) l.amount = Number(l.sessions) * rate; });
         }
         showToast('已更新學生資料', 'success');
@@ -1967,20 +1984,28 @@
     function renameStudent(id) {
       const s = state.students.find(x => x.id === id);
       if (!s) return;
-      openRenameModal('修改學生名稱', '新名稱', s.name, newName => { pushUndo(); s.name = newName; saveState(); renderPtSections(); showToast('已更新名稱', 'success'); });
+      openRenameModal('修改學生名稱', '新名稱', s.name, newName => {
+        pushUndo();
+        const oldName = s.name;
+        s.name = newName;
+        syncLogTitles('pt', 'studentId', s.id, oldName, newName);
+        saveState();
+        renderAll();
+        showToast('已更新名稱', 'success');
+      });
     }
 
     function renameGroupMember(id) {
       const m = state.groupMembers.find(x => x.id === id);
       if (!m) return;
-      openRenameModal('修改小組班學員名稱', '新名稱', m.name, newName => { pushUndo(); m.name = newName; saveState(); renderPtSections(); showToast('已更新名稱', 'success'); });
-    }
-
-    function renameGroupTitle(targetGroupName) {
-      const current = targetGroupName || (state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班');
-      openRenameModal('修改小組班名稱', '新小組班名稱', current, newName => {
-        pushUndo(); state.groupMembers.forEach(m => { if ((m.groupName || '健身小組班') === current) m.groupName = newName; });
-        saveState(); renderAll(); showToast('已更新小組班名稱', 'success');
+      openRenameModal('修改小組班學員名稱', '新名稱', m.name, newName => {
+        pushUndo();
+        const oldName = m.name;
+        m.name = newName;
+        syncLogTitles('group', 'memberId', m.id, oldName, newName);
+        saveState();
+        renderAll();
+        showToast('已更新名稱', 'success');
       });
     }
 
@@ -2132,7 +2157,7 @@
           if (n.includes('第2期')) return 'hist-cycle-2';
           if (n.includes('第3期')) return 'hist-cycle-3';
           if (/第\s*\d+\s*期/.test(n)) return 'hist-cycle-4';
-          if (n.includes('單堂') || n.includes('逐堂') || n.includes('1次')) return 'hist-single';
+          if (n.includes('單堂') || n.includes('逐堂')) return 'hist-single';
           return '';
         };
         tbody.innerHTML = list.map(l => {
@@ -2289,7 +2314,10 @@
       const l = state.logs.find(x => x.id === id);
       if (!l) return;
       document.getElementById('el-id').value = l.id;
-      document.getElementById('el-date').value = isoToDisplay(l.date);
+      const parts = (l.date || getTodayISO()).split('-');
+      document.getElementById('el-year').value = parts[0] || '';
+      document.getElementById('el-month').value = Number(parts[1]) || '';
+      document.getElementById('el-day').value = Number(parts[2]) || '';
       document.getElementById('el-sessions').value = l.sessions || 0;
       document.getElementById('el-title').value = l.title || '';
       document.getElementById('el-amount').value = l.amount || 0;
@@ -2299,8 +2327,13 @@
 
     function saveEditedLog() {
       const id = document.getElementById('el-id').value;
-      const isoDate = displayToIso(document.getElementById('el-date').value);
-      if (!isoDate) { showToast('日期格式錯誤，請用 DD-MM-YYYY', 'error'); return; }
+      const d = Number(document.getElementById('el-day').value);
+      const mo = Number(document.getElementById('el-month').value);
+      const y = Number(document.getElementById('el-year').value);
+      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
+        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
+        : null;
+      if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
       const l = state.logs.find(x => x.id === id);
       if (!l) return;
       pushUndo();
@@ -2344,12 +2377,6 @@
       const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'CoachProHK_logs_' + getTodayISO() + '.csv'; a.click(); URL.revokeObjectURL(a.href);
       showToast('已匯出 CSV 明細表', 'success');
-    }
-
-    function confirmReset() {
-      openConfirmModal('重設所有資料', '確定要重設為初始名單並清除所有收入紀錄嗎？此操作可透過「復原」取消。', () => {
-        pushUndo(); state = createDefaultState(); saveState(); renderAll(); showToast('已重設為初始資料', 'success');
-      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
