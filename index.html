@@ -230,6 +230,7 @@
     .tag-group { background: rgba(99, 102, 241, 0.16); color: #c7d2fe; }
     .tag-volleyball { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
     .tag-other { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
+    .tag-expense { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
     .cal-more-btn {
       font-size: 0.7rem; color: #93c5fd; background: rgba(59, 130, 246, 0.12);
       border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 4px; padding: 2px 4px;
@@ -409,12 +410,12 @@
         <button class="btn" style="background:rgba(79,70,229,0.22);color:#c7d2fe;border-color:rgba(99,102,241,0.4);" onclick="openAddGroupMemberModal()">+ 新增小組班學生</button>
         <button class="btn btn-warning" onclick="openVolleyballModal()">+ 學校排球入帳</button>
         <button class="btn" style="background:rgba(124,58,237,0.22);color:#ddd6fe;border-color:rgba(168,85,247,0.4);" onclick="openOtherIncomeModal()">+ 其他收入</button>
+        <button class="btn btn-danger" onclick="openExpenseModal()">+ 支出</button>
         <div class="month-switcher" title="切換年份／月份">
           <button type="button" onclick="shiftMonth(-1)" aria-label="上個月">◀</button>
           <span class="month-label" id="month-display"></span>
           <button type="button" onclick="shiftMonth(1)" aria-label="下個月">▶</button>
         </div>
-        <button class="btn btn-danger" onclick="confirmReset()">🗑️ 重設</button>
       </div>
     </div>
   </header>
@@ -431,6 +432,7 @@
           <span><span class="legend-dot" style="background:#3b82f6"></span>PT</span>
           <span><span class="legend-dot" style="background:#6366f1"></span>小組班</span>
           <span><span class="legend-dot" style="background:#9333ea"></span>其他收入</span>
+          <span><span class="legend-dot" style="background:#f87171"></span>支出</span>
         </div>
       </div>
       <div class="panel-body">
@@ -488,6 +490,7 @@
             <option value="group">小組班</option>
             <option value="volleyball">學校排球</option>
             <option value="other">其他收入</option>
+            <option value="expense">支出</option>
           </select>
           <input type="text" id="log-search" class="input" placeholder="搜尋學生、學校或備註..." oninput="renderLogsTable()">
           <button class="btn btn-sm" id="toggle-logs-btn" onclick="toggleSection('logs-panel-body', 'toggle-logs-btn')">展開 ▼</button>
@@ -659,6 +662,46 @@
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('modal-other')">取消</button>
         <button class="btn btn-primary" onclick="saveOtherIncome()">確認新增</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3b: 新增支出 -->
+  <div class="modal-overlay" id="modal-expense">
+    <div class="modal">
+      <div class="modal-header">
+        <span>💸 新增支出</span>
+        <button class="icon-btn" onclick="closeModal('modal-expense')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>日期 (日 / 月 / 年，可單獨修改)</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" id="exp-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
+              <span style="color:var(--muted);font-weight:700;">/</span>
+              <input type="number" id="exp-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
+              <span style="color:var(--muted);font-weight:700;">/</span>
+              <input type="number" id="exp-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>支出金額 (HK$)</label>
+            <input type="number" id="exp-amount" class="input" placeholder="例如：500" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>支出項目</label>
+          <input type="text" id="exp-title" class="input" placeholder="例如：場租 / 購買器材 / 交通">
+        </div>
+        <div class="form-group">
+          <label>備註</label>
+          <input type="text" id="exp-note" class="input" placeholder="選填">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-expense')">取消</button>
+        <button class="btn btn-danger" onclick="saveExpense()">確認支出</button>
       </div>
     </div>
   </div>
@@ -1280,29 +1323,39 @@
       const currentYear = currentMonth.slice(0, 4);
       const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-'));
 
-      let total = 0, ptAndGrp = 0, vb = 0, other = 0, totalSessions = 0;
+      let grossTotal = 0, expense = 0, ptAndGrp = 0, ptSessions = 0, vb = 0, other = 0, otherSessions = 0;
       let vbCheck = 0, vbOut = 0, monthBookIncome = 0;
 
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         const ses = Number(l.sessions) || 0;
-        total += amt; totalSessions += ses;
-        if (l.category === 'pt' || l.category === 'group') ptAndGrp += amt;
-        else if (l.category === 'volleyball') {
-          vb += amt;
-          if (l.payMethod === '學校支票') vbCheck += amt; else vbOut += amt;
-        } else if (l.category === 'other') other += amt;
-        if (isBookIncomeLog(l)) monthBookIncome += amt;
+        if (l.category === 'expense') {
+          expense += amt;
+        } else {
+          grossTotal += amt;
+          if (l.category === 'pt' || l.category === 'group') {
+            ptAndGrp += amt;
+            ptSessions += ses;
+          } else if (l.category === 'volleyball') {
+            vb += amt;
+            if (l.payMethod === '學校支票') vbCheck += amt; else vbOut += amt;
+          } else if (l.category === 'other') {
+            other += amt;
+            otherSessions += ses;
+          }
+          if (isBookIncomeLog(l)) monthBookIncome += amt;
+        }
       });
 
+      const netTotal = grossTotal - expense;
       let yearBookIncome = 0;
       yLogs.forEach(l => { if (isBookIncomeLog(l)) yearBookIncome += (Number(l.amount) || 0); });
 
       document.getElementById('dashboard-stats').innerHTML =
-        '<div class="stat-card" onclick="openStatBreakdownModal(\'total\')"><div class="stat-label">本月總收入 (' + currentMonth + ') <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(total) + '</div><div class="stat-sub">共 ' + mLogs.length + ' 筆紀錄</div></div>' +
-        '<div class="stat-card s-pt" onclick="openStatBreakdownModal(\'pt\')"><div class="stat-label">本月 PT 收入（含小組班） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(ptAndGrp) + '</div><div class="stat-sub">本月累計上堂：' + totalSessions + ' 堂</div></div>' +
+        '<div class="stat-card" onclick="openStatBreakdownModal(\'total\')"><div class="stat-label">本月總收入 (' + currentMonth + ') <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(netTotal) + '</div><div class="stat-sub">共 ' + mLogs.length + ' 筆紀錄｜支出 ' + fmtMoney(expense) + '</div></div>' +
+        '<div class="stat-card s-pt" onclick="openStatBreakdownModal(\'pt\')"><div class="stat-label">本月 PT 收入（含小組班） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(ptAndGrp) + '</div><div class="stat-sub">本月累計上堂：' + ptSessions + ' 堂</div></div>' +
         '<div class="stat-card s-vb" onclick="openStatBreakdownModal(\'volleyball\')"><div class="stat-label">本月學校排球收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(vb) + '</div><div class="stat-sub">支票 ' + fmtMoney(vbCheck) + ' / 外展 ' + fmtMoney(vbOut) + '</div></div>' +
-        '<div class="stat-card s-other" onclick="openStatBreakdownModal(\'other\')"><div class="stat-label">本月其他收入 / 總堂數 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(other) + '</div><div class="stat-sub">總上堂節數：' + totalSessions + ' 堂</div></div>' +
+        '<div class="stat-card s-other" onclick="openStatBreakdownModal(\'other\')"><div class="stat-label">本月其他收入 / 總堂數 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(other) + '</div><div class="stat-sub">總上堂節數：' + otherSessions + ' 堂</div></div>' +
         '<div class="stat-card s-cash" onclick="openStatBreakdownModal(\'monthBook\')"><div class="stat-label">本月帳面收入（一次過實收） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(monthBookIncome) + '</div><div class="stat-sub">套票Renew + 單堂 + 排球 + 其他</div></div>' +
         '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')"><div class="stat-label">本年收入 (' + currentYear + ' 年帳面累計) <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(yearBookIncome) + '</div><div class="stat-sub">全年各月帳面實收總和</div></div>';
     }
@@ -1319,15 +1372,16 @@
       else if (type === 'monthBook') { title = '本月帳面收入（一次過實收，' + currentMonth + '）'; list = mLogs.filter(isBookIncomeLog); }
       else if (type === 'yearBook') { title = '本年收入明細（' + currentYear + ' 年帳面累計）'; list = yLogs.filter(isBookIncomeLog); }
 
-      const sumAmt = list.reduce((acc, l) => acc + (Number(l.amount) || 0), 0);
+      const sumAmt = list.reduce((acc, l) => acc + (l.category === 'expense' ? -(Number(l.amount) || 0) : (Number(l.amount) || 0)), 0);
       document.getElementById('history-title').textContent = '📊 ' + title + '｜合計 ' + fmtMoney(sumAmt);
       const tbody = document.getElementById('history-tbody');
       if (list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" class="center" style="color:var(--muted);padding:20px;">此項目暫時未有紀錄</td></tr>';
       } else {
         tbody.innerHTML = list.map(l => {
-          const catLabel = l.category === 'pt' ? 'PT' : l.category === 'group' ? '小組班' : l.category === 'volleyball' ? ('排球·' + (l.payMethod || '')) : '其他收入';
-          return '<tr><td>' + isoToDisplay(l.date) + '</td><td><strong>' + escapeHtml(l.title) + '</strong> <span style="font-size:0.74rem;color:var(--muted);">(' + escapeHtml(catLabel) + ')</span></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + fmtMoney(l.amount) + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button></td></tr>';
+          const catLabel = l.category === 'pt' ? 'PT' : l.category === 'group' ? '小組班' : l.category === 'volleyball' ? ('排球·' + (l.payMethod || '')) : l.category === 'expense' ? '支出' : '其他收入';
+          const amtDisplay = l.category === 'expense' ? ('-' + fmtMoney(l.amount)) : fmtMoney(l.amount);
+          return '<tr><td>' + isoToDisplay(l.date) + '</td><td><strong>' + escapeHtml(l.title) + '</strong> <span style="font-size:0.74rem;color:var(--muted);">(' + escapeHtml(catLabel) + ')</span></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + amtDisplay + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button></td></tr>';
         }).join('');
       }
       openModal('modal-history');
@@ -1373,8 +1427,10 @@
 
         const displayItems = [];
         otherLogs.forEach(l => {
-          const amtTxt = Number(l.amount) > 0 ? ' $' + Number(l.amount) : '';
-          displayItems.push({ cls: l.category === 'pt' ? 'tag-pt' : 'tag-other', text: escapeHtml(l.title) + amtTxt, title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt), onclick: "openEditLogModal('" + l.id + "')" });
+          const isExp = l.category === 'expense';
+          const amtTxt = Number(l.amount) > 0 ? (isExp ? ' -$' : ' $') + Number(l.amount) : '';
+          const tagCls = l.category === 'pt' ? 'tag-pt' : isExp ? 'tag-expense' : 'tag-other';
+          displayItems.push({ cls: tagCls, text: escapeHtml(l.title) + amtTxt, title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt), onclick: "openEditLogModal('" + l.id + "')" });
         });
         if (groupLogs.length > 0) {
           const groupSum = groupLogs.reduce((acc, g) => acc + (Number(g.amount) || 0), 0);
@@ -1783,6 +1839,36 @@
       saveState(); closeModal('modal-other'); renderAll(); showToast('已新增其他收入：' + fmtMoney(amount), 'success');
     }
 
+    function openExpenseModal() {
+      const p = getTodayISO().split('-');
+      document.getElementById('exp-year').value = p[0];
+      document.getElementById('exp-month').value = Number(p[1]);
+      document.getElementById('exp-day').value = Number(p[2]);
+      document.getElementById('exp-amount').value = '';
+      document.getElementById('exp-title').value = '';
+      document.getElementById('exp-note').value = '';
+      openModal('modal-expense');
+    }
+
+    function saveExpense() {
+      const d = Number(document.getElementById('exp-day').value);
+      const mo = Number(document.getElementById('exp-month').value);
+      const y = Number(document.getElementById('exp-year').value);
+      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
+        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
+        : null;
+      const amount = Number(document.getElementById('exp-amount').value) || 0;
+      const title = document.getElementById('exp-title').value.trim() || '支出';
+      const note = document.getElementById('exp-note').value.trim();
+
+      if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
+      if (amount <= 0) { showToast('請輸入支出金額', 'error'); return; }
+
+      pushUndo();
+      state.logs.unshift({ id: genId('log'), date: isoDate, category: 'expense', title, note, amount, sessions: 0 });
+      saveState(); closeModal('modal-expense'); renderAll(); showToast('已記錄支出：' + fmtMoney(amount), 'success');
+    }
+
     function renderLogsTable() {
       const cat = document.getElementById('log-filter-cat').value;
       const q = document.getElementById('log-search').value.trim().toLowerCase();
@@ -1794,8 +1880,9 @@
       const tbody = document.getElementById('logs-tbody');
       if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="center" style="color:var(--muted);padding:24px;">暫時未有符合條件的紀錄</td></tr>'; return; }
       tbody.innerHTML = filtered.map(l => {
-        const badge = l.category === 'pt' ? '<span class="badge badge-blue">PT</span>' : l.category === 'group' ? '<span class="badge badge-blue" style="background:rgba(99,102,241,0.2);color:#c7d2fe;">小組班</span>' : l.category === 'volleyball' ? '<span class="badge badge-amber">排球·' + escapeHtml(l.payMethod || '') + '</span>' : '<span class="badge badge-purple">其他收入</span>';
-        return '<tr><td>' + isoToDisplay(l.date) + '</td><td>' + badge + '</td><td><strong>' + escapeHtml(l.title) + '</strong></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + fmtMoney(l.amount) + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, false)">刪除</button></td></tr>';
+        const badge = l.category === 'pt' ? '<span class="badge badge-blue">PT</span>' : l.category === 'group' ? '<span class="badge badge-blue" style="background:rgba(99,102,241,0.2);color:#c7d2fe;">小組班</span>' : l.category === 'volleyball' ? '<span class="badge badge-amber">排球·' + escapeHtml(l.payMethod || '') + '</span>' : l.category === 'expense' ? '<span class="badge badge-red">支出</span>' : '<span class="badge badge-purple">其他收入</span>';
+        const amtDisplay = l.category === 'expense' ? ('-' + fmtMoney(l.amount)) : fmtMoney(l.amount);
+        return '<tr><td>' + isoToDisplay(l.date) + '</td><td>' + badge + '</td><td><strong>' + escapeHtml(l.title) + '</strong></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + amtDisplay + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, false)">刪除</button></td></tr>';
       }).join('');
     }
 
