@@ -20,7 +20,11 @@
       --radius: 12px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 
-      /* 五色分區色系（純黑底色・較透明） */
+      /* 分區色系（純黑底色・較透明柔和） */
+      --sec-20-bg: rgba(6, 182, 212, 0.12);
+      --sec-20-border: rgba(34, 211, 238, 0.28);
+      --sec-20-title: #67e8f9;
+
       --sec-10-bg: rgba(37, 99, 235, 0.12);
       --sec-10-border: rgba(59, 130, 246, 0.28);
       --sec-10-title: #93c5fd;
@@ -32,10 +36,6 @@
       --sec-payg-bg: rgba(249, 115, 22, 0.12);
       --sec-payg-border: rgba(249, 115, 22, 0.28);
       --sec-payg-title: #fdba74;
-
-      --sec-once-bg: rgba(168, 85, 247, 0.12);
-      --sec-once-border: rgba(168, 85, 247, 0.28);
-      --sec-once-title: #d8b4fe;
 
       --sec-grp-bg: rgba(99, 102, 241, 0.14);
       --sec-grp-border: rgba(99, 102, 241, 0.28);
@@ -237,19 +237,19 @@
     }
     .cal-more-btn:hover { background: rgba(59, 130, 246, 0.22); }
 
-    /* PT 五色分區 */
+    /* PT 5 分區 */
     .section-box {
       border-radius: var(--radius); margin-top: 14px; overflow: hidden;
       border: 1px solid var(--border);
     }
+    .section-box.sec-20 { background: var(--sec-20-bg); border-color: var(--sec-20-border); }
+    .section-box.sec-20 .section-head { color: var(--sec-20-title); }
     .section-box.sec-10 { background: var(--sec-10-bg); border-color: var(--sec-10-border); }
     .section-box.sec-10 .section-head { color: var(--sec-10-title); }
     .section-box.sec-5 { background: var(--sec-5-bg); border-color: var(--sec-5-border); }
     .section-box.sec-5 .section-head { color: var(--sec-5-title); }
     .section-box.sec-payg { background: var(--sec-payg-bg); border-color: var(--sec-payg-border); }
     .section-box.sec-payg .section-head { color: var(--sec-payg-title); }
-    .section-box.sec-once { background: var(--sec-once-bg); border-color: var(--sec-once-border); }
-    .section-box.sec-once .section-head { color: var(--sec-once-title); }
     .section-box.sec-grp { background: var(--sec-grp-bg); border-color: var(--sec-grp-border); }
     .section-box.sec-grp .section-head { color: var(--sec-grp-title); }
 
@@ -324,25 +324,6 @@
       background: #121212; color: var(--text);
     }
     .input:focus { outline: 2px solid rgba(59, 130, 246, 0.45); border-color: var(--primary); }
-
-    /* 廣東話助手 */
-    .assistant-box {
-      background: rgba(99, 102, 241, 0.08);
-      border: 1px solid rgba(99, 102, 241, 0.28);
-    }
-    .assistant-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .assistant-row input { flex: 1; min-width: 220px; }
-    .assistant-hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .hint-chip {
-      background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.3); color: #c7d2fe;
-      padding: 4px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-    }
-    .hint-chip:hover { background: rgba(99, 102, 241, 0.25); }
-    #assistant-reply {
-      margin-top: 10px; font-size: 0.86rem; color: #dbeafe;
-      background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(99, 102, 241, 0.25);
-      padding: 8px 12px; border-radius: 8px; display: none;
-    }
 
     /* 自訂 Modal */
     .modal-overlay {
@@ -457,7 +438,7 @@
       </div>
     </div>
 
-    <!-- PT 學生與套票管理（5 色分區） -->
+    <!-- PT 學生與套票管理（5 個分區） -->
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title">💪 PT 學生與套票管理</div>
@@ -532,27 +513,6 @@
       </div>
     </div>
 
-    <!-- 廣東話教練助手（置底） -->
-    <div class="panel assistant-box">
-      <div class="panel-header" style="background:transparent;border-bottom-color:rgba(99,102,241,0.25);">
-        <div class="panel-title" style="color:#a5b4fc;">🗣️ 廣東話教練助手（快捷入帳／打卡）</div>
-      </div>
-      <div class="panel-body">
-        <div class="assistant-row">
-          <input type="text" id="assistant-input" class="input" placeholder="例如：Jason 今日上堂 / St.Andrew 支票 3600 / Koey renew 10堂 / 其他收入 500" onkeydown="if(event.key==='Enter') runAssistant()">
-          <button class="btn btn-primary" onclick="runAssistant()">執行指令</button>
-        </div>
-        <div class="assistant-hints">
-          <button class="hint-chip" onclick="fillAssistant('Jason 今日上堂')">Jason 今日上堂</button>
-          <button class="hint-chip" onclick="fillAssistant('St.Andrew 支票 3600')">St.Andrew 支票 3600</button>
-          <button class="hint-chip" onclick="fillAssistant('Koey renew 10堂')">Koey renew 10堂</button>
-          <button class="hint-chip" onclick="fillAssistant('其他收入 500 買啞鈴')">其他收入 500 買啞鈴</button>
-          <button class="hint-chip" onclick="fillAssistant('Chester 今日上堂')">Chester 今日上堂</button>
-        </div>
-        <div id="assistant-reply"></div>
-      </div>
-    </div>
-
     <!-- 頁面最底：備份與匯出按鈕 -->
     <div style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
       <button class="btn" style="background:rgba(14,165,233,0.2);color:#bae6fd;border-color:rgba(14,165,233,0.4);" onclick="openCloudModal()">☁️ 雲端同步</button>
@@ -583,9 +543,8 @@
           <div class="form-group">
             <label>收費模式</label>
             <select id="stu-billing" class="input" onchange="onBillingTypeChange()">
-              <option value="package">套票（10堂 / 5堂等）</option>
+              <option value="package">套票（20堂 / 10堂 / 5堂等）</option>
               <option value="pay_as_you_go">逐堂收費</option>
-              <option value="onetime">1 次性體驗／單次</option>
             </select>
           </div>
           <div class="form-group">
@@ -1033,12 +992,22 @@
     let state = null;
     let undoStack = [];
     let currentMonth = getTodayISO().slice(0, 7);
-    let collapsedSections = { sec10: false, sec5: false, secPayg: false, secOnce: false, secGrp: false };
+    let collapsedSections = { sec20: false, sec10: false, sec5: false, secPayg: false, secGrp: false };
     let renameCallback = null;
     let confirmCallback = null;
     let expandedCalDays = {};
 
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    // 將舊有 onetime 學生自動歸入逐堂收費 pay_as_you_go
+    function normalizeStudents(list) {
+      return list.map(s => {
+        if (s && s.billingType === 'onetime') {
+          return Object.assign({}, s, { billingType: 'pay_as_you_go' });
+        }
+        return s;
+      });
+    }
 
     function createDefaultState() {
       return {
@@ -1055,7 +1024,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           state = {
-            students: Array.isArray(parsed.students) ? parsed.students : clone(INITIAL_STUDENTS),
+            students: Array.isArray(parsed.students) ? normalizeStudents(parsed.students) : clone(INITIAL_STUDENTS),
             groupMembers: Array.isArray(parsed.groupMembers) ? parsed.groupMembers : clone(INITIAL_GROUP_MEMBERS),
             schools: Array.isArray(parsed.schools) ? parsed.schools : clone(INITIAL_SCHOOLS),
             logs: Array.isArray(parsed.logs) ? parsed.logs : clone(INITIAL_LOGS)
@@ -1126,7 +1095,7 @@
         const data = await res.json();
         if (data && Array.isArray(data.students)) {
           state = {
-            students: data.students,
+            students: normalizeStudents(data.students),
             groupMembers: Array.isArray(data.groupMembers) ? data.groupMembers : clone(INITIAL_GROUP_MEMBERS),
             schools: Array.isArray(data.schools) ? data.schools : clone(INITIAL_SCHOOLS),
             logs: Array.isArray(data.logs) ? data.logs : []
@@ -1429,10 +1398,10 @@
       const container = document.getElementById('pt-sections-container');
       if (!container) return;
 
-      const sec10 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) >= 10);
+      const sec20 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) >= 20);
+      const sec10 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) >= 10 && Number(s.totalSessions) < 20);
       const sec5 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) > 0 && Number(s.totalSessions) < 10);
-      const secPayg = state.students.filter(s => s.billingType === 'pay_as_you_go');
-      const secOnce = state.students.filter(s => s.billingType === 'onetime');
+      const secPayg = state.students.filter(s => s.billingType === 'pay_as_you_go' || s.billingType === 'onetime');
       const grpMembers = state.groupMembers || [];
 
       const buildGroupSection = (key, cls, title, list) => {
@@ -1452,10 +1421,10 @@
       }).join('');
 
       container.innerHTML =
+        buildGroupSection('sec20', 'sec-20', '💎 20 堂套票', sec20) +
         buildGroupSection('sec10', 'sec-10', '🔵 10 堂套票', sec10) +
         buildGroupSection('sec5', 'sec-5', '🟢 5 堂套票', sec5) +
         buildGroupSection('secPayg', 'sec-payg', '🟠 逐堂 / 單堂收費', secPayg) +
-        buildGroupSection('secOnce', 'sec-once', '🟣 1 次性體驗／單次', secOnce) +
         grpSections;
     }
 
@@ -1463,7 +1432,7 @@
       const isPkg = s.billingType === 'package';
       const rem = Number(s.remainingSessions) || 0;
       const needRenew = isPkg && rem <= 2;
-      const statusBadge = isPkg ? (needRenew ? '<span class="badge badge-red">需 Renew</span>' : '<span class="badge badge-green">正常</span>') : (s.billingType === 'onetime' ? '<span class="badge badge-purple">1次性</span>' : '<span class="badge badge-amber">逐堂</span>');
+      const statusBadge = isPkg ? (needRenew ? '<span class="badge badge-red">需 Renew</span>' : '<span class="badge badge-green">正常</span>') : '<span class="badge badge-amber">逐堂</span>';
       return '<div class="stu-card' + (needRenew ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(s.name) + ' <button class="icon-btn" title="改名" data-id="' + s.id + '" onclick="renameStudent(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(s.rate) + '</strong></div>' + (isPkg ? '<div>剩餘：<strong>' + rem + ' / ' + (s.totalSessions || 0) + ' 堂</strong></div>' : '') + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isPkg ? '<button class="btn btn-sm btn-primary" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'renew\')">🔄 Renew</button>' : '') + '<button class="btn btn-sm" data-id="' + s.id + '" onclick="openHistoryModal(\'pt\', this.dataset.id)">📋 上課日子</button><button class="btn btn-sm" data-id="' + s.id + '" onclick="openStudentModal(this.dataset.id)">編輯</button><button class="btn btn-sm btn-danger" data-id="' + s.id + '" onclick="deleteStudent(this.dataset.id)">刪除</button></div></div>';
     }
 
@@ -1488,7 +1457,7 @@
         titleEl.textContent = '編輯 PT 學生';
         document.getElementById('stu-edit-id').value = s.id;
         document.getElementById('stu-name').value = s.name || '';
-        document.getElementById('stu-billing').value = s.billingType || 'package';
+        document.getElementById('stu-billing').value = s.billingType === 'package' ? 'package' : 'pay_as_you_go';
         document.getElementById('stu-rate').value = s.rate || 0;
         document.getElementById('stu-total').value = s.totalSessions || 0;
         document.getElementById('stu-rem').value = s.remainingSessions || 0;
@@ -1862,63 +1831,6 @@
       });
     }
 
-    function fillAssistant(txt) { const inp = document.getElementById('assistant-input'); inp.value = txt; inp.focus(); }
-
-    function runAssistant() {
-      const raw = document.getElementById('assistant-input').value.trim();
-      const replyEl = document.getElementById('assistant-reply');
-      if (!raw) return;
-      const today = getTodayISO();
-      let reply = '';
-
-      const otherMatch = raw.match(/其他收入\s*(\d+)\s*(.*)/);
-      if (otherMatch) {
-        const amt = Number(otherMatch[1]), note = otherMatch[2].trim() || '其他收入';
-        pushUndo(); state.logs.unshift({ id: genId('log'), date: today, category: 'other', title: note, note: '助手快捷入帳', amount: amt, sessions: 0 });
-        saveState(); renderAll(); reply = '已幫你入咗一筆其他收入：' + note + ' ' + fmtMoney(amt) + ' ✅';
-      } else {
-        const schoolHit = state.schools.find(sc => raw.toLowerCase().includes(sc.toLowerCase()));
-        if (schoolHit && (raw.includes('支票') || raw.includes('外展'))) {
-          const amtMatch = raw.match(/(\d+(?:\.\d+)?)/);
-          if (amtMatch) {
-            const amt = Number(amtMatch[1]), method = raw.includes('外展') ? '外展' : '學校支票';
-            pushUndo(); state.logs.unshift({ id: genId('log'), date: today, category: 'volleyball', payMethod: method, title: schoolHit, note: '助手快捷入帳', amount: amt, sessions: 0 });
-            saveState(); renderAll(); reply = '已幫你入帳：' + schoolHit + ' ' + method + ' ' + fmtMoney(amt) + ' 🏐✅';
-          }
-        }
-      }
-
-      if (!reply) {
-        const stu = state.students.find(s => raw.toLowerCase().includes(s.name.toLowerCase()));
-        if (stu) {
-          if (raw.toLowerCase().includes('renew') || raw.includes('續')) {
-            const m = raw.match(/(\d+)\s*堂/), num = m ? Number(m[1]) : (stu.totalSessions || 10), amt = num * stu.rate;
-            pushUndo(); stu.totalSessions = num; stu.remainingSessions = Number(stu.remainingSessions) + num; stu.completedInCycle = 0;
-            state.logs.unshift({ id: genId('log'), date: today, category: 'pt', studentId: stu.id, title: stu.name + ' (Renew)', note: '助手 Renew ' + num + ' 堂', amount: amt, sessions: 0 });
-            saveState(); renderAll(); reply = '已幫 ' + stu.name + ' Renew ' + num + ' 堂套票，入帳 ' + fmtMoney(amt) + ' 🔄✅';
-          } else if (raw.includes('上堂') || raw.includes('打卡')) {
-            pushUndo();
-            if (stu.billingType === 'package') { stu.remainingSessions = Math.max(0, Number(stu.remainingSessions) - 1); stu.completedInCycle = (Number(stu.completedInCycle) || 0) + 1; }
-            state.logs.unshift({ id: genId('log'), date: today, category: 'pt', studentId: stu.id, title: stu.name, note: '助手打卡上堂', amount: stu.rate, sessions: 1 });
-            saveState(); renderAll(); reply = '已幫 ' + stu.name + ' 打卡上 1 堂，計入 ' + fmtMoney(stu.rate) + ' ✅';
-          }
-        }
-      }
-
-      if (!reply) {
-        const mem = state.groupMembers.find(m => raw.toLowerCase().includes(m.name.toLowerCase()));
-        if (mem && (raw.includes('上堂') || raw.includes('打卡'))) {
-          pushUndo(); mem.attended = (Number(mem.attended) || 0) + 1;
-          state.logs.unshift({ id: genId('log'), date: today, category: 'group', memberId: mem.id, title: mem.name, note: '助手小組打卡', amount: mem.rate, sessions: 1 });
-          saveState(); renderAll(); reply = '已幫小組學員 ' + mem.name + ' 打卡上 1 堂 ✅';
-        }
-      }
-
-      if (!reply) reply = '唔好意思，暫時聽唔明呢句指令 😅 試下：「Jason 今日上堂」、「St.Andrew 支票 3600」、「Koey renew 10堂」或「其他收入 500」';
-      else document.getElementById('assistant-input').value = '';
-      replyEl.textContent = reply; replyEl.style.display = 'block';
-    }
-
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'CoachProHK_backup_' + getTodayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -1933,7 +1845,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed || !Array.isArray(parsed.students)) { showToast('JSON 格式不正確', 'error'); return; }
           pushUndo();
-          state = { students: parsed.students, groupMembers: Array.isArray(parsed.groupMembers) ? parsed.groupMembers : clone(INITIAL_GROUP_MEMBERS), schools: Array.isArray(parsed.schools) ? parsed.schools : clone(INITIAL_SCHOOLS), logs: Array.isArray(parsed.logs) ? parsed.logs : [] };
+          state = { students: normalizeStudents(parsed.students), groupMembers: Array.isArray(parsed.groupMembers) ? parsed.groupMembers : clone(INITIAL_GROUP_MEMBERS), schools: Array.isArray(parsed.schools) ? parsed.schools : clone(INITIAL_SCHOOLS), logs: Array.isArray(parsed.logs) ? parsed.logs : [] };
           saveState(); renderAll(); showToast('已成功還原 JSON 備份', 'success');
         } catch (err) { showToast('讀取 JSON 失敗', 'error'); }
       };
