@@ -332,7 +332,50 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: rgba(255, 255, 255, 0.03); }
 
-    /* 上課日子表列：不同期數套票（較透明深色版） */
+    /* 收入與上堂明細紀錄表：緊密排版 */
+    #logs-panel-body { padding: 8px 10px; }
+    #logs-panel-body table { font-size: 0.8rem; }
+    #logs-panel-body th, #logs-panel-body td { padding: 5px 6px; line-height: 1.25; }
+    #logs-panel-body th { font-size: 0.74rem; }
+    #logs-panel-body .btn-sm { padding: 2px 6px; font-size: 0.7rem; }
+
+    /* 明細表分頁列 */
+    .logs-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 4px 2px;
+      margin-top: 6px;
+      border-top: 1px solid #1f1f1f;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .logs-page-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .page-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+    .page-btn.active {
+      background: rgba(59, 130, 246, 0.28);
+      color: #bfdbfe;
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* 上課日子表列：不同期數（較透明深色版） */
     tr.hist-cycle-1 td { background: rgba(59, 130, 246, 0.1); }
     tr.hist-cycle-1:hover td { background: rgba(59, 130, 246, 0.16); }
     tr.hist-cycle-2 td { background: rgba(16, 185, 129, 0.1); }
@@ -525,6 +568,12 @@
       .cal-day-num { font-size: 0.64rem; line-height: 1.1; }
       .cal-tag { padding: 1px 2px; font-size: 0.54rem; line-height: 1.15; border-radius: 3px; }
       .cal-more-btn { font-size: 0.52rem; padding: 1px; border-radius: 3px; }
+      #logs-panel-body { padding: 4px 2px; }
+      #logs-panel-body table { font-size: 0.68rem; }
+      #logs-panel-body th, #logs-panel-body td { padding: 4px 3px; line-height: 1.18; white-space: nowrap; }
+      #logs-panel-body th { font-size: 0.64rem; }
+      #logs-panel-body .badge { padding: 1px 4px; font-size: 0.58rem; }
+      #logs-panel-body .btn-sm { padding: 2px 4px; font-size: 0.6rem; border-radius: 4px; }
       #modal-history .modal { width: 96%; max-height: 88vh; border-radius: 10px; }
       #modal-history .modal-header { padding: 10px 12px; font-size: 0.88rem; }
       #modal-history .modal-body { padding: 8px 6px; gap: 6px; }
@@ -569,10 +618,10 @@
     <!-- 儀表板 6 張統計卡 -->
     <div class="stats-grid" id="dashboard-stats"></div>
 
-    <!-- 每月上堂月曆總覽 -->
+    <!-- 上課日程月曆 -->
     <div class="panel">
       <div class="panel-header">
-        <div class="panel-title">📅 每月上堂與收入月曆總覽 <span id="cal-month-label" style="color:var(--muted);font-weight:600;font-size:0.9rem;"></span></div>
+        <div class="panel-title">📅 <span id="cal-month-label">上課日程</span></div>
         <div class="cal-legend">
           <span><span class="legend-dot" style="background:#3b82f6"></span>PT</span>
           <span><span class="legend-dot" style="background:#6366f1"></span>小組班</span>
@@ -585,11 +634,10 @@
       </div>
     </div>
 
-    <!-- PT 學生與套票管理（5 個分區） -->
+    <!-- PT 學生管理（5 個分區） -->
     <div class="panel">
       <div class="panel-header">
-        <div class="panel-title">💪 PT 學生與套票管理</div>
-        <div style="font-size:0.8rem;color:var(--muted);">提示：虛線紅框代表「剩餘 ≤ 2 堂需 Renew」或「超上未收款」</div>
+        <div class="panel-title">💪 PT 學生管理</div>
       </div>
       <div class="panel-body" style="padding-top:4px;">
         <div id="pt-sections-container"></div>
@@ -602,10 +650,10 @@
         <div class="panel-title">🏐 學校排球收入總覽 (支票 / 外展)</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn btn-sm btn-primary" onclick="openAddSchoolModal()">＋ 新增學校</button>
-          <button class="btn btn-sm" id="toggle-vb-btn" onclick="toggleSection('vb-panel-body', 'toggle-vb-btn')">隱藏 ▲</button>
+          <button class="btn btn-sm" id="toggle-vb-btn" onclick="toggleSection('vb-panel-body', 'toggle-vb-btn')">▼</button>
         </div>
       </div>
-      <div class="panel-body" id="vb-panel-body">
+      <div class="panel-body hidden" id="vb-panel-body">
         <div class="table-wrap">
           <table>
             <thead>
@@ -629,7 +677,7 @@
       <div class="panel-header">
         <div class="panel-title">🧾 收入與上堂明細紀錄表</div>
         <div class="filter-bar">
-          <select id="log-filter-cat" class="input" onchange="renderLogsTable()">
+          <select id="log-filter-cat" class="input" onchange="logsCurrentPage=1;renderLogsTable()">
             <option value="all">全部類別</option>
             <option value="pt">PT 課堂</option>
             <option value="group">小組班</option>
@@ -637,8 +685,8 @@
             <option value="other">其他收入</option>
             <option value="expense">支出</option>
           </select>
-          <input type="text" id="log-search" class="input" placeholder="搜尋學生、學校或備註..." oninput="renderLogsTable()">
-          <button class="btn btn-sm" id="toggle-logs-btn" onclick="toggleSection('logs-panel-body', 'toggle-logs-btn')">展開 ▼</button>
+          <input type="text" id="log-search" class="input" placeholder="搜尋學生、學校或備註..." oninput="logsCurrentPage=1;renderLogsTable()">
+          <button class="btn btn-sm" id="toggle-logs-btn" onclick="toggleSection('logs-panel-body', 'toggle-logs-btn')">▼</button>
         </div>
       </div>
       <div class="panel-body hidden" id="logs-panel-body">
@@ -658,6 +706,7 @@
             <tbody id="logs-tbody"></tbody>
           </table>
         </div>
+        <div id="logs-pagination" class="logs-pagination"></div>
       </div>
     </div>
 
@@ -696,7 +745,7 @@
           <div class="form-group">
             <label>收費模式</label>
             <select id="stu-billing" class="input" onchange="onBillingTypeChange()">
-              <option value="package">套票（20堂 / 10堂 / 5堂等）</option>
+              <option value="package">多堂（20堂 / 10堂 / 5堂等）</option>
               <option value="pay_as_you_go">逐堂收費</option>
             </select>
           </div>
@@ -707,7 +756,7 @@
         </div>
         <div class="form-row" id="stu-pkg-fields">
           <div class="form-group">
-            <label>套票總堂數</label>
+            <label>總堂數</label>
             <input type="number" id="stu-total" class="input" value="10" min="0">
           </div>
           <div class="form-group">
@@ -717,7 +766,7 @@
         </div>
         <div class="form-group">
           <label>備註</label>
-          <input type="text" id="stu-note" class="input" placeholder="例如：10 堂套票 / 每星期三晚上">
+          <input type="text" id="stu-note" class="input" placeholder="例如：10 堂 / 每星期三晚上">
         </div>
       </div>
       <div class="modal-footer">
@@ -888,12 +937,12 @@
           <input type="number" id="ci-amount" class="input" value="0" min="0">
         </div>
         <div class="form-group" id="ci-cycle-group" style="display:none;">
-          <label>扣減套票期數</label>
+          <label>扣減期數</label>
           <select id="ci-cycle" class="input">
-            <option value="第1期套票">第1期套票（淺藍）</option>
-            <option value="第2期套票">第2期套票（淺綠）</option>
-            <option value="第3期套票">第3期套票（淺橙）</option>
-            <option value="第4期套票">第4期套票（淺紫）</option>
+            <option value="第1期">第1期（淺藍）</option>
+            <option value="第2期">第2期（淺綠）</option>
+            <option value="第3期">第3期（淺橙）</option>
+            <option value="第4期">第4期（淺紫）</option>
             <option value="單堂收費">單堂 / 逐堂（淺灰）</option>
           </select>
         </div>
@@ -1062,7 +1111,7 @@
         <div class="form-group">
           <label>收費模式</label>
           <select id="gm-billing-mode" class="input" onchange="onGroupBillingModeChange()">
-            <option value="package">套票模式</option>
+            <option value="package">多堂模式</option>
             <option value="pay_as_you_go">單堂收費</option>
           </select>
         </div>
@@ -1072,7 +1121,7 @@
             <input type="number" id="gm-rate" class="input" value="250" min="0">
           </div>
           <div class="form-group" id="gm-total-wrap">
-            <label>初始套票總堂數</label>
+            <label>初始總堂數</label>
             <input type="number" id="gm-total" class="input" value="10" min="0">
           </div>
         </div>
@@ -1158,6 +1207,7 @@
 
   <script>
     const STORAGE_KEY = 'CoachProHK_State_v16';
+    const LOGS_PER_PAGE = 8;
 
     const INITIAL_STUDENTS = [
       { id: 'stu-jason', name: 'Jason', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 2, completedInCycle: 8, note: '第2期已上8堂' },
@@ -1195,29 +1245,29 @@
         });
       };
 
-      pushPt('stu-jason', 'Jason', 600, true, '第1期套票', ['2026-05-01','2026-05-17','2026-05-31','2026-06-07','2026-06-14','2026-06-21','2026-06-28','2026-07-05','2026-07-12','2026-07-19']);
-      pushPt('stu-jason', 'Jason', 600, true, '第2期套票', ['2026-08-23','2026-09-06','2026-09-13','2026-09-20','2026-09-27','2026-10-02','2026-10-06','2026-11-01']);
-      pushPt('stu-douglas', 'Douglas', 600, true, '第1期套票', ['2025-12-21','2026-01-25','2026-02-14','2026-03-01','2026-04-04','2026-04-19','2026-05-16','2026-07-12','2026-09-06','2026-09-20']);
-      pushPt('stu-douglas', 'Douglas', 600, true, '第2期套票', ['2026-10-11','2026-11-01','2026-11-08']);
-      pushPt('stu-kit', 'Kit', 600, true, '第1期套票', ['2026-01-23','2026-09-27']);
-      pushPt('stu-hiu', 'Hiu', 800, true, '第1期套票', ['2026-05-30','2026-06-05','2026-06-14','2026-06-21','2026-06-28','2026-07-04','2026-07-10','2026-07-17','2026-08-29','2026-09-11']);
-      pushPt('stu-hiu', 'Hiu', 800, true, '第2期套票', ['2026-09-18','2026-09-25','2026-10-04','2026-10-09','2026-10-16','2026-10-23','2026-11-06','2026-11-13','2026-11-20','2026-11-27']);
-      pushPt('stu-koey', 'Koey', 900, true, '第1期套票', ['2026-04-04','2026-04-11','2026-04-18','2026-04-25','2026-05-02','2026-05-09','2026-05-17','2026-05-23','2026-05-30','2026-06-14']);
-      pushPt('stu-koey', 'Koey', 900, true, '第2期套票', ['2026-06-20','2026-06-27','2026-07-01','2026-07-04','2026-07-11','2026-07-18','2026-08-29','2026-09-12','2026-09-19','2026-09-26']);
-      pushPt('stu-koey', 'Koey', 900, true, '第3期套票', ['2026-10-03','2026-10-10','2026-10-17','2026-10-24','2026-10-31','2026-11-07','2026-11-14','2026-11-21','2026-11-28','2026-12-12']);
-      pushPt('stu-daitsz', 'Daitsz', 600, true, '第1期套票', ['2026-10-02','2026-10-13']);
+      pushPt('stu-jason', 'Jason', 600, true, '第1期', ['2026-05-01','2026-05-17','2026-05-31','2026-06-07','2026-06-14','2026-06-21','2026-06-28','2026-07-05','2026-07-12','2026-07-19']);
+      pushPt('stu-jason', 'Jason', 600, true, '第2期', ['2026-08-23','2026-09-06','2026-09-13','2026-09-20','2026-09-27','2026-10-02','2026-10-06','2026-11-01']);
+      pushPt('stu-douglas', 'Douglas', 600, true, '第1期', ['2025-12-21','2026-01-25','2026-02-14','2026-03-01','2026-04-04','2026-04-19','2026-05-16','2026-07-12','2026-09-06','2026-09-20']);
+      pushPt('stu-douglas', 'Douglas', 600, true, '第2期', ['2026-10-11','2026-11-01','2026-11-08']);
+      pushPt('stu-kit', 'Kit', 600, true, '第1期', ['2026-01-23','2026-09-27']);
+      pushPt('stu-hiu', 'Hiu', 800, true, '第1期', ['2026-05-30','2026-06-05','2026-06-14','2026-06-21','2026-06-28','2026-07-04','2026-07-10','2026-07-17','2026-08-29','2026-09-11']);
+      pushPt('stu-hiu', 'Hiu', 800, true, '第2期', ['2026-09-18','2026-09-25','2026-10-04','2026-10-09','2026-10-16','2026-10-23','2026-11-06','2026-11-13','2026-11-20','2026-11-27']);
+      pushPt('stu-koey', 'Koey', 900, true, '第1期', ['2026-04-04','2026-04-11','2026-04-18','2026-04-25','2026-05-02','2026-05-09','2026-05-17','2026-05-23','2026-05-30','2026-06-14']);
+      pushPt('stu-koey', 'Koey', 900, true, '第2期', ['2026-06-20','2026-06-27','2026-07-01','2026-07-04','2026-07-11','2026-07-18','2026-08-29','2026-09-12','2026-09-19','2026-09-26']);
+      pushPt('stu-koey', 'Koey', 900, true, '第3期', ['2026-10-03','2026-10-10','2026-10-17','2026-10-24','2026-10-31','2026-11-07','2026-11-14','2026-11-21','2026-11-28','2026-12-12']);
+      pushPt('stu-daitsz', 'Daitsz', 600, true, '第1期', ['2026-10-02','2026-10-13']);
       pushPt('stu-crystal', 'Crystal', 600, false, '單堂收費', ['2026-06-11','2026-06-17','2026-07-15','2026-07-20','2026-10-02','2026-10-13']);
       pushPt('stu-iscac', 'Iscac', 600, false, '單堂收費', ['2026-06-01','2026-06-12','2026-06-16','2026-06-18','2026-07-09','2026-07-17','2026-07-21','2026-10-03','2026-10-05','2026-10-13']);
       pushPt('stu-yin-aus', 'Yin (AUS)', 900, false, '單堂收費', ['2026-12-04','2026-12-14']);
-      pushPt('stu-sheldon', 'Sheldon', 800, true, '第1期套票', ['2026-06-08','2026-06-12','2026-06-16','2026-06-18','2026-06-22','2026-06-25','2026-06-29','2026-07-02','2026-07-06','2026-08-17']);
-      pushPt('stu-sheldon', 'Sheldon', 800, true, '第2期套票', ['2026-08-26','2026-09-11','2026-09-25','2026-11-02','2026-11-09','2026-11-16','2026-11-23','2026-12-14']);
-      pushPt('stu-yannis', 'Yannis', 900, true, '第1期套票', ['2026-10-28','2026-11-04','2026-11-11','2026-12-02']);
-      pushPt('stu-tyler', 'Tyler', 800, true, '第1期套票', ['2026-06-29','2026-07-05','2026-07-20','2026-07-23','2026-08-16','2026-08-23','2026-08-30','2026-09-06','2026-09-13']);
-      pushPt('stu-tyler', 'Tyler', 800, true, '第2期套票', ['2026-09-20','2026-09-27','2026-09-27','2026-10-25','2026-11-01','2026-11-08','2026-11-08','2026-11-15','2026-11-15']);
-      pushPt('stu-choco', 'Choco', 300, true, '第1期套票 (5堂)', ['2026-07-08','2026-09-03','2026-09-16','2026-10-01','2026-10-14']);
-      pushPt('stu-choco', 'Choco', 300, true, '第2期套票 (5堂)', ['2026-10-28','2026-11-05']);
-      pushPt('stu-taku', 'Taku', 500, true, '第1期套票 (5堂)', ['2026-07-10','2026-07-17','2026-08-18','2026-09-18','2026-10-17']);
-      pushPt('stu-taku', 'Taku', 500, true, '第2期套票 (5堂)', ['2026-11-22','2026-12-10']);
+      pushPt('stu-sheldon', 'Sheldon', 800, true, '第1期', ['2026-06-08','2026-06-12','2026-06-16','2026-06-18','2026-06-22','2026-06-25','2026-06-29','2026-07-02','2026-07-06','2026-08-17']);
+      pushPt('stu-sheldon', 'Sheldon', 800, true, '第2期', ['2026-08-26','2026-09-11','2026-09-25','2026-11-02','2026-11-09','2026-11-16','2026-11-23','2026-12-14']);
+      pushPt('stu-yannis', 'Yannis', 900, true, '第1期', ['2026-10-28','2026-11-04','2026-11-11','2026-12-02']);
+      pushPt('stu-tyler', 'Tyler', 800, true, '第1期', ['2026-06-29','2026-07-05','2026-07-20','2026-07-23','2026-08-16','2026-08-23','2026-08-30','2026-09-06','2026-09-13']);
+      pushPt('stu-tyler', 'Tyler', 800, true, '第2期', ['2026-09-20','2026-09-27','2026-09-27','2026-10-25','2026-11-01','2026-11-08','2026-11-08','2026-11-15','2026-11-15']);
+      pushPt('stu-choco', 'Choco', 300, true, '第1期 (5堂)', ['2026-07-08','2026-09-03','2026-09-16','2026-10-01','2026-10-14']);
+      pushPt('stu-choco', 'Choco', 300, true, '第2期 (5堂)', ['2026-10-28','2026-11-05']);
+      pushPt('stu-taku', 'Taku', 500, true, '第1期 (5堂)', ['2026-07-10','2026-07-17','2026-08-18','2026-09-18','2026-10-17']);
+      pushPt('stu-taku', 'Taku', 500, true, '第2期 (5堂)', ['2026-11-22','2026-12-10']);
 
       const grpRows = [
         ['2026-05-02',40,39,39,33,29],['2026-05-09',41,40,40,34,30],['2026-05-17',42,41,41,35,31],
@@ -1249,12 +1299,14 @@
     let state = null;
     let undoStack = [];
     let currentMonth = getTodayISO().slice(0, 7);
-    let collapsedSections = { sec20: false, sec10: false, sec5: false, secPayg: false, secGrp: false };
+    let collapsedSections = { sec20: true, sec10: true, sec5: true, secPayg: true };
     let renameCallback = null;
     let confirmCallback = null;
     let expandedCalDays = {};
     let currentHistoryTarget = null;
     let taxModalYear = Number(getTodayISO().slice(0, 4));
+    let logsCurrentPage = 1;
+
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
     // 將舊有 onetime 學生自動歸入逐堂收費 pay_as_you_go
@@ -1493,11 +1545,12 @@
       const btn = document.getElementById(btnId);
       if (!body) return;
       const isHidden = body.classList.toggle('hidden');
-      if (btn) btn.textContent = isHidden ? '展開 ▼' : '隱藏 ▲';
+      if (btn) btn.textContent = isHidden ? '▼' : '▲';
     }
 
     function togglePtSection(key) {
-      collapsedSections[key] = !collapsedSections[key];
+      const cur = Object.prototype.hasOwnProperty.call(collapsedSections, key) ? collapsedSections[key] : true;
+      collapsedSections[key] = !cur;
       renderPtSections();
     }
 
@@ -1579,7 +1632,7 @@
       return false;
     }
 
-    // 判斷是否為套票 Renew／結清加堂紀錄（不計入本月總收入、圓型圖及本月 PT 收入）
+    // 判斷是否為 Renew／結清加堂紀錄（不計入本月總收入、圓型圖及本月 PT 收入）
     function isRenewPackageLog(l) {
       if (!l || (l.category !== 'pt' && l.category !== 'group')) return false;
       if (Number(l.sessions) === 0) return true;
@@ -1685,11 +1738,11 @@
 
       document.getElementById('dashboard-stats').innerHTML =
         '<div class="stat-card" onclick="openStatBreakdownModal(\'total\')"><div class="stat-label">本月總收入 (' + currentMonth + ') <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(netTotal) + '</div><div class="stat-sub">共 ' + mLogs.length + ' 筆紀錄｜支出 ' + fmtMoney(expense) + '</div></div>' +
-        '<div class="stat-card s-pt" onclick="openStatBreakdownModal(\'pt\')"><div class="stat-label">本月 PT 收入（含小組班） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(ptAndGrp) + '</div><div class="stat-sub">本月累計上堂：' + ptSessions + ' 堂</div></div>' +
+        '<div class="stat-card s-pt" onclick="openStatBreakdownModal(\'pt\')"><div class="stat-label">本月 PT 收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(ptAndGrp) + '</div><div class="stat-sub">本月累計上堂：' + ptSessions + ' 堂</div></div>' +
         '<div class="stat-card s-vb" onclick="openStatBreakdownModal(\'volleyball\')"><div class="stat-label">本月學校排球收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(vb) + '</div><div class="stat-sub">支票 ' + fmtMoney(vbCheck) + ' / 外展 ' + fmtMoney(vbOut) + '</div></div>' +
         '<div class="stat-card s-other" onclick="openStatBreakdownModal(\'other\')"><div class="stat-label">本月其他收入 / 總堂數 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(other) + '</div><div class="stat-sub">總上堂節數：' + otherSessions + ' 堂</div></div>' +
-        '<div class="stat-card s-cash" onclick="openStatBreakdownModal(\'monthBook\')"><div class="stat-label">本月帳面收入（一次過實收） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(monthBookIncome) + '</div><div class="stat-sub">套票Renew + 單堂 + 排球 + 其他</div></div>' +
-        '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')"><div class="stat-label">本年收入 (' + currentYear + ' 年帳面累計) <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(yearBookIncome) + '</div><div class="stat-sub">全年各月帳面實收總和</div></div>';
+        '<div class="stat-card s-cash" onclick="openStatBreakdownModal(\'monthBook\')"><div class="stat-label">本月帳面收入（實收） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(monthBookIncome) + '</div><div class="stat-sub">Renew + 單堂 + 排球 + 其他</div></div>' +
+        '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')"><div class="stat-label">本年總收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(yearBookIncome) + '</div><div class="stat-sub">全年各月帳面實收總和</div></div>';
     }
 
     // 開啟「本月總收入」圓型圖 Modal（純 SVG Donut Chart）
@@ -1726,7 +1779,7 @@
       );
     }
 
-    // 開啟「本月 PT 收入（含小組班）」圓型圖 Modal（按學生人名／小組班名稱分類）
+    // 開啟「本月 PT 收入」圓型圖 Modal（按學生人名／小組班名稱分類）
     function openPtChartModal() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && (l.category === 'pt' || l.category === 'group') && !isRenewPackageLog(l));
       const palette = [
@@ -1772,7 +1825,7 @@
       );
     }
 
-    // 開啟「本月帳面收入（一次過實收）」圓型圖 Modal
+    // 開啟「本月帳面收入（實收）」圓型圖 Modal
     function openBookIncomeChartModal() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && isBookIncomeLog(l));
       let renew = 0, singlePt = 0, singleGrp = 0, vb = 0, other = 0;
@@ -1788,7 +1841,7 @@
 
       const bookTotal = renew + singlePt + singleGrp + vb + other;
       const items = [
-        { key: 'renew', label: '套票 Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
+        { key: 'renew', label: 'Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
         { key: 'singlePt', label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
         { key: 'singleGrp', label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
         { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
@@ -1838,7 +1891,7 @@
       );
     }
 
-    // 開啟「本年收入（帳面累計）」圓型圖 Modal
+    // 開啟「本年總收入」圓型圖 Modal
     function openYearBookChartModal() {
       const currentYear = currentMonth.slice(0, 4);
       const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-') && isBookIncomeLog(l));
@@ -1855,7 +1908,7 @@
 
       const yearTotal = renew + singlePt + singleGrp + vb + other;
       const items = [
-        { key: 'renew', label: '套票 Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
+        { key: 'renew', label: 'Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
         { key: 'singlePt', label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
         { key: 'singleGrp', label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
         { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
@@ -1863,8 +1916,8 @@
       ];
 
       renderDonutChartModal(
-        '📈 本年收入佔比（' + currentYear + ' 年帳面累計）',
-        '本年帳面總收入',
+        '📈 本年總收入佔比（' + currentYear + ' 年）',
+        '本年總收入',
         yearTotal,
         items,
         '#f472b6',
@@ -1942,7 +1995,7 @@
 
       const [yStr, mStr] = currentMonth.split('-');
       const year = Number(yStr), month = Number(mStr);
-      if (label) label.textContent = '(' + year + ' 年 ' + month + ' 月)';
+      if (label) label.textContent = year + ' 年 ' + month + ' 月上課日程';
 
       const firstDay = new Date(year, month - 1, 1).getDay();
       const daysInMonth = new Date(year, month, 0).getDate();
@@ -1974,8 +2027,8 @@
         const limit = isExpanded ? displayItems.length : 4;
         let tagsHtml = displayItems.slice(0, limit).map(item => '<div class="cal-tag ' + item.cls + '" title="' + item.title + '" onclick="' + item.onclick + '">' + item.text + '</div>').join('');
         const hiddenCount = displayItems.length - limit;
-        if (hiddenCount > 0) tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">+' + hiddenCount + ' 項 (展開)</button>';
-        else if (isExpanded && displayItems.length > 4) tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">收起 ▲</button>';
+        if (hiddenCount > 0) tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">+' + hiddenCount + ' ▼</button>';
+        else if (isExpanded && displayItems.length > 4) tagsHtml += '<button type="button" class="cal-more-btn" onclick="toggleCalDayExpand(\'' + dayIso + '\')">▲</button>';
 
         html += '<div class="cal-cell' + (dayIso === todayIso ? ' today' : '') + '"><div class="cal-day-num">' + d + '</div>' + tagsHtml + '</div>';
       }
@@ -1995,7 +2048,7 @@
       const buildGroupSection = (key, cls, title, list) => {
         const isCol = !!collapsedSections[key];
         const body = isCol ? '' : ('<div class="section-content">' + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學生</div>' : '<div class="cards-grid">' + list.map(buildStudentCard).join('') + '</div>') + '</div>');
-        return '<div class="section-box ' + cls + '"><div class="section-head"><span>' + title + ' (' + list.length + ')</span><button class="btn btn-sm" onclick="togglePtSection(\'' + key + '\')">' + (isCol ? '展開 ▼' : '隱藏 ▲') + '</button></div>' + body + '</div>';
+        return '<div class="section-box ' + cls + '"><div class="section-head"><span>' + title + ' (' + list.length + ')</span><button class="btn btn-sm" onclick="togglePtSection(\'' + key + '\')">' + (isCol ? '▼' : '▲') + '</button></div>' + body + '</div>';
       };
 
       const grpNames = [...new Set(grpMembers.map(m => m.groupName || '健身小組班'))];
@@ -2004,14 +2057,17 @@
       const grpSections = grpNames.map((gName, idx) => {
         const list = grpMembers.filter(m => (m.groupName || '健身小組班') === gName);
         const secKey = 'secGrp_' + idx;
+        if (!Object.prototype.hasOwnProperty.call(collapsedSections, secKey)) {
+          collapsedSections[secKey] = true;
+        }
         const isCol = !!collapsedSections[secKey];
-        return '<div class="section-box sec-grp"><div class="section-head"><span>👥 ' + escapeHtml(gName) + ' (' + list.length + ') <button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button></span><button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '展開 ▼' : '隱藏 ▲') + '</button></div>' + (isCol ? '' : ('<div class="section-content">' + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>' : '<div class="cards-grid">' + list.map(buildGroupMemberCard).join('') + '</div>') + '</div>')) + '</div>';
+        return '<div class="section-box sec-grp"><div class="section-head"><span>👥 ' + escapeHtml(gName) + ' (' + list.length + ') <button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button></span><button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '▼' : '▲') + '</button></div>' + (isCol ? '' : ('<div class="section-content">' + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>' : '<div class="cards-grid">' + list.map(buildGroupMemberCard).join('') + '</div>') + '</div>')) + '</div>';
       }).join('');
 
       container.innerHTML =
-        buildGroupSection('sec20', 'sec-20', '💎 20 堂套票', sec20) +
-        buildGroupSection('sec10', 'sec-10', '🔵 10 堂套票', sec10) +
-        buildGroupSection('sec5', 'sec-5', '🟢 5 堂套票', sec5) +
+        buildGroupSection('sec20', 'sec-20', '💎 20 堂', sec20) +
+        buildGroupSection('sec10', 'sec-10', '🔵 10 堂', sec10) +
+        buildGroupSection('sec5', 'sec-5', '🟢 5 堂', sec5) +
         buildGroupSection('secPayg', 'sec-payg', '🟠 逐堂 / 單堂收費', secPayg) +
         grpSections;
     }
@@ -2206,10 +2262,10 @@
           if (s.billingType === 'package') {
             cycleGroup.style.display = 'flex';
             const n = s.note || '';
-            cycleSel.value = n.includes('第4期') ? '第4期套票' : n.includes('第3期') ? '第3期套票' : n.includes('第2期') ? '第2期套票' : '第1期套票';
+            cycleSel.value = n.includes('第4期') ? '第4期' : n.includes('第3期') ? '第3期' : n.includes('第2期') ? '第2期' : '第1期';
           }
         } else {
-          titleEl.textContent = '🔄 Renew 套票：' + s.name; sesLabel.textContent = 'Renew 堂數';
+          titleEl.textContent = '🔄 Renew：' + s.name; sesLabel.textContent = 'Renew 堂數';
           const pkgNum = Number(s.totalSessions) || 10;
           sesInp.value = pkgNum; amtInp.value = pkgNum * (Number(s.rate) || 0);
         }
@@ -2537,21 +2593,68 @@
       saveState(); closeModal('modal-expense'); renderAll(); showToast('已記錄支出：' + fmtMoney(amount), 'success');
     }
 
+    function goToLogsPage(page) {
+      logsCurrentPage = page;
+      renderLogsTable();
+    }
+
     function renderLogsTable() {
       const cat = document.getElementById('log-filter-cat').value;
       const q = document.getElementById('log-search').value.trim().toLowerCase();
-      const filtered = state.logs.filter(l => {
-        if (cat !== 'all' && l.category !== cat) return false;
-        if (q && !((l.title || '') + ' ' + (l.note || '') + ' ' + (l.payMethod || '')).toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const filtered = state.logs
+        .filter(l => {
+          if (cat !== 'all' && l.category !== cat) return false;
+          if (q && !((l.title || '') + ' ' + (l.note || '') + ' ' + (l.payMethod || '')).toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
       const tbody = document.getElementById('logs-tbody');
-      if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="center" style="color:var(--muted);padding:24px;">暫時未有符合條件的紀錄</td></tr>'; return; }
-      tbody.innerHTML = filtered.map(l => {
+      const pagEl = document.getElementById('logs-pagination');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="center" style="color:var(--muted);padding:24px;">暫時未有符合條件的紀錄</td></tr>';
+        if (pagEl) pagEl.innerHTML = '';
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / LOGS_PER_PAGE));
+      if (logsCurrentPage > totalPages) logsCurrentPage = totalPages;
+      if (logsCurrentPage < 1) logsCurrentPage = 1;
+
+      const startIdx = (logsCurrentPage - 1) * LOGS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + LOGS_PER_PAGE);
+
+      tbody.innerHTML = pageItems.map(l => {
         const badge = l.category === 'pt' ? '<span class="badge badge-blue">PT</span>' : l.category === 'group' ? '<span class="badge badge-blue" style="background:rgba(99,102,241,0.2);color:#c7d2fe;">小組班</span>' : l.category === 'volleyball' ? '<span class="badge badge-amber">排球·' + escapeHtml(l.payMethod || '') + '</span>' : l.category === 'expense' ? '<span class="badge badge-red">支出</span>' : '<span class="badge badge-purple">其他收入</span>';
         const amtDisplay = l.category === 'expense' ? ('-' + fmtMoney(l.amount)) : fmtMoney(l.amount);
         return '<tr><td>' + isoToDisplay(l.date) + '</td><td>' + badge + '</td><td><strong>' + escapeHtml(l.title) + '</strong></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + amtDisplay + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, false)">刪除</button></td></tr>';
       }).join('');
+
+      if (pagEl) {
+        const infoTxt = '共 ' + filtered.length + ' 筆｜第 ' + logsCurrentPage + ' / ' + totalPages + ' 頁（每頁最多 ' + LOGS_PER_PAGE + ' 筆）';
+        let btnsHtml = '<button type="button" class="page-btn" ' + (logsCurrentPage <= 1 ? 'disabled' : '') + ' onclick="goToLogsPage(' + (logsCurrentPage - 1) + ')">◀</button>';
+
+        const maxVisible = 5;
+        let pStart = Math.max(1, logsCurrentPage - 2);
+        let pEnd = Math.min(totalPages, pStart + maxVisible - 1);
+        if (pEnd - pStart + 1 < maxVisible) pStart = Math.max(1, pEnd - maxVisible + 1);
+
+        if (pStart > 1) {
+          btnsHtml += '<button type="button" class="page-btn" onclick="goToLogsPage(1)">1</button>';
+          if (pStart > 2) btnsHtml += '<span style="padding:0 2px;color:var(--muted);">…</span>';
+        }
+        for (let p = pStart; p <= pEnd; p++) {
+          btnsHtml += '<button type="button" class="page-btn' + (p === logsCurrentPage ? ' active' : '') + '" onclick="goToLogsPage(' + p + ')">' + p + '</button>';
+        }
+        if (pEnd < totalPages) {
+          if (pEnd < totalPages - 1) btnsHtml += '<span style="padding:0 2px;color:var(--muted);">…</span>';
+          btnsHtml += '<button type="button" class="page-btn" onclick="goToLogsPage(' + totalPages + ')">' + totalPages + '</button>';
+        }
+
+        btnsHtml += '<button type="button" class="page-btn" ' + (logsCurrentPage >= totalPages ? 'disabled' : '') + ' onclick="goToLogsPage(' + (logsCurrentPage + 1) + ')">▶</button>';
+        pagEl.innerHTML = '<span>' + infoTxt + '</span><div class="logs-page-btns">' + btnsHtml + '</div>';
+      }
     }
 
     function openEditLogModal(id) {
