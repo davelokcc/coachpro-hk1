@@ -1953,7 +1953,7 @@
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dayIso = year + '-' + String(month).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-        const dayLogs = state.logs.filter(l => l.date === dayIso && l.category !== 'volleyball');
+        const dayLogs = state.logs.filter(l => l.date === dayIso && l.category !== 'volleyball' && !isRenewPackageLog(l));
         const groupLogs = dayLogs.filter(l => l.category === 'group');
         const otherLogs = dayLogs.filter(l => l.category !== 'group');
 
