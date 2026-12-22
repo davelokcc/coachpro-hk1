@@ -2486,6 +2486,23 @@
       saveState(); closeModal('modal-group-member'); renderAll(); showToast('已加入 ' + names.length + ' 位學員', 'success');
     }
 
+    function getLatestCycleForStudent(student) {
+      let maxCycle = 0;
+      if (student && student.note) {
+        const m = String(student.note).match(/第\s*(\d+)\s*期/);
+        if (m) maxCycle = Math.max(maxCycle, Number(m[1]));
+      }
+      if (student && student.id) {
+        state.logs.forEach(l => {
+          if (l.category === 'pt' && l.studentId === student.id && l.note) {
+            const m = String(l.note).match(/第\s*(\d+)\s*期/);
+            if (m) maxCycle = Math.max(maxCycle, Number(m[1]));
+          }
+        });
+      }
+      return maxCycle >= 1 ? maxCycle : 1;
+    }
+
     function openCheckinModal(targetType, targetId, action) {
       document.getElementById('ci-target-type').value = targetType;
       document.getElementById('ci-target-id').value = targetId;
@@ -2505,8 +2522,15 @@
           titleEl.textContent = '✅ 打卡上堂：' + s.name; sesLabel.textContent = '上堂節數'; sesInp.value = 1; amtInp.value = Number(s.rate) || 0;
           if (s.billingType === 'package') {
             cycleGroup.style.display = 'flex';
-            const n = s.note || '';
-            cycleSel.value = n.includes('第4期') ? '第4期' : n.includes('第3期') ? '第3期' : n.includes('第2期') ? '第2期' : '第1期';
+            const latestCycle = getLatestCycleForStudent(s);
+            const targetVal = '第' + latestCycle + '期';
+            if (!Array.from(cycleSel.options).some(opt => opt.value === targetVal)) {
+              const opt = document.createElement('option');
+              opt.value = targetVal;
+              opt.textContent = targetVal + '（最新套票）';
+              cycleSel.insertBefore(opt, cycleSel.lastElementChild);
+            }
+            cycleSel.value = targetVal;
           }
         } else {
           titleEl.textContent = '🔄 Renew：' + s.name; sesLabel.textContent = 'Renew 堂數';
