@@ -1818,7 +1818,7 @@
       const currentYear = currentMonth.slice(0, 4);
       const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-'));
 
-      let grossTotal = 0, expense = 0, ptAndGrp = 0, ptSessions = 0, vb = 0, other = 0, otherSessions = 0;
+      let grossTotal = 0, expense = 0, ptAndGrp = 0, ptSessions = 0, vb = 0, other = 0, otherCount = 0;
       let vbCheck = 0, vbOut = 0, monthBookIncome = 0;
 
       mLogs.forEach(l => {
@@ -1837,7 +1837,7 @@
             if (l.payMethod === '學校支票') vbCheck += amt; else vbOut += amt;
           } else if (l.category === 'other') {
             other += amt;
-            otherSessions += ses;
+            otherCount += 1;
           }
           if (isBookIncomeLog(l)) monthBookIncome += amt;
         }
@@ -1851,7 +1851,7 @@
         '<div class="stat-card" onclick="openStatBreakdownModal(\'total\')"><div class="stat-label">本月總收入 (' + currentMonth + ') <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(netTotal) + '</div><div class="stat-sub">共 ' + mLogs.length + ' 筆紀錄｜支出 ' + fmtMoney(expense) + '</div></div>' +
         '<div class="stat-card s-pt" onclick="openStatBreakdownModal(\'pt\')"><div class="stat-label">本月 PT 收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(ptAndGrp) + '</div><div class="stat-sub">本月累計上堂：' + ptSessions + ' 堂</div></div>' +
         '<div class="stat-card s-vb" onclick="openStatBreakdownModal(\'volleyball\')"><div class="stat-label">本月學校排球收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(vb) + '</div><div class="stat-sub">支票 ' + fmtMoney(vbCheck) + ' / 外展 ' + fmtMoney(vbOut) + '</div></div>' +
-        '<div class="stat-card s-other" onclick="openStatBreakdownModal(\'other\')"><div class="stat-label">本月其他收入 / 總堂數 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(other) + '</div><div class="stat-sub">總上堂節數：' + otherSessions + ' 堂</div></div>' +
+        '<div class="stat-card s-other" onclick="openStatBreakdownModal(\'other\')"><div class="stat-label">本月其他收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(other) + '</div><div class="stat-sub">' + otherCount + ' 筆額外收入</div></div>' +
         '<div class="stat-card s-cash" onclick="openStatBreakdownModal(\'monthBook\')"><div class="stat-label">本月帳面收入（實收） <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(monthBookIncome) + '</div><div class="stat-sub">Renew + 單堂 + 排球 + 其他</div></div>' +
         '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')"><div class="stat-label">本年總收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(yearBookIncome) + '</div><div class="stat-sub">全年各月帳面實收總和</div></div>';
     }
