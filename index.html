@@ -9,6 +9,9 @@
   <meta name="theme-color" content="#000000">
   <title>CoachPro HK｜自由身教練收入與堂數管家</title>
   <style>
+    /* ============================
+       1. 設計變數與純黑 OLED 主題
+       ============================ */
     :root {
       --bg: #000000;
       --surface: #0a0a0a;
@@ -24,7 +27,7 @@
       --radius: 12px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 
-      /* 分區色系（純黑底色・較透明柔和） */
+      /* PT 分區色系（Glassmorphism 透明柔和） */
       --sec-20-bg: rgba(6, 182, 212, 0.12);
       --sec-20-border: rgba(34, 211, 238, 0.28);
       --sec-20-title: #67e8f9;
@@ -61,7 +64,9 @@
 
     .container { max-width: 1260px; margin: 0 auto; padding: 0 16px; }
 
-    /* 頂部導航列 */
+    /* ============================
+       2. 頂部導航列
+       ============================ */
     header {
       background: #050505;
       border-bottom: 1px solid var(--border);
@@ -104,10 +109,16 @@
     .btn-warning:hover { background: rgba(245, 158, 11, 0.3); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
     .btn-danger:hover { background: rgba(220, 38, 38, 0.25); }
+    .btn-group { background: rgba(79, 70, 229, 0.22); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.4); }
+    .btn-group:hover { background: rgba(79, 70, 229, 0.32); }
+    .btn-other { background: rgba(124, 58, 237, 0.22); color: #ddd6fe; border-color: rgba(168, 85, 247, 0.4); }
+    .btn-other:hover { background: rgba(124, 58, 237, 0.32); }
+    .btn-cloud { background: rgba(14, 165, 233, 0.2); color: #bae6fd; border-color: rgba(14, 165, 233, 0.4); }
+    .btn-tax { background: rgba(236, 72, 153, 0.2); color: #fbcfe8; border-color: rgba(236, 72, 153, 0.4); }
     .btn-sm { padding: 4px 8px; font-size: 0.78rem; border-radius: 6px; }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* 自訂月份切換器 */
+    /* 月份切換器 */
     .month-switcher {
       display: inline-flex;
       align-items: center;
@@ -178,17 +189,16 @@
       cursor: pointer;
     }
     .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #6b7280;
-      flex-shrink: 0;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #6b7280; flex-shrink: 0;
     }
     .sync-dot.synced { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.65); }
     .sync-dot.syncing { background: #f59e0b; }
     .sync-dot.error { background: #f87171; }
 
-    /* 通用卡片區塊 */
+    /* ============================
+       3. 通用面板與儀表板統計卡
+       ============================ */
     .panel {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); margin-top: 18px; overflow: hidden;
@@ -202,7 +212,6 @@
     .panel-body { padding: 16px 18px; }
     .hidden { display: none !important; }
 
-    /* 儀表板 6 張統計卡 */
     .stats-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 14px; margin-top: 18px;
@@ -230,7 +239,9 @@
     .stat-value { font-size: 1.55rem; font-weight: 800; margin-top: 4px; color: var(--text); }
     .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
-    /* 月曆 */
+    /* ============================
+       4. 上課日程月曆
+       ============================ */
     .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
     .cal-grid {
@@ -266,7 +277,9 @@
     }
     .cal-more-btn:hover { background: rgba(59, 130, 246, 0.22); }
 
-    /* PT 5 分區 */
+    /* ============================
+       5. PT 5 分區與學生卡片
+       ============================ */
     .section-box {
       border-radius: var(--radius); margin-top: 14px; overflow: hidden;
       border: 1px solid var(--border);
@@ -311,6 +324,7 @@
     .badge-blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
     .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
     .badge-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
+    .badge-indigo { background: rgba(99, 102, 241, 0.2); color: #c7d2fe; }
 
     .stu-meta { font-size: 0.83rem; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
     .stu-meta strong { color: var(--text); }
@@ -322,7 +336,9 @@
     }
     .icon-btn:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
 
-    /* 學校排球表格 */
+    /* ============================
+       6. 表格與分頁樣式
+       ============================ */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 10px 12px; border-bottom: 1px solid #1f1f1f; text-align: left; }
@@ -332,50 +348,31 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: rgba(255, 255, 255, 0.03); }
 
-    /* 收入與上堂明細紀錄表：緊密排版 */
     #logs-panel-body { padding: 8px 10px; }
     #logs-panel-body table { font-size: 0.8rem; }
     #logs-panel-body th, #logs-panel-body td { padding: 5px 6px; line-height: 1.25; }
     #logs-panel-body th { font-size: 0.74rem; }
     #logs-panel-body .btn-sm { padding: 2px 6px; font-size: 0.7rem; }
 
-    /* 明細表分頁列 */
     .logs-pagination {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 4px 2px;
-      margin-top: 6px;
-      border-top: 1px solid #1f1f1f;
-      font-size: 0.76rem;
-      color: var(--muted);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 8px 4px 2px; margin-top: 6px;
+      border-top: 1px solid #1f1f1f; font-size: 0.76rem; color: var(--muted);
     }
-    .logs-page-btns {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
+    .logs-page-btns { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .page-btn {
-      padding: 3px 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      padding: 3px 8px; font-size: 0.74rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.06); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
     }
     .page-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
     .page-btn.active {
-      background: rgba(59, 130, 246, 0.28);
-      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.28); color: #bfdbfe;
       border-color: rgba(59, 130, 246, 0.55);
     }
     .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* 上課日子表列：不同期數（較透明深色版） */
+    /* 上課日子表列期數色系 */
     tr.hist-cycle-1 td { background: rgba(59, 130, 246, 0.1); }
     tr.hist-cycle-1:hover td { background: rgba(59, 130, 246, 0.16); }
     tr.hist-cycle-2 td { background: rgba(16, 185, 129, 0.1); }
@@ -389,7 +386,6 @@
     tr.hist-single td { background: rgba(255, 255, 255, 0.05); }
     tr.hist-single:hover td { background: rgba(255, 255, 255, 0.09); }
 
-    /* 篩選列 */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .input, select.input {
       padding: 7px 10px; border: 1px solid #333; border-radius: 8px;
@@ -397,7 +393,15 @@
     }
     .input:focus { outline: 2px solid rgba(59, 130, 246, 0.45); border-color: var(--primary); }
 
-    /* 自訂 Modal */
+    /* 三格日期輸入共用 */
+    .date-triple { display: flex; align-items: center; gap: 6px; }
+    .date-triple span { color: var(--muted); font-weight: 700; }
+    .date-triple .d-day, .date-triple .d-mon { width: 66px; text-align: center; }
+    .date-triple .d-yr { width: 84px; text-align: center; }
+
+    /* ============================
+       7. Modal 彈窗
+       ============================ */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
       display: none; align-items: center; justify-content: center;
@@ -420,251 +424,116 @@
     .modal-footer {
       padding: 12px 18px; border-top: 1px solid var(--border);
       display: flex; justify-content: flex-end; gap: 8px; background: #070707;
+      flex-wrap: wrap;
     }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* 本月總收入圓型圖 Modal 樣式 */
+    /* ============================
+       8. 圓型圖與 3x4 全年總覽
+       ============================ */
     .chart-layout {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      padding: 6px 0;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 18px; padding: 6px 0;
     }
     .donut-wrap {
-      position: relative;
-      width: 220px;
-      height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      position: relative; width: 220px; height: 220px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .donut-svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
+    .donut-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .donut-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      pointer-events: none;
-      padding: 20px;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      pointer-events: none; padding: 20px;
     }
-    .donut-center-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .donut-center-value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 2px;
-      word-break: break-all;
-    }
-    .chart-legend-list {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
+    .donut-center-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .donut-center-value { font-size: 1.25rem; font-weight: 800; color: #fff; margin-top: 2px; word-break: break-all; }
+    .chart-legend-list { width: 100%; display: grid; grid-template-columns: 1fr; gap: 8px; }
     .chart-legend-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .chart-legend-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .chart-color-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .chart-cat-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .chart-legend-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-    }
-    .chart-cat-amt {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .chart-legend-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .chart-color-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .chart-cat-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .chart-legend-right { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .chart-cat-amt { font-size: 0.9rem; font-weight: 800; color: var(--text); }
     .chart-cat-pct {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.07);
-      padding: 2px 7px;
-      border-radius: 999px;
-      min-width: 54px;
-      text-align: center;
+      font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      background: rgba(255, 255, 255, 0.07); padding: 2px 7px; border-radius: 999px;
+      min-width: 54px; text-align: center;
     }
-    .chart-empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 36px 12px;
-      font-size: 0.95rem;
-    }
+    .chart-empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 0.95rem; }
 
-    /* 本年總收入：年份切換 + 12 個月柱狀總覽 */
     .year-chart-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
     }
-    .year-total-summary {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .year-total-summary strong {
-      color: #f472b6;
-      font-size: 1.08rem;
-      margin-left: 4px;
-    }
+    .year-total-summary { font-size: 0.9rem; color: var(--muted); }
+    .year-total-summary strong { color: #f472b6; font-size: 1.08rem; margin-left: 4px; }
     .year-month-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
     }
     .year-month-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 10px;
-      padding: 10px 10px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-      color: var(--text);
-      transition: all 0.15s ease;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px; padding: 10px 10px 9px;
+      display: flex; flex-direction: column; gap: 6px;
+      text-align: left; color: var(--text); transition: all 0.15s ease;
     }
     .year-month-card:hover {
-      border-color: rgba(244, 114, 182, 0.55);
-      background: rgba(236, 72, 153, 0.1);
+      border-color: rgba(244, 114, 182, 0.55); background: rgba(236, 72, 153, 0.1);
       transform: translateY(-1px);
     }
-    .year-month-card.has-data {
-      border-color: rgba(236, 72, 153, 0.3);
-    }
+    .year-month-card.has-data { border-color: rgba(236, 72, 153, 0.3); }
     .year-month-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      font-size: 0.82rem; font-weight: 700; color: var(--muted);
     }
-    .year-month-card.has-data .year-month-top {
-      color: #f9a8d4;
-    }
-    .year-month-amt {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #fff;
-      word-break: break-all;
-    }
-    .year-month-card.zero .year-month-amt {
-      color: #6b7280;
-      font-weight: 600;
-    }
+    .year-month-card.has-data .year-month-top { color: #f9a8d4; }
+    .year-month-amt { font-size: 0.96rem; font-weight: 800; color: #fff; word-break: break-all; }
+    .year-month-card.zero .year-month-amt { color: #6b7280; font-weight: 600; }
     .year-month-bar-track {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
+      width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px; overflow: hidden;
     }
     .year-month-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #ec4899, #f472b6);
+      height: 100%; background: linear-gradient(90deg, #ec4899, #f472b6);
       border-radius: 999px;
     }
     .year-month-hint {
-      font-size: 0.7rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 0.7rem; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
     }
     .year-drill-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #1f1f1f;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #1f1f1f;
     }
-    .year-drill-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    .year-drill-controls { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* 底部功能列 */
+    .footer-bar {
+      margin-top: 20px; display: flex; flex-wrap: wrap;
+      justify-content: center; align-items: center; gap: 10px;
+      padding: 14px 16px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius);
+    }
+
+    /* ============================
+       9. 響應式 RWD
+       ============================ */
+    @media (min-width: 560px) {
+      .chart-layout { flex-direction: row; align-items: center; justify-content: space-between; }
+      .chart-legend-list { flex: 1; }
     }
     @media (max-width: 560px) {
-      .year-month-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-      }
-      .year-month-card {
-        padding: 8px;
-      }
-      .year-month-amt {
-        font-size: 0.88rem;
-      }
+      .year-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .year-month-card { padding: 8px; }
+      .year-month-amt { font-size: 0.88rem; }
     }
-
-    @media (min-width: 560px) {
-      .chart-layout {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .chart-legend-list {
-        flex: 1;
-      }
-    }
-
     @media (max-width: 768px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-        margin-top: 10px;
-      }
-      .stat-card {
-        padding: 9px 10px;
-        min-width: 0;
-        border-radius: 10px;
-      }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+      .stat-card { padding: 9px 10px; min-width: 0; border-radius: 10px; }
       .stat-label { font-size: 0.7rem; line-height: 1.25; word-break: break-word; }
       .stat-value { font-size: 1.05rem; margin-top: 3px; word-break: break-all; }
       .stat-sub { font-size: 0.64rem; line-height: 1.25; margin-top: 2px; word-break: break-word; }
@@ -714,9 +583,9 @@
       <div class="nav-actions">
         <button class="btn" id="btn-undo" onclick="undoAction()" disabled title="復原上一步">↩️ 復原</button>
         <button class="btn btn-primary" onclick="openStudentModal()">+ 新增學生</button>
-        <button class="btn" style="background:rgba(79,70,229,0.22);color:#c7d2fe;border-color:rgba(99,102,241,0.4);" onclick="openAddGroupMemberModal()">+ 新增小組班學生</button>
+        <button class="btn btn-group" onclick="openAddGroupMemberModal()">+ 新增小組班學生</button>
         <button class="btn btn-warning" onclick="openVolleyballModal()">+ 學校排球入帳</button>
-        <button class="btn" style="background:rgba(124,58,237,0.22);color:#ddd6fe;border-color:rgba(168,85,247,0.4);" onclick="openOtherIncomeModal()">+ 其他收入</button>
+        <button class="btn btn-other" onclick="openOtherIncomeModal()">+ 其他收入</button>
         <button class="btn btn-danger" onclick="openExpenseModal()">+ 支出</button>
         <div class="month-switcher" title="切換年份／月份">
           <button type="button" onclick="shiftMonth(-1)" aria-label="上個月">◀</button>
@@ -747,7 +616,7 @@
       </div>
     </div>
 
-    <!-- PT 學生管理（5 個分區） -->
+    <!-- PT 學生管理（5 分區） -->
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title">💪 PT 學生管理</div>
@@ -823,9 +692,9 @@
       </div>
     </div>
 
-    <!-- 頁面最底：備份與匯出按鈕 -->
-    <div style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
-      <button class="btn" style="background:rgba(14,165,233,0.2);color:#bae6fd;border-color:rgba(14,165,233,0.4);" onclick="openCloudModal()">☁️ 雲端同步</button>
+    <!-- 頁面最底：備份、雲端同步與報稅 -->
+    <div class="footer-bar">
+      <button class="btn btn-cloud" onclick="openCloudModal()">☁️ 雲端同步</button>
       <span class="sync-pill" onclick="openCloudModal()" title="點擊設定雲端同步">
         <span class="sync-dot" id="sync-status-dot"></span>
         <span id="sync-status-label">未設定雲端</span>
@@ -834,7 +703,7 @@
       <button class="btn" onclick="document.getElementById('import-json-input').click()">📥 還原 JSON</button>
       <input type="file" id="import-json-input" accept=".json" style="display:none;" onchange="importJSON(event)">
       <button class="btn" onclick="exportCSV()">📊 匯出 CSV</button>
-      <button class="btn" style="background:rgba(236,72,153,0.2);color:#fbcfe8;border-color:rgba(236,72,153,0.4);" onclick="openTaxSummaryModal()">📑 年度月結／報稅表</button>
+      <button class="btn btn-tax" onclick="openTaxSummaryModal()">📑 年度月結／報稅表</button>
     </div>
   </div>
 
@@ -889,7 +758,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: 學校排球入帳（DD / MM / YYYY 獨立三格） -->
+  <!-- Modal 2: 學校排球入帳 -->
   <div class="modal-overlay" id="modal-volleyball">
     <div class="modal">
       <div class="modal-header">
@@ -912,17 +781,17 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>日期 (日 / 月 / 年，可單獨修改)</label>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input type="number" id="vb-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="vb-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="vb-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            <label>日期 (日 / 月 / 年)</label>
+            <div class="date-triple">
+              <input type="number" id="vb-day" class="input d-day" min="1" max="31" placeholder="日">
+              <span>/</span>
+              <input type="number" id="vb-month" class="input d-mon" min="1" max="12" placeholder="月">
+              <span>/</span>
+              <input type="number" id="vb-year" class="input d-yr" min="2000" max="2100" placeholder="年">
             </div>
           </div>
           <div class="form-group">
-            <label>總金額 (HK$，直接輸入總數)</label>
+            <label>總金額 (HK$)</label>
             <input type="number" id="vb-amount" class="input" placeholder="例如：3600" min="0">
           </div>
         </div>
@@ -948,13 +817,13 @@
       <div class="modal-body">
         <div class="form-row">
           <div class="form-group">
-            <label>日期 (日 / 月 / 年，可單獨修改)</label>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input type="number" id="other-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="other-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="other-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            <label>日期 (日 / 月 / 年)</label>
+            <div class="date-triple">
+              <input type="number" id="other-day" class="input d-day" min="1" max="31" placeholder="日">
+              <span>/</span>
+              <input type="number" id="other-month" class="input d-mon" min="1" max="12" placeholder="月">
+              <span>/</span>
+              <input type="number" id="other-year" class="input d-yr" min="2000" max="2100" placeholder="年">
             </div>
           </div>
           <div class="form-group">
@@ -988,13 +857,13 @@
       <div class="modal-body">
         <div class="form-row">
           <div class="form-group">
-            <label>日期 (日 / 月 / 年，可單獨修改)</label>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input type="number" id="exp-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="exp-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="exp-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            <label>日期 (日 / 月 / 年)</label>
+            <div class="date-triple">
+              <input type="number" id="exp-day" class="input d-day" min="1" max="31" placeholder="日">
+              <span>/</span>
+              <input type="number" id="exp-month" class="input d-mon" min="1" max="12" placeholder="月">
+              <span>/</span>
+              <input type="number" id="exp-year" class="input d-yr" min="2000" max="2100" placeholder="年">
             </div>
           </div>
           <div class="form-group">
@@ -1031,13 +900,13 @@
         <input type="hidden" id="ci-action">
         <div class="form-row">
           <div class="form-group">
-            <label>日期 (日 / 月 / 年，可單獨修改)</label>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input type="number" id="ci-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="ci-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="ci-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            <label>日期 (日 / 月 / 年)</label>
+            <div class="date-triple">
+              <input type="number" id="ci-day" class="input d-day" min="1" max="31" placeholder="日">
+              <span>/</span>
+              <input type="number" id="ci-month" class="input d-mon" min="1" max="12" placeholder="月">
+              <span>/</span>
+              <input type="number" id="ci-year" class="input d-yr" min="2000" max="2100" placeholder="年">
             </div>
           </div>
           <div class="form-group">
@@ -1071,7 +940,7 @@
     </div>
   </div>
 
-  <!-- Modal 5: 上課日子表列修改 -->
+  <!-- Modal 5: 上課日子 / 其他收入明細 -->
   <div class="modal-overlay" id="modal-history">
     <div class="modal wide">
       <div class="modal-header">
@@ -1097,13 +966,14 @@
       </div>
       <div class="modal-footer">
         <button class="btn btn-primary hidden" id="btn-other-year-overview" onclick="openCategoryYearTableModal('other')">📅 全年每月總覽</button>
+        <button class="btn btn-warning hidden" id="btn-recalc-single-group" onclick="recalcCurrentHistoryGroupMember()">🔄 校準此學員堂數</button>
         <button class="btn btn-success hidden" id="btn-copy-whatsapp" onclick="copyWhatsappReport()">📋 複製 WhatsApp 對數訊息</button>
         <button class="btn" onclick="closeModal('modal-history')">關閉</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 5b: 本月總收入圓型圖分佈（純 SVG） -->
+  <!-- Modal 5b: 圓型圖與 3x4 全年總覽 -->
   <div class="modal-overlay" id="modal-total-chart">
     <div class="modal wide">
       <div class="modal-header">
@@ -1169,13 +1039,13 @@
         <div id="el-meta-hint" style="font-size:0.8rem;color:#93c5fd;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.28);padding:6px 10px;border-radius:8px;display:none;"></div>
         <div class="form-row">
           <div class="form-group">
-            <label>日期 (日 / 月 / 年，可單獨修改)</label>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input type="number" id="el-day" class="input" min="1" max="31" placeholder="日" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="el-month" class="input" min="1" max="12" placeholder="月" style="width:66px;text-align:center;">
-              <span style="color:var(--muted);font-weight:700;">/</span>
-              <input type="number" id="el-year" class="input" min="2000" max="2100" placeholder="年" style="width:84px;text-align:center;">
+            <label>日期 (日 / 月 / 年)</label>
+            <div class="date-triple">
+              <input type="number" id="el-day" class="input d-day" min="1" max="31" placeholder="日">
+              <span>/</span>
+              <input type="number" id="el-month" class="input d-mon" min="1" max="12" placeholder="月">
+              <span>/</span>
+              <input type="number" id="el-year" class="input d-yr" min="2000" max="2100" placeholder="年">
             </div>
           </div>
           <div class="form-group">
@@ -1220,8 +1090,8 @@
           <input type="text" id="gm-new-group-name" class="input" placeholder="例如：星期六體能小組">
         </div>
         <div class="form-group">
-          <label>學員姓名（單次輸入一個，或用逗號 / 換行批次輸入多個）</label>
-          <textarea id="gm-name" class="input" rows="3" placeholder="例如：&#10;Amy&#10;Ben&#10;Cathy&#10;（或者 Amy, Ben, Cathy）"></textarea>
+          <label>學員姓名（單次一個，或用逗號 / 換行批次輸入）</label>
+          <textarea id="gm-name" class="input" rows="3" placeholder="例如：&#10;Amy&#10;Ben&#10;Cathy"></textarea>
         </div>
         <div class="form-group">
           <label>收費模式</label>
@@ -1248,6 +1118,58 @@
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('modal-group-member')">取消</button>
         <button class="btn btn-primary" onclick="saveGroupMember()">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 9b: 編輯小組班學員 -->
+  <div class="modal-overlay" id="modal-edit-group-member">
+    <div class="modal">
+      <div class="modal-header">
+        <span>編輯小組班學員</span>
+        <button class="icon-btn" onclick="closeModal('modal-edit-group-member')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="egm-id">
+        <div class="form-group">
+          <label>學員姓名</label>
+          <input type="text" id="egm-name" class="input" placeholder="例如：Chester">
+        </div>
+        <div class="form-group">
+          <label>所屬小組班名稱</label>
+          <input type="text" id="egm-group-name" class="input" placeholder="例如：健身小組班">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>收費模式</label>
+            <select id="egm-billing-mode" class="input" onchange="onEditGroupBillingModeChange()">
+              <option value="package">多堂模式</option>
+              <option value="pay_as_you_go">單堂收費</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>每堂堂費 (HK$)</label>
+            <input type="number" id="egm-rate" class="input" min="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="egm-total-wrap">
+            <label>總堂數 (totalPackage)</label>
+            <input type="number" id="egm-total" class="input" min="0">
+          </div>
+          <div class="form-group">
+            <label>已上堂數 (attended)</label>
+            <input type="number" id="egm-attended" class="input" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>備註</label>
+          <input type="text" id="egm-note" class="input" placeholder="選填">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-edit-group-member')">取消</button>
+        <button class="btn btn-primary" onclick="saveEditedGroupMember()">儲存修改</button>
       </div>
     </div>
   </div>
@@ -1321,7 +1243,12 @@
   </div>
 
   <script>
+    /* ============================
+       常數與初始預設資料
+       ============================ */
     const STORAGE_KEY = 'CoachProHK_State_v16';
+    const CLOUD_URL_KEY = 'CoachProHK_CloudUrl';
+    const CLOUD_LAST_SYNC_KEY = 'CoachProHK_LastSyncTime';
     const LOGS_PER_PAGE = 8;
 
     const INITIAL_STUDENTS = [
@@ -1354,35 +1281,35 @@
     const INITIAL_LOGS = (() => {
       const logs = [];
       let idx = 1;
-      const pushPt = (studentId, title, rate, isPkg, note, dates) => {
+      const pushPt = (studentId, title, rate, note, dates) => {
         dates.forEach(d => {
           logs.push({ id: 'init-pt-' + (idx++), date: d, category: 'pt', studentId, title, note, amount: rate, sessions: 1 });
         });
       };
 
-      pushPt('stu-jason', 'Jason', 600, true, '第1期', ['2026-05-01','2026-05-17','2026-05-31','2026-06-07','2026-06-14','2026-06-21','2026-06-28','2026-07-05','2026-07-12','2026-07-19']);
-      pushPt('stu-jason', 'Jason', 600, true, '第2期', ['2026-08-23','2026-09-06','2026-09-13','2026-09-20','2026-09-27','2026-10-02','2026-10-06','2026-11-01']);
-      pushPt('stu-douglas', 'Douglas', 600, true, '第1期', ['2025-12-21','2026-01-25','2026-02-14','2026-03-01','2026-04-04','2026-04-19','2026-05-16','2026-07-12','2026-09-06','2026-09-20']);
-      pushPt('stu-douglas', 'Douglas', 600, true, '第2期', ['2026-10-11','2026-11-01','2026-11-08']);
-      pushPt('stu-kit', 'Kit', 600, true, '第1期', ['2026-01-23','2026-09-27']);
-      pushPt('stu-hiu', 'Hiu', 800, true, '第1期', ['2026-05-30','2026-06-05','2026-06-14','2026-06-21','2026-06-28','2026-07-04','2026-07-10','2026-07-17','2026-08-29','2026-09-11']);
-      pushPt('stu-hiu', 'Hiu', 800, true, '第2期', ['2026-09-18','2026-09-25','2026-10-04','2026-10-09','2026-10-16','2026-10-23','2026-11-06','2026-11-13','2026-11-20','2026-11-27']);
-      pushPt('stu-koey', 'Koey', 900, true, '第1期', ['2026-04-04','2026-04-11','2026-04-18','2026-04-25','2026-05-02','2026-05-09','2026-05-17','2026-05-23','2026-05-30','2026-06-14']);
-      pushPt('stu-koey', 'Koey', 900, true, '第2期', ['2026-06-20','2026-06-27','2026-07-01','2026-07-04','2026-07-11','2026-07-18','2026-08-29','2026-09-12','2026-09-19','2026-09-26']);
-      pushPt('stu-koey', 'Koey', 900, true, '第3期', ['2026-10-03','2026-10-10','2026-10-17','2026-10-24','2026-10-31','2026-11-07','2026-11-14','2026-11-21','2026-11-28','2026-12-12']);
-      pushPt('stu-daitsz', 'Daitsz', 600, true, '第1期', ['2026-10-02','2026-10-13']);
-      pushPt('stu-crystal', 'Crystal', 600, false, '單堂收費', ['2026-06-11','2026-06-17','2026-07-15','2026-07-20','2026-10-02','2026-10-13']);
-      pushPt('stu-iscac', 'Iscac', 600, false, '單堂收費', ['2026-06-01','2026-06-12','2026-06-16','2026-06-18','2026-07-09','2026-07-17','2026-07-21','2026-10-03','2026-10-05','2026-10-13']);
-      pushPt('stu-yin-aus', 'Yin (AUS)', 900, false, '單堂收費', ['2026-12-04','2026-12-14']);
-      pushPt('stu-sheldon', 'Sheldon', 800, true, '第1期', ['2026-06-08','2026-06-12','2026-06-16','2026-06-18','2026-06-22','2026-06-25','2026-06-29','2026-07-02','2026-07-06','2026-08-17']);
-      pushPt('stu-sheldon', 'Sheldon', 800, true, '第2期', ['2026-08-26','2026-09-11','2026-09-25','2026-11-02','2026-11-09','2026-11-16','2026-11-23','2026-12-14']);
-      pushPt('stu-yannis', 'Yannis', 900, true, '第1期', ['2026-10-28','2026-11-04','2026-11-11','2026-12-02']);
-      pushPt('stu-tyler', 'Tyler', 800, true, '第1期', ['2026-06-29','2026-07-05','2026-07-20','2026-07-23','2026-08-16','2026-08-23','2026-08-30','2026-09-06','2026-09-13']);
-      pushPt('stu-tyler', 'Tyler', 800, true, '第2期', ['2026-09-20','2026-09-27','2026-09-27','2026-10-25','2026-11-01','2026-11-08','2026-11-08','2026-11-15','2026-11-15']);
-      pushPt('stu-choco', 'Choco', 300, true, '第1期 (5堂)', ['2026-07-08','2026-09-03','2026-09-16','2026-10-01','2026-10-14']);
-      pushPt('stu-choco', 'Choco', 300, true, '第2期 (5堂)', ['2026-10-28','2026-11-05']);
-      pushPt('stu-taku', 'Taku', 500, true, '第1期 (5堂)', ['2026-07-10','2026-07-17','2026-08-18','2026-09-18','2026-10-17']);
-      pushPt('stu-taku', 'Taku', 500, true, '第2期 (5堂)', ['2026-11-22','2026-12-10']);
+      pushPt('stu-jason', 'Jason', 600, '第1期', ['2026-05-01','2026-05-17','2026-05-31','2026-06-07','2026-06-14','2026-06-21','2026-06-28','2026-07-05','2026-07-12','2026-07-19']);
+      pushPt('stu-jason', 'Jason', 600, '第2期', ['2026-08-23','2026-09-06','2026-09-13','2026-09-20','2026-09-27','2026-10-02','2026-10-06','2026-11-01']);
+      pushPt('stu-douglas', 'Douglas', 600, '第1期', ['2025-12-21','2026-01-25','2026-02-14','2026-03-01','2026-04-04','2026-04-19','2026-05-16','2026-07-12','2026-09-06','2026-09-20']);
+      pushPt('stu-douglas', 'Douglas', 600, '第2期', ['2026-10-11','2026-11-01','2026-11-08']);
+      pushPt('stu-kit', 'Kit', 600, '第1期', ['2026-01-23','2026-09-27']);
+      pushPt('stu-hiu', 'Hiu', 800, '第1期', ['2026-05-30','2026-06-05','2026-06-14','2026-06-21','2026-06-28','2026-07-04','2026-07-10','2026-07-17','2026-08-29','2026-09-11']);
+      pushPt('stu-hiu', 'Hiu', 800, '第2期', ['2026-09-18','2026-09-25','2026-10-04','2026-10-09','2026-10-16','2026-10-23','2026-11-06','2026-11-13','2026-11-20','2026-11-27']);
+      pushPt('stu-koey', 'Koey', 900, '第1期', ['2026-04-04','2026-04-11','2026-04-18','2026-04-25','2026-05-02','2026-05-09','2026-05-17','2026-05-23','2026-05-30','2026-06-14']);
+      pushPt('stu-koey', 'Koey', 900, '第2期', ['2026-06-20','2026-06-27','2026-07-01','2026-07-04','2026-07-11','2026-07-18','2026-08-29','2026-09-12','2026-09-19','2026-09-26']);
+      pushPt('stu-koey', 'Koey', 900, '第3期', ['2026-10-03','2026-10-10','2026-10-17','2026-10-24','2026-10-31','2026-11-07','2026-11-14','2026-11-21','2026-11-28','2026-12-12']);
+      pushPt('stu-daitsz', 'Daitsz', 600, '第1期', ['2026-10-02','2026-10-13']);
+      pushPt('stu-crystal', 'Crystal', 600, '單堂收費', ['2026-06-11','2026-06-17','2026-07-15','2026-07-20','2026-10-02','2026-10-13']);
+      pushPt('stu-iscac', 'Iscac', 600, '單堂收費', ['2026-06-01','2026-06-12','2026-06-16','2026-06-18','2026-07-09','2026-07-17','2026-07-21','2026-10-03','2026-10-05','2026-10-13']);
+      pushPt('stu-yin-aus', 'Yin (AUS)', 900, '單堂收費', ['2026-12-04','2026-12-14']);
+      pushPt('stu-sheldon', 'Sheldon', 800, '第1期', ['2026-06-08','2026-06-12','2026-06-16','2026-06-18','2026-06-22','2026-06-25','2026-06-29','2026-07-02','2026-07-06','2026-08-17']);
+      pushPt('stu-sheldon', 'Sheldon', 800, '第2期', ['2026-08-26','2026-09-11','2026-09-25','2026-11-02','2026-11-09','2026-11-16','2026-11-23','2026-12-14']);
+      pushPt('stu-yannis', 'Yannis', 900, '第1期', ['2026-10-28','2026-11-04','2026-11-11','2026-12-02']);
+      pushPt('stu-tyler', 'Tyler', 800, '第1期', ['2026-06-29','2026-07-05','2026-07-20','2026-07-23','2026-08-16','2026-08-23','2026-08-30','2026-09-06','2026-09-13']);
+      pushPt('stu-tyler', 'Tyler', 800, '第2期', ['2026-09-20','2026-09-27','2026-09-27','2026-10-25','2026-11-01','2026-11-08','2026-11-08','2026-11-15','2026-11-15']);
+      pushPt('stu-choco', 'Choco', 300, '第1期 (5堂)', ['2026-07-08','2026-09-03','2026-09-16','2026-10-01','2026-10-14']);
+      pushPt('stu-choco', 'Choco', 300, '第2期 (5堂)', ['2026-10-28','2026-11-05']);
+      pushPt('stu-taku', 'Taku', 500, '第1期 (5堂)', ['2026-07-10','2026-07-17','2026-08-18','2026-09-18','2026-10-17']);
+      pushPt('stu-taku', 'Taku', 500, '第2期 (5堂)', ['2026-11-22','2026-12-10']);
 
       const grpRows = [
         ['2026-05-02',40,39,39,33,29],['2026-05-09',41,40,40,34,30],['2026-05-17',42,41,41,35,31],
@@ -1411,6 +1338,9 @@
       return logs;
     })();
 
+    /* ============================
+       全域狀態
+       ============================ */
     let state = null;
     let undoStack = [];
     let currentMonth = getTodayISO().slice(0, 7);
@@ -1423,16 +1353,132 @@
     let yearChartSelectedYear = Number(getTodayISO().slice(0, 4));
     let activeChartYearCategory = null;
     let logsCurrentPage = 1;
+    let cloudPushTimer = null;
 
+    /* ============================
+       共用工具函式
+       ============================ */
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+    function genId(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+    function fmtMoney(n) { return 'HK$' + (Number(n) || 0).toLocaleString('en-HK'); }
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
 
+    function getTodayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function isoToDisplay(iso) {
+      if (!iso || typeof iso !== 'string') return '';
+      const parts = iso.split('-');
+      return parts.length === 3 ? parts[2] + '-' + parts[1] + '-' + parts[0] : iso;
+    }
+
+    function displayToIso(str) {
+      if (!str) return null;
+      const clean = str.trim().replace(/\//g, '-');
+      let day = 0, mon = 0, yr = 0;
+      let m = clean.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      if (m) { day = Number(m[1]); mon = Number(m[2]); yr = Number(m[3]); }
+      else if ((m = clean.match(/^(\d{2})(\d{2})(\d{4})$/))) { day = Number(m[1]); mon = Number(m[2]); yr = Number(m[3]); }
+      else if ((m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/))) { yr = Number(m[1]); mon = Number(m[2]); day = Number(m[3]); }
+      else return null;
+      if (mon < 1 || mon > 12 || day < 1 || day > 31 || yr < 2000 || yr > 2100) return null;
+      const dt = new Date(yr, mon - 1, day);
+      if (dt.getFullYear() !== yr || dt.getMonth() !== mon - 1 || dt.getDate() !== day) return null;
+      return String(yr) + '-' + String(mon).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+    }
+
+    function setDateInputs(prefix, isoStr) {
+      const p = (isoStr || getTodayISO()).split('-');
+      document.getElementById(prefix + '-year').value = p[0] || '';
+      document.getElementById(prefix + '-month').value = Number(p[1]) || '';
+      document.getElementById(prefix + '-day').value = Number(p[2]) || '';
+    }
+
+    function parseDateInputs(prefix) {
+      const d = Number(document.getElementById(prefix + '-day').value);
+      const mo = Number(document.getElementById(prefix + '-month').value);
+      const y = Number(document.getElementById(prefix + '-year').value);
+      if (!(d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)) return null;
+      return displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y));
+    }
+
+    function exportCsvFile(filename, headers, rows) {
+      const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function renderDonutSvg(items, totalVolume, centerLabel, centerValue, centerColor, ariaLabel) {
+      const radius = 78;
+      const circumference = 2 * Math.PI * radius;
+      let cumulativeOffset = 0;
+
+      const segmentsSvg = items
+        .filter(item => item.amount > 0)
+        .map(item => {
+          const frac = item.amount / totalVolume;
+          const dashLen = frac * circumference;
+          const seg = '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="' + item.color + '" stroke-width="26" stroke-dasharray="' + dashLen.toFixed(2) + ' ' + circumference.toFixed(2) + '" stroke-dashoffset="' + (-cumulativeOffset).toFixed(2) + '" stroke-linecap="butt"></circle>';
+          cumulativeOffset += dashLen;
+          return seg;
+        }).join('');
+
+      const legendHtml = items.map(item => {
+        const pct = totalVolume > 0 ? ((item.amount / totalVolume) * 100).toFixed(1) : '0.0';
+        const amtText = item.isExpense && item.amount > 0 ? ('-' + fmtMoney(item.amount)) : fmtMoney(item.amount);
+        const amtStyle = item.isExpense && item.amount > 0 ? 'color:#fca5a5;' : '';
+        return '<div class="chart-legend-item">' +
+          '<div class="chart-legend-left">' +
+            '<span class="chart-color-dot" style="background:' + item.color + ';"></span>' +
+            '<span class="chart-cat-name">' + escapeHtml(item.label) + '</span>' +
+          '</div>' +
+          '<div class="chart-legend-right">' +
+            '<span class="chart-cat-amt" style="' + amtStyle + '">' + amtText + '</span>' +
+            '<span class="chart-cat-pct">' + pct + '%</span>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      const centerAmtText = centerValue < 0 ? ('-' + fmtMoney(Math.abs(centerValue))) : fmtMoney(centerValue);
+
+      return '<div class="chart-layout">' +
+        '<div class="donut-wrap">' +
+          '<svg class="donut-svg" viewBox="0 0 200 200" role="img" aria-label="' + escapeHtml(ariaLabel || centerLabel) + '">' +
+            '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="#1f1f1f" stroke-width="26"></circle>' +
+            segmentsSvg +
+          '</svg>' +
+          '<div class="donut-center">' +
+            '<div class="donut-center-label">' + escapeHtml(centerLabel) + '</div>' +
+            '<div class="donut-center-value" style="color:' + (centerColor || '#ffffff') + ';">' + centerAmtText + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="chart-legend-list">' + legendHtml + '</div>' +
+      '</div>';
+    }
+
+    function showToast(msg, type) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast ' + (type || '');
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    /* ============================
+       狀態儲存、Undo 與雲端同步
+       ============================ */
     function normalizeStudents(list) {
-      return list.map(s => {
-        if (s && s.billingType === 'onetime') {
-          return Object.assign({}, s, { billingType: 'pay_as_you_go' });
-        }
-        return s;
-      });
+      return list.map(s => (s && s.billingType === 'onetime') ? Object.assign({}, s, { billingType: 'pay_as_you_go' }) : s);
     }
 
     function createDefaultState() {
@@ -1473,12 +1519,7 @@
       }
     }
 
-    const CLOUD_URL_KEY = 'CoachProHK_CloudUrl';
-    const CLOUD_LAST_SYNC_KEY = 'CoachProHK_LastSyncTime';
-    let cloudPushTimer = null;
-
     function getCloudUrl() { return (localStorage.getItem(CLOUD_URL_KEY) || '').trim(); }
-
     function getNowTimeStr() {
       const d = new Date();
       return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
@@ -1488,30 +1529,20 @@
       const dot = document.getElementById('sync-status-dot');
       const label = document.getElementById('sync-status-label');
       const modalText = document.getElementById('cloud-status-text');
-      if (dot) {
-        dot.className = 'sync-dot' + (stateStr ? ' ' + stateStr : '');
-      }
+      if (dot) dot.className = 'sync-dot' + (stateStr ? ' ' + stateStr : '');
       if (label && text) label.textContent = text;
       if (modalText && text) modalText.textContent = text;
     }
 
     function initSyncStatus() {
       const url = getCloudUrl();
-      if (!url) {
-        updateSyncStatus('', '未設定雲端');
-        return;
-      }
+      if (!url) { updateSyncStatus('', '未設定雲端'); return; }
       const last = localStorage.getItem(CLOUD_LAST_SYNC_KEY);
-      if (last) {
-        updateSyncStatus('synced', '已同步 ' + last);
-      } else {
-        updateSyncStatus('synced', '已連線（待同步）');
-      }
+      updateSyncStatus('synced', last ? '已同步 ' + last : '已連線（待同步）');
     }
 
     function openCloudModal() {
-      const url = getCloudUrl();
-      document.getElementById('cloud-url-input').value = url;
+      document.getElementById('cloud-url-input').value = getCloudUrl();
       initSyncStatus();
       openModal('modal-cloud');
     }
@@ -1519,12 +1550,7 @@
     function saveCloudUrl() {
       const url = document.getElementById('cloud-url-input').value.trim();
       localStorage.setItem(CLOUD_URL_KEY, url);
-      if (url) {
-        const last = localStorage.getItem(CLOUD_LAST_SYNC_KEY);
-        updateSyncStatus('synced', last ? '已同步 ' + last : '已連線（待同步）');
-      } else {
-        updateSyncStatus('', '未設定雲端');
-      }
+      initSyncStatus();
       showToast(url ? '已儲存雲端網址' : '已停用雲端同步', 'success');
     }
 
@@ -1575,6 +1601,7 @@
           updateSyncStatus('synced', '已同步 ' + t);
           renderAll();
           if (showMsg) showToast('已從 Google Drive 下載最新資料 ✅', 'success');
+          checkAndNotifyGroupDiscrepancies();
         } else {
           initSyncStatus();
           if (showMsg) showToast('雲端暫時未有資料，請先按「上傳到雲端」', 'error');
@@ -1605,54 +1632,9 @@
       if (btn) btn.disabled = undoStack.length === 0;
     }
 
-    function genId(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
-
-    function escapeHtml(str) {
-      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function fmtMoney(n) { return 'HK$' + (Number(n) || 0).toLocaleString('en-HK'); }
-
-    function showToast(msg, type) {
-      const c = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = 'toast ' + (type || '');
-      el.textContent = msg;
-      c.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
-    }
-
-    function getTodayISO() {
-      const d = new Date();
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    }
-
-    function isoToDisplay(iso) {
-      if (!iso || typeof iso !== 'string') return '';
-      const parts = iso.split('-');
-      return parts.length === 3 ? parts[2] + '-' + parts[1] + '-' + parts[0] : iso;
-    }
-
-    function displayToIso(str) {
-      if (!str) return null;
-      const clean = str.trim().replace(/\//g, '-');
-      let day = 0, mon = 0, yr = 0;
-      let m = clean.match(/^(\d{2})-(\d{2})-(\d{4})$/);
-      if (m) {
-        day = Number(m[1]); mon = Number(m[2]); yr = Number(m[3]);
-      } else if ((m = clean.match(/^(\d{2})(\d{2})(\d{4})$/))) {
-        day = Number(m[1]); mon = Number(m[2]); yr = Number(m[3]);
-      } else if ((m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/))) {
-        yr = Number(m[1]); mon = Number(m[2]); day = Number(m[3]);
-      } else {
-        return null;
-      }
-      if (mon < 1 || mon > 12 || day < 1 || day > 31 || yr < 2000 || yr > 2100) return null;
-      const dt = new Date(yr, mon - 1, day);
-      if (dt.getFullYear() !== yr || dt.getMonth() !== mon - 1 || dt.getDate() !== day) return null;
-      return String(yr) + '-' + String(mon).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-    }
-
+    /* ============================
+       Modal 與 UI 切換
+       ============================ */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -1691,7 +1673,7 @@
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-message').textContent = message;
       confirmCallback = callback;
-      document.getElementById('confirm-ok-btn').onclick = function () {
+      document.getElementById('confirm-ok-btn').onclick = () => {
         closeModal('modal-confirm');
         if (confirmCallback) confirmCallback();
       };
@@ -1710,17 +1692,6 @@
       onMonthChange(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
     }
 
-    function renderAll() {
-      const md = document.getElementById('month-display');
-      if (md) md.textContent = formatMonthDisplay(currentMonth);
-      renderDashboard();
-      renderCalendar();
-      renderPtSections();
-      renderVolleyballSummary();
-      renderLogsTable();
-      updateUndoButton();
-    }
-
     function onMonthChange(val) {
       if (!val) return;
       currentMonth = val;
@@ -1732,6 +1703,20 @@
       renderLogsTable();
     }
 
+    function renderAll() {
+      const md = document.getElementById('month-display');
+      if (md) md.textContent = formatMonthDisplay(currentMonth);
+      renderDashboard();
+      renderCalendar();
+      renderPtSections();
+      renderVolleyballSummary();
+      renderLogsTable();
+      updateUndoButton();
+    }
+
+    /* ============================
+       會計口徑 Helpers
+       ============================ */
     function isBookIncomeLog(l) {
       const amt = Number(l.amount) || 0;
       if (amt <= 0) return false;
@@ -1756,79 +1741,12 @@
       return t.includes('renew') || t.includes('結清') || n.includes('renew') || n.includes('加購');
     }
 
-    function renderDonutChartModal(title, centerLabel, centerValue, items, centerColor, emptyText, yearCategoryKey) {
-      document.getElementById('total-chart-title').textContent = title;
-      const contentEl = document.getElementById('total-chart-content');
-      const yearBtn = document.getElementById('btn-chart-year-overview');
-      if (yearCategoryKey) {
-        activeChartYearCategory = yearCategoryKey;
-        if (yearBtn) yearBtn.classList.remove('hidden');
-      } else {
-        activeChartYearCategory = null;
-        if (yearBtn) yearBtn.classList.add('hidden');
-      }
-      const totalVolume = items.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
-
-      if (totalVolume <= 0) {
-        contentEl.innerHTML = '<div class="chart-empty">' + escapeHtml(emptyText || '本月暫時未有相關紀錄') + '</div>';
-        openModal('modal-total-chart');
-        return;
-      }
-
-      const radius = 78;
-      const circumference = 2 * Math.PI * radius;
-      let cumulativeOffset = 0;
-
-      const segmentsSvg = items
-        .filter(item => item.amount > 0)
-        .map(item => {
-          const frac = item.amount / totalVolume;
-          const dashLen = frac * circumference;
-          const seg = '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="' + item.color + '" stroke-width="26" stroke-dasharray="' + dashLen.toFixed(2) + ' ' + circumference.toFixed(2) + '" stroke-dashoffset="' + (-cumulativeOffset).toFixed(2) + '" stroke-linecap="butt"></circle>';
-          cumulativeOffset += dashLen;
-          return seg;
-        }).join('');
-
-      const legendHtml = items.map(item => {
-        const pct = totalVolume > 0 ? ((item.amount / totalVolume) * 100).toFixed(1) : '0.0';
-        const amtText = item.isExpense && item.amount > 0 ? ('-' + fmtMoney(item.amount)) : fmtMoney(item.amount);
-        const amtStyle = item.isExpense && item.amount > 0 ? 'color:#fca5a5;' : '';
-        return '<div class="chart-legend-item">' +
-          '<div class="chart-legend-left">' +
-            '<span class="chart-color-dot" style="background:' + item.color + ';"></span>' +
-            '<span class="chart-cat-name">' + escapeHtml(item.label) + '</span>' +
-          '</div>' +
-          '<div class="chart-legend-right">' +
-            '<span class="chart-cat-amt" style="' + amtStyle + '">' + amtText + '</span>' +
-            '<span class="chart-cat-pct">' + pct + '%</span>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-
-      const centerAmtText = centerValue < 0 ? ('-' + fmtMoney(Math.abs(centerValue))) : fmtMoney(centerValue);
-
-      contentEl.innerHTML =
-        '<div class="chart-layout">' +
-          '<div class="donut-wrap">' +
-            '<svg class="donut-svg" viewBox="0 0 200 200" role="img" aria-label="' + escapeHtml(title) + '">' +
-              '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="#1f1f1f" stroke-width="26"></circle>' +
-              segmentsSvg +
-            '</svg>' +
-            '<div class="donut-center">' +
-              '<div class="donut-center-label">' + escapeHtml(centerLabel) + '</div>' +
-              '<div class="donut-center-value" style="color:' + (centerColor || '#ffffff') + ';">' + centerAmtText + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="chart-legend-list">' + legendHtml + '</div>' +
-        '</div>';
-
-      openModal('modal-total-chart');
-    }
-
+    /* ============================
+       儀表板與圓型圖／全年總覽
+       ============================ */
     function renderDashboard() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth));
-      const currentYear = currentMonth.slice(0, 4);
-      const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentYear + '-'));
+      const yLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth.slice(0, 4) + '-'));
 
       let grossTotal = 0, expense = 0, ptAndGrp = 0, ptSessions = 0, vb = 0, other = 0, otherCount = 0;
       let vbCheck = 0, vbOut = 0, monthBookIncome = 0;
@@ -1868,10 +1786,23 @@
         '<div class="stat-card s-year" onclick="openStatBreakdownModal(\'yearBook\')"><div class="stat-label">本年總收入 <span style="font-size:0.75em;opacity:0.65;">🔍</span></div><div class="stat-value">' + fmtMoney(yearBookIncome) + '</div><div class="stat-sub">全年各月帳面實收總和</div></div>';
     }
 
+    function openDonutChartModal(title, centerLabel, centerValue, items, centerColor, emptyText, yearCategoryKey) {
+      document.getElementById('total-chart-title').textContent = title;
+      const contentEl = document.getElementById('total-chart-content');
+      const yearBtn = document.getElementById('btn-chart-year-overview');
+      activeChartYearCategory = yearCategoryKey || null;
+      if (yearBtn) yearBtn.classList.toggle('hidden', !yearCategoryKey);
+
+      const totalVolume = items.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+      contentEl.innerHTML = totalVolume <= 0
+        ? '<div class="chart-empty">' + escapeHtml(emptyText || '本月暫時未有相關紀錄') + '</div>'
+        : renderDonutSvg(items, totalVolume, centerLabel, centerValue, centerColor, title);
+      openModal('modal-total-chart');
+    }
+
     function openTotalChartModal() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth));
       let pt = 0, grp = 0, vb = 0, other = 0, exp = 0;
-
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         if (isRenewPackageLog(l)) return;
@@ -1881,40 +1812,29 @@
         else if (l.category === 'other') other += amt;
         else if (l.category === 'expense') exp += amt;
       });
-
       const netIncome = (pt + grp + vb + other) - exp;
-      const items = [
-        { key: 'pt', label: 'PT 課堂', color: '#3b82f6', amount: pt, isExpense: false },
-        { key: 'group', label: '小組班', color: '#6366f1', amount: grp, isExpense: false },
-        { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
-        { key: 'other', label: '其他收入', color: '#a855f7', amount: other, isExpense: false },
-        { key: 'expense', label: '支出', color: '#f87171', amount: exp, isExpense: true }
-      ];
-
-      renderDonutChartModal(
+      openDonutChartModal(
         '📊 本月收入與支出佔比 (' + currentMonth + ')',
-        '本月淨收入',
-        netIncome,
-        items,
+        '本月淨收入', netIncome,
+        [
+          { label: 'PT 課堂', color: '#3b82f6', amount: pt, isExpense: false },
+          { label: '小組班', color: '#6366f1', amount: grp, isExpense: false },
+          { label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
+          { label: '其他收入', color: '#a855f7', amount: other, isExpense: false },
+          { label: '支出', color: '#f87171', amount: exp, isExpense: true }
+        ],
         netIncome < 0 ? '#fca5a5' : '#ffffff',
-        '本月暫時未有收入或支出紀錄',
-        'total'
+        '本月暫時未有收入或支出紀錄', 'total'
       );
     }
 
     function openPtChartModal() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && (l.category === 'pt' || l.category === 'group') && !isRenewPackageLog(l));
-      const palette = [
-        '#3b82f6', '#22d3ee', '#10b981', '#f97316', '#a855f7',
-        '#6366f1', '#ec4899', '#eab308', '#14b8a6', '#f43f5e',
-        '#84cc16', '#38bdf8', '#fb923c', '#c084fc'
-      ];
+      const palette = ['#3b82f6','#22d3ee','#10b981','#f97316','#a855f7','#6366f1','#ec4899','#eab308','#14b8a6','#f43f5e','#84cc16','#38bdf8','#fb923c','#c084fc'];
       const bucket = {};
-
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         if (amt <= 0) return;
-
         let label = '';
         if (l.category === 'group') {
           const mem = state.groupMembers.find(m => m.id === l.memberId);
@@ -1923,35 +1843,20 @@
           const stu = state.students.find(s => s.id === l.studentId);
           label = (stu && stu.name) ? stu.name : (l.title || '未知學生');
         }
-
         bucket[label] = (bucket[label] || 0) + amt;
       });
-
       const entries = Object.entries(bucket).sort((a, b) => b[1] - a[1]);
-      const ptTotal = entries.reduce((acc, entry) => acc + entry[1], 0);
-      const items = entries.map(([label, amount], idx) => ({
-        key: 'pt_' + idx,
-        label,
-        color: palette[idx % palette.length],
-        amount,
-        isExpense: false
-      }));
-
-      renderDonutChartModal(
-        '💪 本月 PT 收入佔比 (' + currentMonth + ')',
-        '本月 PT 總收入',
-        ptTotal,
-        items,
-        '#ffffff',
-        '本月暫時未有 PT 或小組班上堂收入紀錄',
-        'pt'
+      const ptTotal = entries.reduce((acc, e) => acc + e[1], 0);
+      openDonutChartModal(
+        '💪 本月 PT 收入佔比 (' + currentMonth + ')', '本月 PT 總收入', ptTotal,
+        entries.map(([label, amount], idx) => ({ label, color: palette[idx % palette.length], amount, isExpense: false })),
+        '#ffffff', '本月暫時未有 PT 或小組班上堂收入紀錄', 'pt'
       );
     }
 
     function openBookIncomeChartModal() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && isBookIncomeLog(l));
       let renew = 0, singlePt = 0, singleGrp = 0, vb = 0, other = 0;
-
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         if (l.category === 'volleyball') vb += amt;
@@ -1960,73 +1865,58 @@
         else if (l.category === 'pt') singlePt += amt;
         else if (l.category === 'group') singleGrp += amt;
       });
-
-      const bookTotal = renew + singlePt + singleGrp + vb + other;
-      const items = [
-        { key: 'renew', label: 'Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
-        { key: 'singlePt', label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
-        { key: 'singleGrp', label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
-        { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
-        { key: 'other', label: '其他收入', color: '#a855f7', amount: other, isExpense: false }
-      ];
-
-      renderDonutChartModal(
-        '💰 本月帳面收入佔比 (' + currentMonth + ')',
-        '本月帳面收入',
-        bookTotal,
-        items,
-        '#ffffff',
-        '本月暫時未有帳面實收紀錄',
-        'monthBook'
+      openDonutChartModal(
+        '💰 本月帳面收入佔比 (' + currentMonth + ')', '本月帳面收入',
+        renew + singlePt + singleGrp + vb + other,
+        [
+          { label: 'Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
+          { label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
+          { label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
+          { label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
+          { label: '其他收入', color: '#a855f7', amount: other, isExpense: false }
+        ],
+        '#ffffff', '本月暫時未有帳面實收紀錄', 'monthBook'
       );
     }
 
     function openVolleyballChartModal() {
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && l.category === 'volleyball');
-      const palette = ['#f59e0b', '#fb923c', '#eab308', '#38bdf8', '#10b981', '#a855f7', '#ec4899'];
+      const palette = ['#f59e0b','#fb923c','#eab308','#38bdf8','#10b981','#a855f7','#ec4899'];
       const bucket = {};
-
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         if (amt <= 0) return;
         const schoolName = (l.title || '其他學校').trim();
         bucket[schoolName] = (bucket[schoolName] || 0) + amt;
       });
-
       const entries = Object.entries(bucket).sort((a, b) => b[1] - a[1]);
-      const vbTotal = entries.reduce((acc, entry) => acc + entry[1], 0);
-      const items = entries.map(([label, amount], idx) => ({
-        key: 'vb_' + idx,
-        label,
-        color: palette[idx % palette.length],
-        amount,
-        isExpense: false
-      }));
-
-      renderDonutChartModal(
-        '🏐 本月學校排球收入佔比 (' + currentMonth + ')',
-        '本月排球總收入',
-        vbTotal,
-        items,
-        '#fcd34d',
-        '本月暫時未有學校排球入帳紀錄',
-        'volleyball'
+      const vbTotal = entries.reduce((acc, e) => acc + e[1], 0);
+      openDonutChartModal(
+        '🏐 本月學校排球收入佔比 (' + currentMonth + ')', '本月排球總收入', vbTotal,
+        entries.map(([label, amount], idx) => ({ label, color: palette[idx % palette.length], amount, isExpense: false })),
+        '#fcd34d', '本月暫時未有學校排球入帳紀錄', 'volleyball'
       );
     }
 
     function openCurrentChartYearTable() {
-      if (!activeChartYearCategory) return;
-      openCategoryYearTableModal(activeChartYearCategory);
+      if (activeChartYearCategory) openCategoryYearTableModal(activeChartYearCategory);
+    }
+
+    function getAvailableYears() {
+      const years = new Set([Number(getTodayISO().slice(0, 4)), Number((currentMonth || getTodayISO()).slice(0, 4)), Number(yearChartSelectedYear)]);
+      state.logs.forEach(l => {
+        if (l.date && l.date.length >= 4) {
+          const y = Number(l.date.slice(0, 4));
+          if (y >= 2000 && y <= 2100) years.add(y);
+        }
+      });
+      return Array.from(years).sort((a, b) => b - a);
     }
 
     function getCategoryYearMonthlyTotals(category, year) {
       const yStr = String(year);
       const totals = Array.from({ length: 12 }, (_, idx) => ({
-        month: idx + 1,
-        ym: yStr + '-' + String(idx + 1).padStart(2, '0'),
-        total: 0,
-        count: 0,
-        expense: 0
+        month: idx + 1, ym: yStr + '-' + String(idx + 1).padStart(2, '0'), total: 0, count: 0
       }));
       state.logs.forEach(l => {
         if (!l.date || !l.date.startsWith(yStr + '-')) return;
@@ -2035,34 +1925,16 @@
         const amt = Number(l.amount) || 0;
         const isRenew = isRenewPackageLog(l);
         if (category === 'total') {
-          if (l.category === 'expense') {
-            totals[m - 1].expense += amt;
-            totals[m - 1].total -= amt;
-            totals[m - 1].count += 1;
-          } else if (!isRenew) {
-            totals[m - 1].total += amt;
-            totals[m - 1].count += 1;
-          }
+          if (l.category === 'expense') { totals[m - 1].total -= amt; totals[m - 1].count += 1; }
+          else if (!isRenew) { totals[m - 1].total += amt; totals[m - 1].count += 1; }
         } else if (category === 'pt') {
-          if ((l.category === 'pt' || l.category === 'group') && !isRenew) {
-            totals[m - 1].total += amt;
-            totals[m - 1].count += 1;
-          }
+          if ((l.category === 'pt' || l.category === 'group') && !isRenew) { totals[m - 1].total += amt; totals[m - 1].count += 1; }
         } else if (category === 'volleyball') {
-          if (l.category === 'volleyball') {
-            totals[m - 1].total += amt;
-            totals[m - 1].count += 1;
-          }
+          if (l.category === 'volleyball') { totals[m - 1].total += amt; totals[m - 1].count += 1; }
         } else if (category === 'other') {
-          if (l.category === 'other') {
-            totals[m - 1].total += amt;
-            totals[m - 1].count += 1;
-          }
-        } else if (category === 'monthBook') {
-          if (isBookIncomeLog(l)) {
-            totals[m - 1].total += amt;
-            totals[m - 1].count += 1;
-          }
+          if (l.category === 'other') { totals[m - 1].total += amt; totals[m - 1].count += 1; }
+        } else if (category === 'monthBook' || category === 'yearBook') {
+          if (isBookIncomeLog(l)) { totals[m - 1].total += amt; totals[m - 1].count += 1; }
         }
       });
       return totals;
@@ -2073,20 +1945,19 @@
       activeChartYearCategory = category;
       const yearBtn = document.getElementById('btn-chart-year-overview');
       if (yearBtn) yearBtn.classList.add('hidden');
-      yearChartSelectedYear = yearOverride
-        ? Number(yearOverride)
-        : (Number((currentMonth || getTodayISO()).slice(0, 4)) || new Date().getFullYear());
+      yearChartSelectedYear = yearOverride ? Number(yearOverride) : (Number((currentMonth || getTodayISO()).slice(0, 4)) || new Date().getFullYear());
       renderCategoryYearTableContent(category, yearChartSelectedYear);
       openModal('modal-total-chart');
     }
 
     function renderCategoryYearTableContent(category, year) {
       const metaMap = {
-        total: { title: '📊 本月總收入｜全年每月總覽', color: '#93c5fd', label: '淨收入' },
-        pt: { title: '💪 PT 收入｜全年每月總覽', color: '#6ee7b7', label: 'PT 收入' },
-        volleyball: { title: '🏐 學校排球收入｜全年每月總覽', color: '#fcd34d', label: '排球收入' },
-        other: { title: '✨ 其他收入｜全年每月總覽', color: '#d8b4fe', label: '其他收入' },
-        monthBook: { title: '💰 帳面收入（實收）｜全年每月總覽', color: '#7dd3fc', label: '帳面實收' }
+        total: { title: '📊 本月總收入｜全年每月總覽', color: '#93c5fd', hint: '紀錄' },
+        pt: { title: '💪 PT 收入｜全年每月總覽', color: '#6ee7b7', hint: '筆' },
+        volleyball: { title: '🏐 學校排球收入｜全年每月總覽', color: '#fcd34d', hint: '筆' },
+        other: { title: '✨ 其他收入｜全年每月總覽', color: '#d8b4fe', hint: '筆' },
+        monthBook: { title: '💰 帳面收入（實收）｜全年每月總覽', color: '#7dd3fc', hint: '筆實收' },
+        yearBook: { title: '📈 本年總收入', color: '#f472b6', hint: '筆實收' }
       };
       const meta = metaMap[category] || metaMap.total;
       document.getElementById('total-chart-title').textContent = meta.title + '（' + year + ' 年）';
@@ -2104,23 +1975,19 @@
         const sharePct = absSum > 0 && row.total > 0 ? ((row.total / absSum) * 100).toFixed(1) : '0.0';
         const amtText = row.total < 0 ? ('-' + fmtMoney(Math.abs(row.total))) : fmtMoney(row.total);
         const cls = 'year-month-card' + (row.total !== 0 ? ' has-data' : ' zero');
-        return '<button type="button" class="' + cls + '" onclick="onMonthChange(\'' + row.ym + '\');openStatBreakdownModal(\'' + category + '\')">' +
-          '<div class="year-month-top">' +
-            '<span>' + row.month + ' 月</span>' +
-            '<span>' + sharePct + '%</span>' +
-          '</div>' +
+        const clickJs = category === 'yearBook'
+          ? 'openYearMonthBreakdownModal(' + year + ', ' + row.month + ')'
+          : 'onMonthChange(\'' + row.ym + '\');openStatBreakdownModal(\'' + category + '\')';
+        return '<button type="button" class="' + cls + '" onclick="' + clickJs + '">' +
+          '<div class="year-month-top"><span>' + row.month + ' 月</span><span>' + sharePct + '%</span></div>' +
           '<div class="year-month-amt"' + (row.total < 0 ? ' style="color:#fca5a5;"' : '') + '>' + amtText + '</div>' +
           '<div class="year-month-bar-track"><div class="year-month-bar-fill" style="width:' + pctWidth + '%;background:' + meta.color + ';"></div></div>' +
-          '<div class="year-month-hint">' +
-            '<span>' + row.count + ' 筆' + (category === 'total' ? '紀錄' : '') + '</span>' +
-            '<span>' + (row.total !== 0 ? '撳入睇明細 ›' : '—') + '</span>' +
-          '</div>' +
+          '<div class="year-month-hint"><span>' + row.count + ' ' + meta.hint + '</span><span>' + (row.total !== 0 ? (category === 'yearBook' ? '撳入睇佔比 ›' : '撳入睇明細 ›') : '—') + '</span></div>' +
         '</button>';
       }).join('');
 
       const sumText = yearSum < 0 ? ('-' + fmtMoney(Math.abs(yearSum))) : fmtMoney(yearSum);
       const sumColor = yearSum < 0 ? 'color:#fca5a5;' : ('color:' + meta.color + ';');
-
       contentEl.innerHTML =
         '<div class="year-chart-toolbar">' +
           '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -2133,94 +2000,11 @@
         '<div style="margin-top:12px;font-size:0.76rem;color:var(--muted);text-align:center;">點選任何一個月份，即可查看該月份嘅圓型圖佔比或明細紀錄。</div>';
     }
 
-    function getAvailableYears() {
-      const years = new Set([Number(getTodayISO().slice(0, 4)), Number((currentMonth || getTodayISO()).slice(0, 4)), Number(yearChartSelectedYear)]);
-      state.logs.forEach(l => {
-        if (l.date && l.date.length >= 4) {
-          const y = Number(l.date.slice(0, 4));
-          if (y >= 2000 && y <= 2100) years.add(y);
-        }
-      });
-      return Array.from(years).sort((a, b) => b - a);
-    }
-
-    function getYearBookMonthlyTotals(year) {
-      const yStr = String(year);
-      const totals = Array.from({ length: 12 }, (_, idx) => ({ month: idx + 1, ym: yStr + '-' + String(idx + 1).padStart(2, '0'), total: 0, count: 0 }));
-      state.logs.forEach(l => {
-        if (!l.date || !l.date.startsWith(yStr + '-')) return;
-        if (!isBookIncomeLog(l)) return;
-        const m = Number(l.date.slice(5, 7));
-        if (m >= 1 && m <= 12) {
-          totals[m - 1].total += (Number(l.amount) || 0);
-          totals[m - 1].count += 1;
-        }
-      });
-      return totals;
-    }
-
-    function openYearBookChartModal(yearOverride) {
-      yearChartSelectedYear = yearOverride
-        ? Number(yearOverride)
-        : (Number((currentMonth || getTodayISO()).slice(0, 4)) || new Date().getFullYear());
-      renderYearOverviewContent(yearChartSelectedYear);
-      openModal('modal-total-chart');
-    }
-
-    function onYearChartYearChange(val) {
-      const y = Number(val);
-      if (!y) return;
-      yearChartSelectedYear = y;
-      renderYearOverviewContent(yearChartSelectedYear);
-    }
-
-    function renderYearOverviewContent(year) {
-      document.getElementById('total-chart-title').textContent = '📈 本年總收入（' + year + ' 年）';
-      const yearBtn = document.getElementById('btn-chart-year-overview');
-      if (yearBtn) yearBtn.classList.add('hidden');
-      const contentEl = document.getElementById('total-chart-content');
-      const years = getAvailableYears();
-      const monthly = getYearBookMonthlyTotals(year);
-      const yearSum = monthly.reduce((acc, row) => acc + row.total, 0);
-      const maxMonth = monthly.reduce((acc, row) => Math.max(acc, row.total), 0);
-
-      const yearOptions = years.map(y => '<option value="' + y + '"' + (y === year ? ' selected' : '') + '>' + y + ' 年</option>').join('');
-      const cardsHtml = monthly.map(row => {
-        const pctWidth = maxMonth > 0 ? Math.max(row.total > 0 ? 6 : 0, Math.round((row.total / maxMonth) * 100)) : 0;
-        const sharePct = yearSum > 0 ? ((row.total / yearSum) * 100).toFixed(1) : '0.0';
-        const cls = 'year-month-card' + (row.total > 0 ? ' has-data' : ' zero');
-        return '<button type="button" class="' + cls + '" onclick="openYearMonthBreakdownModal(' + year + ', ' + row.month + ')">' +
-          '<div class="year-month-top">' +
-            '<span>' + row.month + ' 月</span>' +
-            '<span>' + sharePct + '%</span>' +
-          '</div>' +
-          '<div class="year-month-amt">' + fmtMoney(row.total) + '</div>' +
-          '<div class="year-month-bar-track"><div class="year-month-bar-fill" style="width:' + pctWidth + '%;"></div></div>' +
-          '<div class="year-month-hint">' +
-            '<span>' + row.count + ' 筆實收</span>' +
-            '<span>' + (row.total > 0 ? '撳入睇佔比 ›' : '—') + '</span>' +
-          '</div>' +
-        '</button>';
-      }).join('');
-
-      contentEl.innerHTML =
-        '<div class="year-chart-toolbar">' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-            '<label for="year-chart-select" style="font-size:0.84rem;color:var(--muted);font-weight:600;">選擇年份：</label>' +
-            '<select id="year-chart-select" class="input" style="padding:5px 10px;font-size:0.86rem;" onchange="onYearChartYearChange(this.value)">' + yearOptions + '</select>' +
-          '</div>' +
-          '<div class="year-total-summary">' + year + ' 年總計：<strong>' + fmtMoney(yearSum) + '</strong></div>' +
-        '</div>' +
-        '<div class="year-month-grid">' + cardsHtml + '</div>' +
-        '<div style="margin-top:12px;font-size:0.76rem;color:var(--muted);text-align:center;">點選任何一個月份，即可查看該月份唔同收入類別嘅百分比圓型圖。</div>';
-    }
-
     function openYearMonthBreakdownModal(year, month) {
       yearChartSelectedYear = Number(year);
       const ym = String(year) + '-' + String(month).padStart(2, '0');
       const mLogs = state.logs.filter(l => (l.date || '').startsWith(ym) && isBookIncomeLog(l));
       let renew = 0, singlePt = 0, singleGrp = 0, vb = 0, other = 0;
-
       mLogs.forEach(l => {
         const amt = Number(l.amount) || 0;
         if (l.category === 'volleyball') vb += amt;
@@ -2229,16 +2013,14 @@
         else if (l.category === 'pt') singlePt += amt;
         else if (l.category === 'group') singleGrp += amt;
       });
-
       const monthTotal = renew + singlePt + singleGrp + vb + other;
       const items = [
-        { key: 'renew', label: 'Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
-        { key: 'singlePt', label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
-        { key: 'singleGrp', label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
-        { key: 'volleyball', label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
-        { key: 'other', label: '其他收入', color: '#a855f7', amount: other, isExpense: false }
+        { label: 'Renew / 結清加堂', color: '#06b6d4', amount: renew, isExpense: false },
+        { label: '單堂 / 逐堂 PT', color: '#3b82f6', amount: singlePt, isExpense: false },
+        { label: '小組班單堂', color: '#6366f1', amount: singleGrp, isExpense: false },
+        { label: '學校排球', color: '#f59e0b', amount: vb, isExpense: false },
+        { label: '其他收入', color: '#a855f7', amount: other, isExpense: false }
       ];
-
       const monthOptions = Array.from({ length: 12 }, (_, idx) => {
         const m = idx + 1;
         return '<option value="' + m + '"' + (m === Number(month) ? ' selected' : '') + '>' + m + ' 月</option>';
@@ -2246,124 +2028,52 @@
 
       document.getElementById('total-chart-title').textContent = '📊 ' + year + ' 年 ' + month + ' 月收入百分比';
       const contentEl = document.getElementById('total-chart-content');
-      const totalVolume = items.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
-
-      let chartHtml = '';
-      if (totalVolume <= 0) {
-        chartHtml = '<div class="chart-empty">' + year + ' 年 ' + month + ' 月暫時未有帳面實收紀錄</div>';
-      } else {
-        const radius = 78;
-        const circumference = 2 * Math.PI * radius;
-        let cumulativeOffset = 0;
-        const segmentsSvg = items
-          .filter(item => item.amount > 0)
-          .map(item => {
-            const frac = item.amount / totalVolume;
-            const dashLen = frac * circumference;
-            const seg = '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="' + item.color + '" stroke-width="26" stroke-dasharray="' + dashLen.toFixed(2) + ' ' + circumference.toFixed(2) + '" stroke-dashoffset="' + (-cumulativeOffset).toFixed(2) + '" stroke-linecap="butt"></circle>';
-            cumulativeOffset += dashLen;
-            return seg;
-          }).join('');
-
-        const legendHtml = items.map(item => {
-          const pct = totalVolume > 0 ? ((item.amount / totalVolume) * 100).toFixed(1) : '0.0';
-          return '<div class="chart-legend-item">' +
-            '<div class="chart-legend-left">' +
-              '<span class="chart-color-dot" style="background:' + item.color + ';"></span>' +
-              '<span class="chart-cat-name">' + escapeHtml(item.label) + '</span>' +
-            '</div>' +
-            '<div class="chart-legend-right">' +
-              '<span class="chart-cat-amt">' + fmtMoney(item.amount) + '</span>' +
-              '<span class="chart-cat-pct">' + pct + '%</span>' +
-            '</div>' +
-          '</div>';
-        }).join('');
-
-        chartHtml =
-          '<div class="chart-layout">' +
-            '<div class="donut-wrap">' +
-              '<svg class="donut-svg" viewBox="0 0 200 200" role="img" aria-label="' + year + '年' + month + '月收入百分比">' +
-                '<circle cx="100" cy="100" r="' + radius + '" fill="transparent" stroke="#1f1f1f" stroke-width="26"></circle>' +
-                segmentsSvg +
-              '</svg>' +
-              '<div class="donut-center">' +
-                '<div class="donut-center-label">' + month + ' 月帳面實收</div>' +
-                '<div class="donut-center-value" style="color:#f472b6;">' + fmtMoney(monthTotal) + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="chart-legend-list">' + legendHtml + '</div>' +
-          '</div>';
-      }
+      const chartHtml = monthTotal <= 0
+        ? '<div class="chart-empty">' + year + ' 年 ' + month + ' 月暫時未有帳面實收紀錄</div>'
+        : renderDonutSvg(items, monthTotal, month + ' 月帳面實收', monthTotal, '#f472b6', year + '年' + month + '月收入百分比');
 
       contentEl.innerHTML =
         '<div class="year-drill-nav">' +
-          '<button type="button" class="btn btn-sm" onclick="renderYearOverviewContent(' + year + ')">← 返回 ' + year + ' 年總覽</button>' +
+          '<button type="button" class="btn btn-sm" onclick="renderCategoryYearTableContent(\'yearBook\', ' + year + ')">← 返回 ' + year + ' 年總覽</button>' +
           '<div class="year-drill-controls">' +
             '<span style="font-size:0.8rem;color:var(--muted);">切換月份：</span>' +
             '<select class="input" style="padding:4px 8px;font-size:0.82rem;" onchange="openYearMonthBreakdownModal(' + year + ', Number(this.value))">' + monthOptions + '</select>' +
           '</div>' +
-        '</div>' +
-        chartHtml;
+        '</div>' + chartHtml;
       openModal('modal-total-chart');
     }
 
     function openStatBreakdownModal(type) {
-      if (type === 'total') {
-        openTotalChartModal();
-        return;
-      }
-      if (type === 'pt') {
-        openPtChartModal();
-        return;
-      }
-      if (type === 'volleyball') {
-        openVolleyballChartModal();
-        return;
-      }
-      if (type === 'monthBook') {
-        openBookIncomeChartModal();
-        return;
-      }
-      if (type === 'yearBook') {
-        openYearBookChartModal();
-        return;
-      }
+      if (type === 'total') return openTotalChartModal();
+      if (type === 'pt') return openPtChartModal();
+      if (type === 'volleyball') return openVolleyballChartModal();
+      if (type === 'monthBook') return openBookIncomeChartModal();
+      if (type === 'yearBook') return openCategoryYearTableModal('yearBook');
 
-      const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth));
-      let title = '收入來源明細', list = [];
-      if (type === 'other') { title = '本月其他收入明細 (' + currentMonth + ')'; list = mLogs.filter(l => l.category === 'other'); }
-
-      const sumAmt = list.reduce((acc, l) => acc + (l.category === 'expense' ? -(Number(l.amount) || 0) : (Number(l.amount) || 0)), 0);
+      const mLogs = state.logs.filter(l => (l.date || '').startsWith(currentMonth) && l.category === 'other');
+      const sumAmt = mLogs.reduce((acc, l) => acc + (Number(l.amount) || 0), 0);
       currentHistoryTarget = null;
-      const waBtn = document.getElementById('btn-copy-whatsapp');
-      if (waBtn) waBtn.classList.add('hidden');
-      const otherYearBtn = document.getElementById('btn-other-year-overview');
-      if (otherYearBtn) {
-        if (type === 'other') otherYearBtn.classList.remove('hidden');
-        else otherYearBtn.classList.add('hidden');
-      }
-      document.getElementById('history-title').textContent = '📊 ' + title + '｜合計 ' + fmtMoney(sumAmt);
+      document.getElementById('btn-copy-whatsapp').classList.add('hidden');
+      document.getElementById('btn-recalc-single-group').classList.add('hidden');
+      document.getElementById('btn-other-year-overview').classList.remove('hidden');
+      document.getElementById('history-title').textContent = '📊 本月其他收入明細 (' + currentMonth + ')｜合計 ' + fmtMoney(sumAmt);
       const tbody = document.getElementById('history-tbody');
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="center" style="color:var(--muted);padding:20px;">此項目暫時未有紀錄</td></tr>';
-      } else {
-        tbody.innerHTML = list.map(l => {
-          const catLabel = l.category === 'pt' ? 'PT' : l.category === 'group' ? '小組班' : l.category === 'volleyball' ? ('排球·' + (l.payMethod || '')) : l.category === 'expense' ? '支出' : '其他收入';
-          const amtDisplay = l.category === 'expense' ? ('-' + fmtMoney(l.amount)) : fmtMoney(l.amount);
-          return '<tr><td>' + isoToDisplay(l.date) + '</td><td><strong>' + escapeHtml(l.title) + '</strong> <span style="font-size:0.74rem;color:var(--muted);">(' + escapeHtml(catLabel) + ')</span></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + amtDisplay + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button></td></tr>';
-        }).join('');
-      }
+      tbody.innerHTML = mLogs.length === 0
+        ? '<tr><td colspan="6" class="center" style="color:var(--muted);padding:20px;">此項目暫時未有紀錄</td></tr>'
+        : mLogs.map(l => '<tr><td>' + isoToDisplay(l.date) + '</td><td><strong>' + escapeHtml(l.title) + '</strong> <span style="font-size:0.74rem;color:var(--muted);">(其他收入)</span></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">0</td><td class="right"><strong>' + fmtMoney(l.amount) + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="closeModal(\'modal-history\');openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, true)">刪除</button></td></tr>').join('');
       openModal('modal-history');
     }
 
+    /* ============================
+       上課日程月曆
+       ============================ */
     function openDayGroupLogsModal(dayIso) {
       const list = state.logs.filter(l => l.date === dayIso && l.category === 'group');
       const groupTitle = state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班';
       currentHistoryTarget = null;
-      const waBtn = document.getElementById('btn-copy-whatsapp');
-      if (waBtn) waBtn.classList.add('hidden');
-      const otherYearBtn = document.getElementById('btn-other-year-overview');
-      if (otherYearBtn) otherYearBtn.classList.add('hidden');
+      document.getElementById('btn-copy-whatsapp').classList.add('hidden');
+      document.getElementById('btn-recalc-single-group').classList.add('hidden');
+      document.getElementById('btn-other-year-overview').classList.add('hidden');
       document.getElementById('history-title').textContent = '📋 ' + isoToDisplay(dayIso) + ' ' + groupTitle + '紀錄';
       const tbody = document.getElementById('history-tbody');
       tbody.innerHTML = list.length === 0
@@ -2381,7 +2091,6 @@
       const grid = document.getElementById('calendar-grid');
       const label = document.getElementById('cal-month-label');
       if (!grid) return;
-
       const [yStr, mStr] = currentMonth.split('-');
       const year = Number(yStr), month = Number(mStr);
       if (label) label.textContent = year + ' 年 ' + month + ' 月上課日程';
@@ -2390,7 +2099,7 @@
       const daysInMonth = new Date(year, month, 0).getDate();
       const todayIso = getTodayISO();
 
-      let html = ['日', '一', '二', '三', '四', '五', '六'].map(h => '<div class="cal-head">' + h + '</div>').join('');
+      let html = ['日','一','二','三','四','五','六'].map(h => '<div class="cal-head">' + h + '</div>').join('');
       for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
 
       for (let d = 1; d <= daysInMonth; d++) {
@@ -2399,13 +2108,13 @@
         const groupLogs = dayLogs.filter(l => l.category === 'group');
         const otherLogs = dayLogs.filter(l => l.category !== 'group');
 
-        const displayItems = [];
-        otherLogs.forEach(l => {
+        const displayItems = otherLogs.map(l => {
           const isExp = l.category === 'expense';
           const amtTxt = Number(l.amount) > 0 ? (isExp ? ' -$' : ' $') + Number(l.amount) : '';
           const tagCls = l.category === 'pt' ? 'tag-pt' : isExp ? 'tag-expense' : 'tag-other';
-          displayItems.push({ cls: tagCls, text: escapeHtml(l.title), title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt), onclick: "openEditLogModal('" + l.id + "')" });
+          return { cls: tagCls, text: escapeHtml(l.title), title: escapeHtml(l.title + (l.note ? '｜' + l.note : '') + amtTxt), onclick: "openEditLogModal('" + l.id + "')" };
         });
+
         if (groupLogs.length > 0) {
           const groupSum = groupLogs.reduce((acc, g) => acc + (Number(g.amount) || 0), 0);
           const groupTitle = state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班';
@@ -2424,6 +2133,9 @@
       grid.innerHTML = html;
     }
 
+    /* ============================
+       PT 學生與小組班管理
+       ============================ */
     function renderPtSections() {
       const container = document.getElementById('pt-sections-container');
       if (!container) return;
@@ -2433,6 +2145,9 @@
       const sec5 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) > 0 && Number(s.totalSessions) < 10);
       const secPayg = state.students.filter(s => s.billingType === 'pay_as_you_go');
       const grpMembers = state.groupMembers || [];
+      const discrepancies = getGroupDiscrepancies();
+      const discMap = {};
+      discrepancies.forEach(d => { discMap[d.memberId] = d; });
 
       const buildGroupSection = (key, cls, title, list) => {
         const isCol = !!collapsedSections[key];
@@ -2445,12 +2160,20 @@
 
       const grpSections = grpNames.map((gName, idx) => {
         const list = grpMembers.filter(m => (m.groupName || '健身小組班') === gName);
+        const grpDiscCount = list.filter(m => discMap[m.id]).length;
         const secKey = 'secGrp_' + idx;
-        if (!Object.prototype.hasOwnProperty.call(collapsedSections, secKey)) {
-          collapsedSections[secKey] = true;
-        }
+        if (!Object.prototype.hasOwnProperty.call(collapsedSections, secKey)) collapsedSections[secKey] = true;
         const isCol = !!collapsedSections[secKey];
-        return '<div class="section-box sec-grp"><div class="section-head"><span>👥 ' + escapeHtml(gName) + ' (' + list.length + ') <button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button></span><button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '▼' : '▲') + '</button></div>' + (isCol ? '' : ('<div class="section-content">' + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>' : '<div class="cards-grid">' + list.map(buildGroupMemberCard).join('') + '</div>') + '</div>')) + '</div>';
+        const alertBanner = grpDiscCount > 0
+          ? '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);font-size:0.82rem;color:#fde68a;">' +
+              '<span>⚠️ 偵測到 <strong>' + grpDiscCount + '</strong> 位學員卡片堂數與上課日子紀錄不一致</span>' +
+              '<button type="button" class="btn btn-sm btn-warning" onclick="recalcAllGroupMembers()">🔄 一鍵校準小組堂數（以上課日子為準）</button>' +
+            '</div>'
+          : '';
+        const headBadge = grpDiscCount > 0
+          ? ' <span class="badge badge-amber" title="有 ' + grpDiscCount + ' 位學員堂數未對齊紀錄">⚠️ ' + grpDiscCount + ' 差異</span>'
+          : '';
+        return '<div class="section-box sec-grp"><div class="section-head"><span>👥 ' + escapeHtml(gName) + ' (' + list.length + ')' + headBadge + ' <button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button></span><button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '▼' : '▲') + '</button></div>' + (isCol ? '' : ('<div class="section-content">' + alertBanner + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>' : '<div class="cards-grid">' + list.map(m => buildGroupMemberCard(m, discMap[m.id])).join('') + '</div>') + '</div>')) + '</div>';
       }).join('');
 
       container.innerHTML =
@@ -2461,6 +2184,72 @@
         grpSections;
     }
 
+    /** 計算指定小組班學員在 logs 內的實際已上堂數 */
+    function recalcGroupAttendedFromLogs(memberId) {
+      return state.logs.reduce((sum, l) => {
+        if (l.category === 'group' && l.memberId === memberId && Number(l.sessions) > 0) {
+          return sum + Number(l.sessions);
+        }
+        return sum;
+      }, 0);
+    }
+
+    /** 比對所有小組班學員的 attended 與 logs 實際堂數，回傳差異清單 */
+    function getGroupDiscrepancies() {
+      const list = [];
+      (state.groupMembers || []).forEach(m => {
+        const cardAtt = Number(m.attended) || 0;
+        const logAtt = recalcGroupAttendedFromLogs(m.id);
+        if (cardAtt !== logAtt) {
+          list.push({ memberId: m.id, name: m.name, cardAtt, logAtt });
+        }
+      });
+      return list;
+    }
+
+    /** 檢查並以 Toast 提示小組班堂數差異 */
+    function checkAndNotifyGroupDiscrepancies() {
+      const diffs = getGroupDiscrepancies();
+      if (diffs.length > 0) {
+        showToast('⚠️ 有 ' + diffs.length + ' 位小組班學員堂數與上課日子紀錄不一致，可於小組班分區一鍵校準', 'error');
+      }
+    }
+
+    /** 一鍵校準所有小組班學員的已上堂數（以上課日子為準） */
+    function recalcAllGroupMembers() {
+      const diffs = getGroupDiscrepancies();
+      if (diffs.length === 0) {
+        showToast('所有小組班學員堂數已經與上課日子一致 ✅', 'success');
+        return;
+      }
+      pushUndo();
+      diffs.forEach(d => {
+        const mem = state.groupMembers.find(m => m.id === d.memberId);
+        if (mem) mem.attended = d.logAtt;
+      });
+      saveState();
+      renderAll();
+      showToast('已校準 ' + diffs.length + ' 位小組班學員堂數（以上課日子為準）✅', 'success');
+    }
+
+    /** 單獨校準目前「上課日子」彈窗內的小組班學員堂數 */
+    function recalcCurrentHistoryGroupMember() {
+      if (!currentHistoryTarget || currentHistoryTarget.type !== 'group') return;
+      const mem = state.groupMembers.find(m => m.id === currentHistoryTarget.id);
+      if (!mem) return;
+      const logAtt = recalcGroupAttendedFromLogs(mem.id);
+      if ((Number(mem.attended) || 0) === logAtt) {
+        showToast(mem.name + ' 堂數已與上課日子一致 ✅', 'success');
+        return;
+      }
+      pushUndo();
+      mem.attended = logAtt;
+      saveState();
+      renderAll();
+      openHistoryModal('group', mem.id);
+      showToast('已將 ' + mem.name + ' 已上堂數校準為 ' + logAtt + ' 堂 ✅', 'success');
+    }
+
     function buildStudentCard(s) {
       const isPkg = s.billingType === 'package';
       const rem = Number(s.remainingSessions) || 0;
@@ -2469,17 +2258,19 @@
       return '<div class="stu-card' + (needRenew ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(s.name) + ' <button class="icon-btn" title="改名" data-id="' + s.id + '" onclick="renameStudent(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(s.rate) + '</strong></div>' + (isPkg ? '<div>剩餘：<strong>' + rem + ' / ' + (s.totalSessions || 0) + ' 堂</strong></div>' : '') + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isPkg ? '<button class="btn btn-sm btn-primary" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'renew\')">🔄 Renew</button>' : '') + '<button class="btn btn-sm" data-id="' + s.id + '" onclick="openHistoryModal(\'pt\', this.dataset.id)">📋 上課日子</button><button class="btn btn-sm" data-id="' + s.id + '" onclick="openStudentModal(this.dataset.id)">編輯</button><button class="btn btn-sm btn-danger" data-id="' + s.id + '" onclick="deleteStudent(this.dataset.id)">刪除</button></div></div>';
     }
 
-    function buildGroupMemberCard(m) {
+    function buildGroupMemberCard(m, disc) {
       const isSingle = m.billingMode === 'pay_as_you_go';
       const att = Number(m.attended) || 0, pkg = Number(m.totalPackage) || 0, over = att - pkg;
       const isAlert = !isSingle && over > 0;
       const statusBadge = isSingle ? '<span class="badge badge-amber">單堂</span>' : (over > 0 ? '<span class="badge badge-red">超上 ' + over + ' 堂</span>' : (over === 0 ? '<span class="badge badge-amber">已滿 (' + att + '/' + pkg + ')</span>' : '<span class="badge badge-green">剩 ' + (-over) + ' 堂</span>'));
-      return '<div class="stu-card' + (isAlert ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(m.name) + ' <button class="icon-btn" title="改名" data-id="' + m.id + '" onclick="renameGroupMember(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(m.rate) + '</strong></div>' + (isSingle ? '<div>已上：<strong>' + att + ' 堂（逐堂計）</strong></div>' : '<div>已上：<strong>' + att + ' / ' + pkg + ' 堂</strong></div>') + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isSingle ? '' : '<button class="btn btn-sm btn-primary" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'settle\')">💰 結清加堂</button>') + '<button class="btn btn-sm" data-id="' + m.id + '" onclick="openHistoryModal(\'group\', this.dataset.id)">📋 上課日子</button></div></div>';
+      const diffNote = disc
+        ? '<div style="font-size:0.72rem;color:#fcd34d;">⚠️ 紀錄實為 <strong>' + disc.logAtt + '</strong> 堂（卡片 ' + disc.cardAtt + ' 堂）</div>'
+        : '';
+      return '<div class="stu-card' + (isAlert ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(m.name) + ' <button class="icon-btn" title="改名" data-id="' + m.id + '" onclick="renameGroupMember(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(m.rate) + '</strong></div>' + (isSingle ? '<div>已上：<strong>' + att + ' 堂（逐堂計）</strong></div>' : '<div>已上：<strong>' + att + ' / ' + pkg + ' 堂</strong></div>') + diffNote + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isSingle ? '' : '<button class="btn btn-sm btn-primary" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'settle\')">💰 結清加堂</button>') + '<button class="btn btn-sm" data-id="' + m.id + '" onclick="openHistoryModal(\'group\', this.dataset.id)">📋 上課日子</button><button class="btn btn-sm" data-id="' + m.id + '" onclick="openEditGroupMemberModal(this.dataset.id)">編輯</button></div></div>';
     }
 
     function onBillingTypeChange() {
-      const bt = document.getElementById('stu-billing').value;
-      document.getElementById('stu-pkg-fields').style.display = bt === 'package' ? 'grid' : 'none';
+      document.getElementById('stu-pkg-fields').style.display = document.getElementById('stu-billing').value === 'package' ? 'grid' : 'none';
     }
 
     function openStudentModal(id) {
@@ -2513,11 +2304,8 @@
       if (!oldName || !newName || oldName === newName) return;
       state.logs.forEach(l => {
         if (l.category === category && l[idField] === targetId && typeof l.title === 'string') {
-          if (l.title === oldName) {
-            l.title = newName;
-          } else if (l.title.startsWith(oldName + ' (')) {
-            l.title = newName + l.title.slice(oldName.length);
-          }
+          if (l.title === oldName) l.title = newName;
+          else if (l.title.startsWith(oldName + ' (')) l.title = newName + l.title.slice(oldName.length);
         }
       });
     }
@@ -2536,7 +2324,7 @@
         const s = state.students.find(x => x.id === id);
         if (s) {
           const oldName = s.name;
-          s.name = name; s.billingType = billingType; s.rate = rate; s.totalSessions = totalSessions; s.remainingSessions = remainingSessions; s.note = note;
+          Object.assign(s, { name, billingType, rate, totalSessions, remainingSessions, note });
           if (oldName !== name) syncLogTitles('pt', 'studentId', s.id, oldName, name);
         }
         showToast('已更新學生資料', 'success');
@@ -2559,13 +2347,9 @@
       const s = state.students.find(x => x.id === id);
       if (!s) return;
       openRenameModal('修改學生名稱', '新名稱', s.name, newName => {
-        pushUndo();
-        const oldName = s.name;
-        s.name = newName;
+        pushUndo(); const oldName = s.name; s.name = newName;
         syncLogTitles('pt', 'studentId', s.id, oldName, newName);
-        saveState();
-        renderAll();
-        showToast('已更新名稱', 'success');
+        saveState(); renderAll(); showToast('已更新名稱', 'success');
       });
     }
 
@@ -2573,13 +2357,9 @@
       const m = state.groupMembers.find(x => x.id === id);
       if (!m) return;
       openRenameModal('修改小組班學員名稱', '新名稱', m.name, newName => {
-        pushUndo();
-        const oldName = m.name;
-        m.name = newName;
+        pushUndo(); const oldName = m.name; m.name = newName;
         syncLogTitles('group', 'memberId', m.id, oldName, newName);
-        saveState();
-        renderAll();
-        showToast('已更新名稱', 'success');
+        saveState(); renderAll(); showToast('已更新名稱', 'success');
       });
     }
 
@@ -2587,12 +2367,8 @@
       const current = targetGroupName || (state.groupMembers.length > 0 ? state.groupMembers[0].groupName : '健身小組班');
       openRenameModal('修改小組班名稱', '新小組班名稱', current, newName => {
         pushUndo();
-        state.groupMembers.forEach(m => {
-          if ((m.groupName || '健身小組班') === current) m.groupName = newName;
-        });
-        saveState();
-        renderAll();
-        showToast('已更新小組班名稱', 'success');
+        state.groupMembers.forEach(m => { if ((m.groupName || '健身小組班') === current) m.groupName = newName; });
+        saveState(); renderAll(); showToast('已更新小組班名稱', 'success');
       });
     }
 
@@ -2630,6 +2406,52 @@
       saveState(); closeModal('modal-group-member'); renderAll(); showToast('已加入 ' + names.length + ' 位學員', 'success');
     }
 
+    /* 編輯小組班學員 Modal */
+    function onEditGroupBillingModeChange() {
+      const isPkg = document.getElementById('egm-billing-mode').value === 'package';
+      document.getElementById('egm-total-wrap').style.display = isPkg ? 'flex' : 'none';
+    }
+
+    function openEditGroupMemberModal(id) {
+      const m = state.groupMembers.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('egm-id').value = m.id;
+      document.getElementById('egm-name').value = m.name || '';
+      document.getElementById('egm-group-name').value = m.groupName || '健身小組班';
+      document.getElementById('egm-billing-mode').value = m.billingMode === 'pay_as_you_go' ? 'pay_as_you_go' : 'package';
+      document.getElementById('egm-rate').value = Number(m.rate) || 0;
+      document.getElementById('egm-total').value = Number(m.totalPackage) || 0;
+      document.getElementById('egm-attended').value = Number(m.attended) || 0;
+      document.getElementById('egm-note').value = m.note || '';
+      onEditGroupBillingModeChange();
+      openModal('modal-edit-group-member');
+    }
+
+    function saveEditedGroupMember() {
+      const id = document.getElementById('egm-id').value;
+      const m = state.groupMembers.find(x => x.id === id);
+      if (!m) return;
+      const name = document.getElementById('egm-name').value.trim();
+      const groupName = document.getElementById('egm-group-name').value.trim() || '健身小組班';
+      const billingMode = document.getElementById('egm-billing-mode').value;
+      const rate = Number(document.getElementById('egm-rate').value) || 0;
+      const totalPackage = billingMode === 'package' ? (Number(document.getElementById('egm-total').value) || 0) : 0;
+      const attended = Number(document.getElementById('egm-attended').value) || 0;
+      const note = document.getElementById('egm-note').value.trim();
+      if (!name) { showToast('請輸入學員姓名', 'error'); return; }
+      pushUndo();
+      const oldName = m.name;
+      Object.assign(m, { name, groupName, billingMode, rate, totalPackage, attended, note });
+      if (oldName !== name) syncLogTitles('group', 'memberId', m.id, oldName, name);
+      saveState();
+      closeModal('modal-edit-group-member');
+      renderAll();
+      showToast('已更新小組班學員：' + name, 'success');
+    }
+
+    /* ============================
+       打卡、Renew 與最新期數偵測
+       ============================ */
     function getLatestCycleForStudent(student) {
       let maxCycle = 0;
       if (student && student.note) {
@@ -2651,27 +2473,29 @@
       document.getElementById('ci-target-type').value = targetType;
       document.getElementById('ci-target-id').value = targetId;
       document.getElementById('ci-action').value = action;
-      const p = getTodayISO().split('-');
-      document.getElementById('ci-year').value = p[0]; document.getElementById('ci-month').value = Number(p[1]); document.getElementById('ci-day').value = Number(p[2]);
+      setDateInputs('ci', getTodayISO());
       document.getElementById('ci-note').value = '';
-      const titleEl = document.getElementById('checkin-title'), sesLabel = document.getElementById('ci-sessions-label');
-      const sesInp = document.getElementById('ci-sessions'), amtInp = document.getElementById('ci-amount');
-      const cycleGroup = document.getElementById('ci-cycle-group'), cycleSel = document.getElementById('ci-cycle');
+      const titleEl = document.getElementById('checkin-title');
+      const sesLabel = document.getElementById('ci-sessions-label');
+      const sesInp = document.getElementById('ci-sessions');
+      const amtInp = document.getElementById('ci-amount');
+      const cycleGroup = document.getElementById('ci-cycle-group');
+      const cycleSel = document.getElementById('ci-cycle');
       cycleGroup.style.display = 'none';
 
       if (targetType === 'pt') {
         const s = state.students.find(x => x.id === targetId);
         if (!s) return;
         if (action === 'attend') {
-          titleEl.textContent = '✅ 打卡上堂：' + s.name; sesLabel.textContent = '上堂節數'; sesInp.value = 1; amtInp.value = Number(s.rate) || 0;
+          titleEl.textContent = '✅ 打卡上堂：' + s.name; sesLabel.textContent = '上堂節數';
+          sesInp.value = 1; amtInp.value = Number(s.rate) || 0;
           if (s.billingType === 'package') {
             cycleGroup.style.display = 'flex';
             const latestCycle = getLatestCycleForStudent(s);
             const targetVal = '第' + latestCycle + '期';
             if (!Array.from(cycleSel.options).some(opt => opt.value === targetVal)) {
               const opt = document.createElement('option');
-              opt.value = targetVal;
-              opt.textContent = targetVal + '（最新套票）';
+              opt.value = targetVal; opt.textContent = targetVal + '（最新套票）';
               cycleSel.insertBefore(opt, cycleSel.lastElementChild);
             }
             cycleSel.value = targetVal;
@@ -2684,8 +2508,10 @@
       } else {
         const m = state.groupMembers.find(x => x.id === targetId);
         if (!m) return;
-        if (action === 'attend') { titleEl.textContent = '✅ 小組班打卡：' + m.name; sesLabel.textContent = '上堂節數'; sesInp.value = 1; amtInp.value = Number(m.rate) || 0; }
-        else {
+        if (action === 'attend') {
+          titleEl.textContent = '✅ 小組班打卡：' + m.name; sesLabel.textContent = '上堂節數';
+          sesInp.value = 1; amtInp.value = Number(m.rate) || 0;
+        } else {
           const over = Math.max(0, (Number(m.attended) || 0) - (Number(m.totalPackage) || 0));
           titleEl.textContent = '💰 結清 / 加堂：' + m.name; sesLabel.textContent = '加購堂數';
           sesInp.value = over > 0 ? over : 5; amtInp.value = (over > 0 ? over : 5) * (Number(m.rate) || 0);
@@ -2698,8 +2524,7 @@
       const targetType = document.getElementById('ci-target-type').value;
       const targetId = document.getElementById('ci-target-id').value;
       const action = document.getElementById('ci-action').value;
-      const d = Number(document.getElementById('ci-day').value), mo = Number(document.getElementById('ci-month').value), y = Number(document.getElementById('ci-year').value);
-      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100) ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y)) : null;
+      const isoDate = parseDateInputs('ci');
       if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
       const sessions = Math.max(0, Number(document.getElementById('ci-sessions').value) || 0);
       const amount = Number(document.getElementById('ci-amount').value) || 0;
@@ -2741,20 +2566,30 @@
       saveState(); closeModal('modal-checkin'); renderAll();
     }
 
+    /* ============================
+       上課日子紀錄與 WhatsApp 對數訊息
+       ============================ */
     function openHistoryModal(targetType, targetId) {
       let title = '', list = [];
       currentHistoryTarget = { type: targetType, id: targetId };
-      const waBtn = document.getElementById('btn-copy-whatsapp');
-      if (waBtn) waBtn.classList.remove('hidden');
-      const otherYearBtn = document.getElementById('btn-other-year-overview');
-      if (otherYearBtn) otherYearBtn.classList.add('hidden');
+      document.getElementById('btn-copy-whatsapp').classList.remove('hidden');
+      document.getElementById('btn-other-year-overview').classList.add('hidden');
+      const recalcBtn = document.getElementById('btn-recalc-single-group');
+      if (recalcBtn) recalcBtn.classList.add('hidden');
+
       if (targetType === 'pt') {
         const s = state.students.find(x => x.id === targetId);
         title = s ? ('📋 ' + s.name + ' 上課日子') : '📋 上課日子';
         list = state.logs.filter(l => l.category === 'pt' && l.studentId === targetId);
       } else {
         const m = state.groupMembers.find(x => x.id === targetId);
-        title = m ? ('📋 ' + m.name + ' 上課日子') : '📋 上課日子';
+        const logAtt = m ? recalcGroupAttendedFromLogs(m.id) : 0;
+        const cardAtt = m ? (Number(m.attended) || 0) : 0;
+        const hasDiff = m && cardAtt !== logAtt;
+        title = m
+          ? ('📋 ' + m.name + ' 上課日子' + (hasDiff ? '（⚠️ 紀錄 ' + logAtt + ' 堂 ≠ 卡片 ' + cardAtt + ' 堂）' : ''))
+          : '📋 上課日子';
+        if (recalcBtn && hasDiff) recalcBtn.classList.remove('hidden');
         list = state.logs.filter(l => l.category === 'group' && l.memberId === targetId);
       }
       document.getElementById('history-title').textContent = title;
@@ -2784,81 +2619,9 @@
       openModal('modal-history');
     }
 
-    function copyWhatsappReport() {
-      if (!currentHistoryTarget) return;
-      const { type, id } = currentHistoryTarget;
-      const todayStr = isoToDisplay(getTodayISO());
-      let msg = '';
-
-      if (type === 'pt') {
-        const s = state.students.find(x => x.id === id);
-        if (!s) return;
-        const recentDates = state.logs
-          .filter(l => l.category === 'pt' && l.studentId === id && Number(l.sessions) > 0)
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-          .slice(0, 10)
-          .map(l => isoToDisplay(l.date));
-        const listCount = Math.max(10, recentDates.length);
-        const dateLines = [];
-        for (let i = 0; i < listCount; i++) {
-          dateLines.push((i + 1) + ' - ' + (recentDates[i] || ''));
-        }
-        const datesBlock = dateLines.join('\n');
-
-        if (s.billingType === 'package') {
-          const total = Number(s.totalSessions) || 0;
-          const rem = Number(s.remainingSessions) || 0;
-          const used = total - rem;
-          msg = 'Hi ' + s.name + '👋截至 ' + todayStr + '：\n' +
-            '🏋️‍♂️課堂進度：已上' + used + '/' + total + '堂（剩' + rem + '堂）\n' +
-            '🗒️最近上堂日期：\n' +
-            datesBlock + '\n\n' +
-            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
-        } else {
-          msg = 'Hi ' + s.name + '👋截至 ' + todayStr + '：\n' +
-            '🏋️‍♂️收費模式：逐堂收費（' + fmtMoney(s.rate) + '/堂）\n' +
-            '🗒️最近上堂日期：\n' +
-            datesBlock + '\n\n' +
-            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
-        }
-      } else {
-        const m = state.groupMembers.find(x => x.id === id);
-        if (!m) return;
-        const recentDates = state.logs
-          .filter(l => l.category === 'group' && l.memberId === id && Number(l.sessions) > 0)
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-          .slice(0, 10)
-          .map(l => isoToDisplay(l.date));
-        const listCount = Math.max(10, recentDates.length);
-        const dateLines = [];
-        for (let i = 0; i < listCount; i++) {
-          dateLines.push((i + 1) + ' - ' + (recentDates[i] || ''));
-        }
-        const datesBlock = dateLines.join('\n');
-        const att = Number(m.attended) || 0;
-        const pkg = Number(m.totalPackage) || 0;
-        const over = att - pkg;
-
-        if (m.billingMode === 'pay_as_you_go') {
-          msg = 'Hi ' + m.name + '👋截至 ' + todayStr + '：\n' +
-            '🏋️‍♂️課堂進度：' + (m.groupName || '健身小組班') + '（已上' + att + '堂）\n' +
-            '🗒️最近上堂日期：\n' +
-            datesBlock + '\n\n' +
-            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
-        } else {
-          const statusLine = over > 0
-            ? ('超上' + over + '堂未結清')
-            : (over === 0 ? '已滿堂數' : ('剩' + (-over) + '堂'));
-          msg = 'Hi ' + m.name + '👋截至 ' + todayStr + '：\n' +
-            '🏋️‍♂️課堂進度：已上' + att + '/' + pkg + '堂（' + statusLine + '）\n' +
-            '🗒️最近上堂日期：\n' +
-            datesBlock + '\n\n' +
-            '可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
-        }
-      }
-
+    function copyTextToClipboard(text) {
       const ta = document.createElement('textarea');
-      ta.value = msg;
+      ta.value = text;
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
@@ -2873,6 +2636,54 @@
       document.body.removeChild(ta);
     }
 
+    function copyWhatsappReport() {
+      if (!currentHistoryTarget) return;
+      const { type, id } = currentHistoryTarget;
+      const todayStr = isoToDisplay(getTodayISO());
+      const buildDatesBlock = (cat, field) => {
+        const recentDates = state.logs
+          .filter(l => l.category === cat && l[field] === id && Number(l.sessions) > 0)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+          .slice(0, 10)
+          .map(l => isoToDisplay(l.date));
+        return Array.from({ length: Math.max(10, recentDates.length) }, (_, i) => (i + 1) + ' - ' + (recentDates[i] || '')).join('\n');
+      };
+      const buildRenewBlock = (cat, field) => {
+        const renewLogs = state.logs
+          .filter(l => l.category === cat && l[field] === id && isRenewPackageLog(l))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        if (renewLogs.length === 0) return '';
+        const lines = renewLogs.map(l => '• ' + isoToDisplay(l.date) + '｜' + (l.note || l.title || 'Renew'));
+        return '\n\n🔄 Renew／加堂紀錄：\n' + lines.join('\n');
+      };
+
+      let msg = '';
+      if (type === 'pt') {
+        const s = state.students.find(x => x.id === id);
+        if (!s) return;
+        const datesBlock = buildDatesBlock('pt', 'studentId');
+        const renewBlock = buildRenewBlock('pt', 'studentId');
+        const progressLine = s.billingType === 'package'
+          ? '🏋️‍♂️課堂進度：已上' + ((Number(s.totalSessions) || 0) - (Number(s.remainingSessions) || 0)) + '/' + (Number(s.totalSessions) || 0) + '堂（剩' + (Number(s.remainingSessions) || 0) + '堂）'
+          : '🏋️‍♂️收費模式：逐堂收費（' + fmtMoney(s.rate) + '/堂）';
+        msg = 'Hi ' + s.name + '👋截至 ' + todayStr + '：\n' + progressLine + '\n🗒️最近上堂日期：\n' + datesBlock + renewBlock + '\n\n可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
+      } else {
+        const m = state.groupMembers.find(x => x.id === id);
+        if (!m) return;
+        const datesBlock = buildDatesBlock('group', 'memberId');
+        const renewBlock = buildRenewBlock('group', 'memberId');
+        const att = Number(m.attended) || 0, pkg = Number(m.totalPackage) || 0, over = att - pkg;
+        const progressLine = m.billingMode === 'pay_as_you_go'
+          ? '🏋️‍♂️課堂進度：' + (m.groupName || '健身小組班') + '（已上' + att + '堂）'
+          : '🏋️‍♂️課堂進度：已上' + att + '/' + pkg + '堂（' + (over > 0 ? '超上' + over + '堂未結清' : (over === 0 ? '已滿堂數' : '剩' + (-over) + '堂')) + '）';
+        msg = 'Hi ' + m.name + '👋截至 ' + todayStr + '：\n' + progressLine + '\n🗒️最近上堂日期：\n' + datesBlock + renewBlock + '\n\n可唔可以幫我對下堂!感謝你!🙆‍♂️🙏';
+      }
+      copyTextToClipboard(msg);
+    }
+
+    /* ============================
+       學校排球收入總覽
+       ============================ */
     function renderVolleyballSummary() {
       const tbody = document.getElementById('vb-summary-tbody');
       if (state.schools.length === 0) {
@@ -2902,24 +2713,15 @@
 
     function confirmRemoveSchool(school) {
       openConfirmModal('移除學校', '確定要移除「' + school + '」嗎？（歷史入帳紀錄會保留）', () => {
-        pushUndo();
-        state.schools = state.schools.filter(s => s !== school);
-        saveState();
-        renderVolleyballSummary();
-        showToast('已移除學校：' + school, 'success');
+        pushUndo(); state.schools = state.schools.filter(s => s !== school); saveState(); renderVolleyballSummary(); showToast('已移除學校：' + school, 'success');
       });
     }
 
     function openVolleyballModal(preselectSchool) {
       const sel = document.getElementById('vb-school');
       sel.innerHTML = state.schools.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
-      if (preselectSchool && state.schools.includes(preselectSchool)) {
-        sel.value = preselectSchool;
-      }
-      const p = getTodayISO().split('-');
-      document.getElementById('vb-year').value = p[0];
-      document.getElementById('vb-month').value = Number(p[1]);
-      document.getElementById('vb-day').value = Number(p[2]);
+      if (preselectSchool && state.schools.includes(preselectSchool)) sel.value = preselectSchool;
+      setDateInputs('vb', getTodayISO());
       document.getElementById('vb-amount').value = '';
       document.getElementById('vb-note').value = '';
       openModal('modal-volleyball');
@@ -2928,29 +2730,22 @@
     function saveVolleyballIncome() {
       const school = document.getElementById('vb-school').value;
       const method = document.getElementById('vb-method').value;
-      const d = Number(document.getElementById('vb-day').value);
-      const mo = Number(document.getElementById('vb-month').value);
-      const y = Number(document.getElementById('vb-year').value);
-      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
-        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
-        : null;
+      const isoDate = parseDateInputs('vb');
       const amount = Number(document.getElementById('vb-amount').value) || 0;
       const note = document.getElementById('vb-note').value.trim();
-
       if (!school) { showToast('請先新增並選擇學校', 'error'); return; }
       if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
       if (amount <= 0) { showToast('請輸入大於 0 的總金額', 'error'); return; }
-
       pushUndo();
       state.logs.unshift({ id: genId('log'), date: isoDate, category: 'volleyball', payMethod: method, title: school, note: note || method, amount, sessions: 0 });
       saveState(); closeModal('modal-volleyball'); renderAll(); showToast('已入帳：' + school + ' ' + fmtMoney(amount), 'success');
     }
 
+    /* ============================
+       其他收入與支出
+       ============================ */
     function openOtherIncomeModal() {
-      const p = getTodayISO().split('-');
-      document.getElementById('other-year').value = p[0];
-      document.getElementById('other-month').value = Number(p[1]);
-      document.getElementById('other-day').value = Number(p[2]);
+      setDateInputs('other', getTodayISO());
       document.getElementById('other-amount').value = '';
       document.getElementById('other-title').value = '';
       document.getElementById('other-note').value = '';
@@ -2958,29 +2753,19 @@
     }
 
     function saveOtherIncome() {
-      const d = Number(document.getElementById('other-day').value);
-      const mo = Number(document.getElementById('other-month').value);
-      const y = Number(document.getElementById('other-year').value);
-      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
-        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
-        : null;
+      const isoDate = parseDateInputs('other');
       const amount = Number(document.getElementById('other-amount').value) || 0;
       const title = document.getElementById('other-title').value.trim() || '其他收入';
       const note = document.getElementById('other-note').value.trim();
-
       if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
       if (amount <= 0) { showToast('請輸入金額', 'error'); return; }
-
       pushUndo();
       state.logs.unshift({ id: genId('log'), date: isoDate, category: 'other', title, note, amount, sessions: 0 });
       saveState(); closeModal('modal-other'); renderAll(); showToast('已新增其他收入：' + fmtMoney(amount), 'success');
     }
 
     function openExpenseModal() {
-      const p = getTodayISO().split('-');
-      document.getElementById('exp-year').value = p[0];
-      document.getElementById('exp-month').value = Number(p[1]);
-      document.getElementById('exp-day').value = Number(p[2]);
+      setDateInputs('exp', getTodayISO());
       document.getElementById('exp-amount').value = '';
       document.getElementById('exp-title').value = '';
       document.getElementById('exp-note').value = '';
@@ -2988,43 +2773,31 @@
     }
 
     function saveExpense() {
-      const d = Number(document.getElementById('exp-day').value);
-      const mo = Number(document.getElementById('exp-month').value);
-      const y = Number(document.getElementById('exp-year').value);
-      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
-        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
-        : null;
+      const isoDate = parseDateInputs('exp');
       const amount = Number(document.getElementById('exp-amount').value) || 0;
       const title = document.getElementById('exp-title').value.trim() || '支出';
       const note = document.getElementById('exp-note').value.trim();
-
       if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
       if (amount <= 0) { showToast('請輸入支出金額', 'error'); return; }
-
       pushUndo();
       state.logs.unshift({ id: genId('log'), date: isoDate, category: 'expense', title, note, amount, sessions: 0 });
       saveState(); closeModal('modal-expense'); renderAll(); showToast('已記錄支出：' + fmtMoney(amount), 'success');
     }
 
-    function goToLogsPage(page) {
-      logsCurrentPage = page;
-      renderLogsTable();
-    }
+    /* ============================
+       明細紀錄表與分頁
+       ============================ */
+    function goToLogsPage(page) { logsCurrentPage = page; renderLogsTable(); }
 
     function renderLogsTable() {
       const cat = document.getElementById('log-filter-cat').value;
       const q = document.getElementById('log-search').value.trim().toLowerCase();
       const filtered = state.logs
-        .filter(l => {
-          if (cat !== 'all' && l.category !== cat) return false;
-          if (q && !((l.title || '') + ' ' + (l.note || '') + ' ' + (l.payMethod || '')).toLowerCase().includes(q)) return false;
-          return true;
-        })
+        .filter(l => (cat === 'all' || l.category === cat) && (!q || ((l.title || '') + ' ' + (l.note || '') + ' ' + (l.payMethod || '')).toLowerCase().includes(q)))
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       const tbody = document.getElementById('logs-tbody');
       const pagEl = document.getElementById('logs-pagination');
-
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" class="center" style="color:var(--muted);padding:24px;">暫時未有符合條件的紀錄</td></tr>';
         if (pagEl) pagEl.innerHTML = '';
@@ -3032,14 +2805,12 @@
       }
 
       const totalPages = Math.max(1, Math.ceil(filtered.length / LOGS_PER_PAGE));
-      if (logsCurrentPage > totalPages) logsCurrentPage = totalPages;
-      if (logsCurrentPage < 1) logsCurrentPage = 1;
-
+      logsCurrentPage = Math.min(Math.max(1, logsCurrentPage), totalPages);
       const startIdx = (logsCurrentPage - 1) * LOGS_PER_PAGE;
       const pageItems = filtered.slice(startIdx, startIdx + LOGS_PER_PAGE);
 
       tbody.innerHTML = pageItems.map(l => {
-        const badge = l.category === 'pt' ? '<span class="badge badge-blue">PT</span>' : l.category === 'group' ? '<span class="badge badge-blue" style="background:rgba(99,102,241,0.2);color:#c7d2fe;">小組班</span>' : l.category === 'volleyball' ? '<span class="badge badge-amber">排球·' + escapeHtml(l.payMethod || '') + '</span>' : l.category === 'expense' ? '<span class="badge badge-red">支出</span>' : '<span class="badge badge-purple">其他收入</span>';
+        const badge = l.category === 'pt' ? '<span class="badge badge-blue">PT</span>' : l.category === 'group' ? '<span class="badge badge-indigo">小組班</span>' : l.category === 'volleyball' ? '<span class="badge badge-amber">排球·' + escapeHtml(l.payMethod || '') + '</span>' : l.category === 'expense' ? '<span class="badge badge-red">支出</span>' : '<span class="badge badge-purple">其他收入</span>';
         const amtDisplay = l.category === 'expense' ? ('-' + fmtMoney(l.amount)) : fmtMoney(l.amount);
         return '<tr><td>' + isoToDisplay(l.date) + '</td><td>' + badge + '</td><td><strong>' + escapeHtml(l.title) + '</strong></td><td>' + escapeHtml(l.note || '') + '</td><td class="center">' + (l.sessions || 0) + '</td><td class="right"><strong>' + amtDisplay + '</strong></td><td class="center"><button class="btn btn-sm" data-id="' + l.id + '" onclick="openEditLogModal(this.dataset.id)">編輯</button> <button class="btn btn-sm btn-danger" data-id="' + l.id + '" onclick="deleteLog(this.dataset.id, false)">刪除</button></td></tr>';
       }).join('');
@@ -3047,12 +2818,9 @@
       if (pagEl) {
         const infoTxt = '共 ' + filtered.length + ' 筆｜第 ' + logsCurrentPage + ' / ' + totalPages + ' 頁（每頁最多 ' + LOGS_PER_PAGE + ' 筆）';
         let btnsHtml = '<button type="button" class="page-btn" ' + (logsCurrentPage <= 1 ? 'disabled' : '') + ' onclick="goToLogsPage(' + (logsCurrentPage - 1) + ')">◀</button>';
-
-        const maxVisible = 5;
         let pStart = Math.max(1, logsCurrentPage - 2);
-        let pEnd = Math.min(totalPages, pStart + maxVisible - 1);
-        if (pEnd - pStart + 1 < maxVisible) pStart = Math.max(1, pEnd - maxVisible + 1);
-
+        let pEnd = Math.min(totalPages, pStart + 4);
+        if (pEnd - pStart < 4) pStart = Math.max(1, pEnd - 4);
         if (pStart > 1) {
           btnsHtml += '<button type="button" class="page-btn" onclick="goToLogsPage(1)">1</button>';
           if (pStart > 2) btnsHtml += '<span style="padding:0 2px;color:var(--muted);">…</span>';
@@ -3064,7 +2832,6 @@
           if (pEnd < totalPages - 1) btnsHtml += '<span style="padding:0 2px;color:var(--muted);">…</span>';
           btnsHtml += '<button type="button" class="page-btn" onclick="goToLogsPage(' + totalPages + ')">' + totalPages + '</button>';
         }
-
         btnsHtml += '<button type="button" class="page-btn" ' + (logsCurrentPage >= totalPages ? 'disabled' : '') + ' onclick="goToLogsPage(' + (logsCurrentPage + 1) + ')">▶</button>';
         pagEl.innerHTML = '<span>' + infoTxt + '</span><div class="logs-page-btns">' + btnsHtml + '</div>';
       }
@@ -3076,20 +2843,11 @@
       document.getElementById('el-id').value = l.id;
       const hintEl = document.getElementById('el-meta-hint');
       if (hintEl) {
-        const catMap = {
-          pt: 'PT 課堂',
-          group: '小組班',
-          volleyball: '學校排球' + (l.payMethod ? '・' + l.payMethod : ''),
-          other: '其他收入',
-          expense: '支出'
-        };
+        const catMap = { pt: 'PT 課堂', group: '小組班', volleyball: '學校排球' + (l.payMethod ? '・' + l.payMethod : ''), other: '其他收入', expense: '支出' };
         hintEl.textContent = '目前編輯：' + (catMap[l.category] || '紀錄') + (l.title ? '｜' + l.title : '');
         hintEl.style.display = 'block';
       }
-      const parts = (l.date || getTodayISO()).split('-');
-      document.getElementById('el-year').value = parts[0] || '';
-      document.getElementById('el-month').value = Number(parts[1]) || '';
-      document.getElementById('el-day').value = Number(parts[2]) || '';
+      setDateInputs('el', l.date || getTodayISO());
       document.getElementById('el-sessions').value = l.sessions || 0;
       document.getElementById('el-title').value = l.title || '';
       document.getElementById('el-amount').value = l.amount || 0;
@@ -3099,18 +2857,21 @@
 
     function saveEditedLog() {
       const id = document.getElementById('el-id').value;
-      const d = Number(document.getElementById('el-day').value);
-      const mo = Number(document.getElementById('el-month').value);
-      const y = Number(document.getElementById('el-year').value);
-      const isoDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100)
-        ? displayToIso(String(d).padStart(2, '0') + '-' + String(mo).padStart(2, '0') + '-' + String(y))
-        : null;
+      const isoDate = parseDateInputs('el');
       if (!isoDate) { showToast('日期不正確，請檢查日 / 月 / 年', 'error'); return; }
       const l = state.logs.find(x => x.id === id);
       if (!l) return;
       pushUndo();
-      l.date = isoDate; l.sessions = Number(document.getElementById('el-sessions').value) || 0;
-      l.title = document.getElementById('el-title').value.trim(); l.amount = Number(document.getElementById('el-amount').value) || 0; l.note = document.getElementById('el-note').value.trim();
+      // 保留原有 category / studentId / memberId / payMethod，只更新可編輯欄位
+      l.date = isoDate;
+      l.sessions = Number(document.getElementById('el-sessions').value) || 0;
+      l.title = document.getElementById('el-title').value.trim();
+      l.amount = Number(document.getElementById('el-amount').value) || 0;
+      l.note = document.getElementById('el-note').value.trim();
+      if (l.category === 'group' && l.memberId) {
+        const mem = state.groupMembers.find(m => m.id === l.memberId);
+        if (mem) mem.attended = recalcGroupAttendedFromLogs(mem.id);
+      }
       saveState(); closeModal('modal-edit-log'); renderAll(); showToast('已更新紀錄', 'success');
     }
 
@@ -3120,47 +2881,51 @@
       openConfirmModal('刪除紀錄', '確定要刪除呢筆紀錄嗎？（會自動還原對應堂數）', () => {
         pushUndo();
         const ses = Number(target.sessions) || 0;
-        if (target.category === 'pt' && target.studentId) {
+        const targetCategory = target.category;
+        const targetMemberId = target.memberId;
+        const targetIsRenew = isRenewPackageLog(target);
+        const targetNote = target.note || '';
+
+        if (targetCategory === 'pt' && target.studentId) {
           const s = state.students.find(x => x.id === target.studentId);
           if (s && s.billingType === 'package') {
-            if (ses > 0 && !(target.note || '').includes('單堂收費')) {
+            if (ses > 0 && !targetNote.includes('單堂收費')) {
               s.remainingSessions = (Number(s.remainingSessions) || 0) + ses;
               s.completedInCycle = Math.max(0, (Number(s.completedInCycle) || 0) - ses);
-            } else if (isRenewPackageLog(target)) {
-              const m = (target.note || '').match(/(\d+)\s*堂/);
+            } else if (targetIsRenew) {
+              const m = targetNote.match(/(\d+)\s*堂/);
               if (m) s.remainingSessions = (Number(s.remainingSessions) || 0) - Number(m[1]);
             }
           }
-        } else if (target.category === 'group' && target.memberId) {
-          const mem = state.groupMembers.find(x => x.id === target.memberId);
+        }
+
+        state.logs = state.logs.filter(x => x.id !== id);
+
+        if (targetCategory === 'group' && targetMemberId) {
+          const mem = state.groupMembers.find(x => x.id === targetMemberId);
           if (mem) {
             if (ses > 0) {
-              mem.attended = Math.max(0, (Number(mem.attended) || 0) - ses);
-            } else if (isRenewPackageLog(target)) {
-              const m = (target.note || '').match(/(\d+)\s*堂/);
+              mem.attended = recalcGroupAttendedFromLogs(mem.id);
+            } else if (targetIsRenew) {
+              const m = targetNote.match(/(\d+)\s*堂/);
               if (m) mem.totalPackage = Math.max(0, (Number(mem.totalPackage) || 0) - Number(m[1]));
             }
           }
         }
-        state.logs = state.logs.filter(x => x.id !== id);
-        saveState();
-        renderAll();
+
+        saveState(); renderAll();
         if (fromHistory) {
-          if (currentHistoryTarget) {
-            openHistoryModal(currentHistoryTarget.type, currentHistoryTarget.id);
-          } else {
-            const titleTxt = (document.getElementById('history-title').textContent || '');
-            if (titleTxt.includes('其他收入')) {
-              openStatBreakdownModal('other');
-            } else {
-              closeModal('modal-history');
-            }
-          }
+          if (currentHistoryTarget) openHistoryModal(currentHistoryTarget.type, currentHistoryTarget.id);
+          else if ((document.getElementById('history-title').textContent || '').includes('其他收入')) openStatBreakdownModal('other');
+          else closeModal('modal-history');
         }
         showToast('已刪除紀錄並還原堂數', 'success');
       });
     }
 
+    /* ============================
+       備份還原與報稅總表
+       ============================ */
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'CoachProHK_backup_' + getTodayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -3170,13 +2935,19 @@
     function importJSON(event) {
       const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed || !Array.isArray(parsed.students)) { showToast('JSON 格式不正確', 'error'); return; }
           pushUndo();
-          state = { students: normalizeStudents(parsed.students), groupMembers: Array.isArray(parsed.groupMembers) ? parsed.groupMembers : clone(INITIAL_GROUP_MEMBERS), schools: Array.isArray(parsed.schools) ? parsed.schools : clone(INITIAL_SCHOOLS), logs: Array.isArray(parsed.logs) ? parsed.logs : [] };
+          state = {
+            students: normalizeStudents(parsed.students),
+            groupMembers: Array.isArray(parsed.groupMembers) ? parsed.groupMembers : clone(INITIAL_GROUP_MEMBERS),
+            schools: Array.isArray(parsed.schools) ? parsed.schools : clone(INITIAL_SCHOOLS),
+            logs: Array.isArray(parsed.logs) ? parsed.logs : []
+          };
           saveState(); renderAll(); showToast('已成功還原 JSON 備份', 'success');
+          checkAndNotifyGroupDiscrepancies();
         } catch (err) { showToast('讀取 JSON 失敗', 'error'); }
       };
       reader.readAsText(file); event.target.value = '';
@@ -3184,9 +2955,13 @@
 
     function exportCSV() {
       const headers = ['日期', '類別', '方式', '項目', '備註', '堂數', '金額'];
-      const rows = state.logs.map(l => [isoToDisplay(l.date), l.category, l.payMethod || '', '"' + String(l.title || '').replace(/"/g, '""') + '"', '"' + String(l.note || '').replace(/"/g, '""') + '"', l.sessions || 0, l.amount || 0].join(','));
-      const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'CoachProHK_logs_' + getTodayISO() + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+      const rows = state.logs.map(l => [
+        isoToDisplay(l.date), l.category, l.payMethod || '',
+        '"' + String(l.title || '').replace(/"/g, '""') + '"',
+        '"' + String(l.note || '').replace(/"/g, '""') + '"',
+        l.sessions || 0, l.amount || 0
+      ].join(','));
+      exportCsvFile('CoachProHK_logs_' + getTodayISO() + '.csv', headers, rows);
       showToast('已匯出 CSV 明細表', 'success');
     }
 
@@ -3196,15 +2971,12 @@
       openModal('modal-tax');
     }
 
-    function shiftTaxYear(delta) {
-      taxModalYear += delta;
-      renderTaxSummaryTable();
-    }
+    function shiftTaxYear(delta) { taxModalYear += delta; renderTaxSummaryTable(); }
 
     function getTaxMonthlyData(year) {
       const yStr = String(year);
-      const months = [];
-      for (let m = 1; m <= 12; m++) {
+      return Array.from({ length: 12 }, (_, idx) => {
+        const m = idx + 1;
         const ym = yStr + '-' + String(m).padStart(2, '0');
         let income = 0, expense = 0;
         state.logs.forEach(l => {
@@ -3213,47 +2985,23 @@
           if (l.category === 'expense') expense += amt;
           else if (isBookIncomeLog(l)) income += amt;
         });
-        months.push({ month: m, ym, income, expense, net: income - expense });
-      }
-      return months;
+        return { month: m, ym, income, expense, net: income - expense };
+      });
     }
 
     function renderTaxSummaryTable() {
-      const yearLabel = document.getElementById('tax-year-display');
-      const titleEl = document.getElementById('tax-modal-title');
-      if (yearLabel) yearLabel.textContent = taxModalYear + ' 年';
-      if (titleEl) titleEl.textContent = '📑 年度月結／報稅總表 (' + taxModalYear + ')';
-
+      document.getElementById('tax-year-display').textContent = taxModalYear + ' 年';
+      document.getElementById('tax-modal-title').textContent = '📑 年度月結／報稅總表 (' + taxModalYear + ')';
       const data = getTaxMonthlyData(taxModalYear);
       let totalInc = 0, totalExp = 0;
       const rows = data.map(row => {
-        totalInc += row.income;
-        totalExp += row.expense;
+        totalInc += row.income; totalExp += row.expense;
         const netColor = row.net < 0 ? 'color:#fca5a5;' : (row.net > 0 ? 'color:#6ee7b7;' : 'color:var(--muted);');
-        const expText = row.expense > 0 ? ('-' + fmtMoney(row.expense)) : fmtMoney(0);
-        const netText = row.net < 0 ? ('-' + fmtMoney(Math.abs(row.net))) : fmtMoney(row.net);
-        return '<tr>' +
-          '<td><strong>' + row.month + ' 月</strong></td>' +
-          '<td class="right">' + fmtMoney(row.income) + '</td>' +
-          '<td class="right" style="color:' + (row.expense > 0 ? '#fca5a5' : 'var(--muted)') + ';">' + expText + '</td>' +
-          '<td class="right" style="' + netColor + 'font-weight:700;">' + netText + '</td>' +
-        '</tr>';
+        return '<tr><td><strong>' + row.month + ' 月</strong></td><td class="right">' + fmtMoney(row.income) + '</td><td class="right" style="color:' + (row.expense > 0 ? '#fca5a5' : 'var(--muted)') + ';">' + (row.expense > 0 ? ('-' + fmtMoney(row.expense)) : fmtMoney(0)) + '</td><td class="right" style="' + netColor + 'font-weight:700;">' + (row.net < 0 ? ('-' + fmtMoney(Math.abs(row.net))) : fmtMoney(row.net)) + '</td></tr>';
       });
-
       const totalNet = totalInc - totalExp;
-      const totalNetColor = totalNet < 0 ? 'color:#fca5a5;' : 'color:#6ee7b7;';
-      const totalNetText = totalNet < 0 ? ('-' + fmtMoney(Math.abs(totalNet))) : fmtMoney(totalNet);
-      rows.push(
-        '<tr style="background:rgba(255,255,255,0.06);font-weight:800;">' +
-          '<td>全年合計</td>' +
-          '<td class="right">' + fmtMoney(totalInc) + '</td>' +
-          '<td class="right" style="color:#fca5a5;">' + (totalExp > 0 ? ('-' + fmtMoney(totalExp)) : fmtMoney(0)) + '</td>' +
-          '<td class="right" style="' + totalNetColor + '">' + totalNetText + '</td>' +
-        '</tr>'
-      );
-
-      const tbody = document.getElementById('tax-summary-tbody');
-      if (tbody) tbody.innerHTML = rows.join('');
+      rows.push('<tr style="background:rgba(255,255,255,0.06);font-weight:800;"><td>全年合計</td><td class="right">' + fmtMoney(totalInc) + '</td><td class="right" style="color:#fca5a5;">' + (totalExp > 0 ? ('-' + fmtMoney(totalExp)) : fmtMoney(0)) + '</td><td class="right" style="' + (totalNet < 0 ? 'color:#fca5a5;' : 'color:#6ee7b7;') + '">' + (totalNet < 0 ? ('-' + fmtMoney(Math.abs(totalNet))) : fmtMoney(totalNet)) + '</td></tr>');
+      document.getElementById('tax-summary-tbody').innerHTML = rows.join('');
     }
 
     function exportTaxCSV() {
@@ -3261,28 +3009,24 @@
       let totalInc = 0, totalExp = 0;
       const headers = ['年份', '月份', '帳面實收 (HK$)', '支出 (HK$)', '淨利潤 (HK$)'];
       const rows = data.map(row => {
-        totalInc += row.income;
-        totalExp += row.expense;
+        totalInc += row.income; totalExp += row.expense;
         return [taxModalYear, row.month + '月', row.income, row.expense, row.net].join(',');
       });
       rows.push([taxModalYear, '全年合計', totalInc, totalExp, totalInc - totalExp].join(','));
-      const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'CoachProHK_tax_' + taxModalYear + '.csv';
-      a.click();
-      URL.revokeObjectURL(a.href);
+      exportCsvFile('CoachProHK_tax_' + taxModalYear + '.csv', headers, rows);
       showToast('已匯出 ' + taxModalYear + ' 年報稅 CSV 📥', 'success');
     }
 
+    /* ============================
+       初始化啟動
+       ============================ */
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderAll();
       initSyncStatus();
+      checkAndNotifyGroupDiscrepancies();
       document.querySelectorAll('.modal-overlay').forEach(overlay => {
-        overlay.addEventListener('click', e => {
-          if (e.target === overlay) overlay.classList.remove('open');
-        });
+        overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
       });
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
