@@ -520,6 +520,116 @@
     }
 
     /* ============================
+       小組班出席總表 (Matrix) 樣式
+       ============================ */
+    .matrix-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      background: #050505;
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+      min-width: 420px;
+    }
+    .matrix-table th, .matrix-table td {
+      border-right: 1px solid #262626;
+      border-bottom: 1px solid #262626;
+      padding: 8px 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .matrix-table th:last-child, .matrix-table td:last-child {
+      border-right: none;
+    }
+    .matrix-table tr.matrix-top-head th {
+      background: rgba(59, 130, 246, 0.22);
+      color: #bfdbfe;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      padding: 10px;
+    }
+    .matrix-table tr.matrix-member-head th {
+      background: #0f0f0f;
+      color: #f3f4f6;
+      font-weight: 700;
+      font-size: 0.84rem;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .matrix-table th.matrix-sticky-col,
+    .matrix-table td.matrix-sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: #0b0b0b;
+      color: #d1d5db;
+      font-weight: 700;
+      border-right: 2px solid #333;
+      min-width: 68px;
+    }
+    .matrix-table tr.matrix-member-head th.matrix-sticky-col {
+      z-index: 4;
+      background: #121212;
+    }
+    .matrix-cell-present {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .matrix-cell-absent {
+      background: rgba(239, 68, 68, 0.22);
+      color: transparent;
+    }
+    .matrix-table tr.matrix-sum-row td {
+      background: #0d0d0d;
+      font-weight: 800;
+      color: #f3f4f6;
+      border-top: 2px solid #333;
+    }
+    .matrix-table tr.matrix-diff-row td {
+      background: #0a0a0a;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+    .matrix-diff-zero {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14) !important;
+    }
+    .matrix-diff-pos {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14) !important;
+    }
+    .matrix-diff-neg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16) !important;
+    }
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .matrix-legend-box {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* ============================
        9. 響應式 RWD
        ============================ */
     @media (min-width: 560px) {
@@ -966,7 +1076,6 @@
       </div>
       <div class="modal-footer">
         <button class="btn btn-primary hidden" id="btn-other-year-overview" onclick="openCategoryYearTableModal('other')">📅 全年每月總覽</button>
-        <button class="btn btn-warning hidden" id="btn-recalc-single-group" onclick="recalcCurrentHistoryGroupMember()">🔄 校準此學員堂數</button>
         <button class="btn btn-success hidden" id="btn-copy-whatsapp" onclick="copyWhatsappReport()">📋 複製 WhatsApp 對數訊息</button>
         <button class="btn" onclick="closeModal('modal-history')">關閉</button>
       </div>
@@ -1174,6 +1283,27 @@
     </div>
   </div>
 
+  <!-- Modal 9c: 小組班出席總表 (Matrix) -->
+  <div class="modal-overlay" id="modal-group-matrix">
+    <div class="modal wide">
+      <div class="modal-header">
+        <span id="group-matrix-title">📊 小組班出席總表</span>
+        <button class="icon-btn" onclick="closeModal('modal-group-matrix')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="matrix-legend">
+          <span><span class="matrix-legend-box" style="background:rgba(255,255,255,0.12);border:1px solid #444;"></span>有上堂（顯示累計堂數）</span>
+          <span><span class="matrix-legend-box" style="background:rgba(239,68,68,0.22);border:1px solid rgba(239,68,68,0.4);"></span>缺席／無紀錄</span>
+          <span style="margin-left:auto;">日期欄已固定，手機可左右滑動</span>
+        </div>
+        <div class="matrix-wrap" id="group-matrix-container"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-group-matrix')">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal 10: Google Drive 雲端同步設定 -->
   <div class="modal-overlay" id="modal-cloud">
     <div class="modal">
@@ -1354,6 +1484,7 @@
     let activeChartYearCategory = null;
     let logsCurrentPage = 1;
     let cloudPushTimer = null;
+    let currentMatrixGroupName = null;
 
     /* ============================
        共用工具函式
@@ -1601,7 +1732,6 @@
           updateSyncStatus('synced', '已同步 ' + t);
           renderAll();
           if (showMsg) showToast('已從 Google Drive 下載最新資料 ✅', 'success');
-          checkAndNotifyGroupDiscrepancies();
         } else {
           initSyncStatus();
           if (showMsg) showToast('雲端暫時未有資料，請先按「上傳到雲端」', 'error');
@@ -2145,9 +2275,6 @@
       const sec5 = state.students.filter(s => s.billingType === 'package' && Number(s.totalSessions) > 0 && Number(s.totalSessions) < 10);
       const secPayg = state.students.filter(s => s.billingType === 'pay_as_you_go');
       const grpMembers = state.groupMembers || [];
-      const discrepancies = getGroupDiscrepancies();
-      const discMap = {};
-      discrepancies.forEach(d => { discMap[d.memberId] = d; });
 
       const buildGroupSection = (key, cls, title, list) => {
         const isCol = !!collapsedSections[key];
@@ -2160,20 +2287,10 @@
 
       const grpSections = grpNames.map((gName, idx) => {
         const list = grpMembers.filter(m => (m.groupName || '健身小組班') === gName);
-        const grpDiscCount = list.filter(m => discMap[m.id]).length;
         const secKey = 'secGrp_' + idx;
         if (!Object.prototype.hasOwnProperty.call(collapsedSections, secKey)) collapsedSections[secKey] = true;
         const isCol = !!collapsedSections[secKey];
-        const alertBanner = grpDiscCount > 0
-          ? '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);font-size:0.82rem;color:#fde68a;">' +
-              '<span>⚠️ 偵測到 <strong>' + grpDiscCount + '</strong> 位學員卡片堂數與上課日子紀錄不一致</span>' +
-              '<button type="button" class="btn btn-sm btn-warning" onclick="recalcAllGroupMembers()">🔄 一鍵校準小組堂數（以上課日子為準）</button>' +
-            '</div>'
-          : '';
-        const headBadge = grpDiscCount > 0
-          ? ' <span class="badge badge-amber" title="有 ' + grpDiscCount + ' 位學員堂數未對齊紀錄">⚠️ ' + grpDiscCount + ' 差異</span>'
-          : '';
-        return '<div class="section-box sec-grp"><div class="section-head"><span>👥 ' + escapeHtml(gName) + ' (' + list.length + ')' + headBadge + ' <button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button></span><button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '▼' : '▲') + '</button></div>' + (isCol ? '' : ('<div class="section-content">' + alertBanner + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>' : '<div class="cards-grid">' + list.map(m => buildGroupMemberCard(m, discMap[m.id])).join('') + '</div>') + '</div>')) + '</div>';
+        return '<div class="section-box sec-grp"><div class="section-head"><span>👥 ' + escapeHtml(gName) + ' (' + list.length + ') <button class="icon-btn" title="改小組班名稱" data-gname="' + escapeHtml(gName) + '" onclick="renameGroupTitle(this.dataset.gname)">✏️</button></span><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="btn btn-sm btn-group" data-gname="' + escapeHtml(gName) + '" onclick="openGroupMatrixModal(this.dataset.gname)">📊 出席總表</button><button class="btn btn-sm" onclick="togglePtSection(\'' + secKey + '\')">' + (isCol ? '▼' : '▲') + '</button></div></div>' + (isCol ? '' : ('<div class="section-content">' + (list.length === 0 ? '<div style="font-size:0.84rem;color:var(--muted);padding:4px 2px;">暫時未有學員</div>' : '<div class="cards-grid">' + list.map(m => buildGroupMemberCard(m)).join('') + '</div>') + '</div>')) + '</div>';
       }).join('');
 
       container.innerHTML =
@@ -2182,6 +2299,32 @@
         buildGroupSection('sec5', 'sec-5', '🟢 5 堂', sec5) +
         buildGroupSection('secPayg', 'sec-payg', '🟠 逐堂 / 單堂收費', secPayg) +
         grpSections;
+    }
+
+    /** 計算指定小組班學員在 logs 內的實際已上堂數（供背景自動重算使用） */
+    function recalcGroupAttendedFromLogs(memberId) {
+      return state.logs.reduce((sum, l) => {
+        if (l.category === 'group' && l.memberId === memberId && Number(l.sessions) > 0) {
+          return sum + Number(l.sessions);
+        }
+        return sum;
+      }, 0);
+    }
+
+    function buildStudentCard(s) {
+      const isPkg = s.billingType === 'package';
+      const rem = Number(s.remainingSessions) || 0;
+      const needRenew = isPkg && rem <= 2;
+      const statusBadge = isPkg ? (needRenew ? '<span class="badge badge-red">需 Renew</span>' : '<span class="badge badge-green">正常</span>') : '<span class="badge badge-amber">逐堂</span>';
+      return '<div class="stu-card' + (needRenew ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(s.name) + ' <button class="icon-btn" title="改名" data-id="' + s.id + '" onclick="renameStudent(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(s.rate) + '</strong></div>' + (isPkg ? '<div>剩餘：<strong>' + rem + ' / ' + (s.totalSessions || 0) + ' 堂</strong></div>' : '') + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isPkg ? '<button class="btn btn-sm btn-primary" data-id="' + s.id + '" onclick="openCheckinModal(\'pt\', this.dataset.id, \'renew\')">🔄 Renew</button>' : '') + '<button class="btn btn-sm" data-id="' + s.id + '" onclick="openHistoryModal(\'pt\', this.dataset.id)">📋 上課日子</button><button class="btn btn-sm" data-id="' + s.id + '" onclick="openStudentModal(this.dataset.id)">編輯</button><button class="btn btn-sm btn-danger" data-id="' + s.id + '" onclick="deleteStudent(this.dataset.id)">刪除</button></div></div>';
+    }
+
+    function buildGroupMemberCard(m) {
+      const isSingle = m.billingMode === 'pay_as_you_go';
+      const att = Number(m.attended) || 0, pkg = Number(m.totalPackage) || 0, over = att - pkg;
+      const isAlert = !isSingle && over > 0;
+      const statusBadge = isSingle ? '<span class="badge badge-amber">單堂</span>' : (over > 0 ? '<span class="badge badge-red">超上 ' + over + ' 堂</span>' : (over === 0 ? '<span class="badge badge-amber">已滿 (' + att + '/' + pkg + ')</span>' : '<span class="badge badge-green">剩 ' + (-over) + ' 堂</span>'));
+      return '<div class="stu-card' + (isAlert ? ' alert-dashed' : '') + '"><div class="stu-top"><div class="stu-name">' + escapeHtml(m.name) + ' <button class="icon-btn" title="改名" data-id="' + m.id + '" onclick="renameGroupMember(this.dataset.id)">✏️</button></div>' + statusBadge + '</div><div class="stu-meta"><div>每堂：<strong>' + fmtMoney(m.rate) + '</strong></div>' + (isSingle ? '<div>已上：<strong>' + att + ' 堂（逐堂計）</strong></div>' : '<div>已上：<strong>' + att + ' / ' + pkg + ' 堂</strong></div>') + '</div><div class="stu-actions"><button class="btn btn-sm btn-success" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'attend\')">✅ 打卡</button>' + (isSingle ? '' : '<button class="btn btn-sm btn-primary" data-id="' + m.id + '" onclick="openCheckinModal(\'group\', this.dataset.id, \'settle\')">💰 結清加堂</button>') + '<button class="btn btn-sm" data-id="' + m.id + '" onclick="openHistoryModal(\'group\', this.dataset.id)">📋 上課日子</button><button class="btn btn-sm" data-id="' + m.id + '" onclick="openEditGroupMemberModal(this.dataset.id)">編輯</button></div></div>';
     }
 
     /** 計算指定小組班學員在 logs 內的實際已上堂數 */
@@ -2449,6 +2592,99 @@
       showToast('已更新小組班學員：' + name, 'success');
     }
 
+    /** 打開小組班橫向出席總表 (Matrix) */
+    function openGroupMatrixModal(groupName) {
+      currentMatrixGroupName = groupName;
+      const members = (state.groupMembers || []).filter(m => (m.groupName || '健身小組班') === groupName);
+      document.getElementById('group-matrix-title').textContent = '📊 ' + groupName + '｜出席總表';
+      const container = document.getElementById('group-matrix-container');
+
+      if (members.length === 0) {
+        container.innerHTML = '<div style="padding:28px;text-align:center;color:var(--muted);">此小組班暫時未有學員</div>';
+        openModal('modal-group-matrix');
+        return;
+      }
+
+      const memberIds = new Set(members.map(m => m.id));
+      // 收集所有屬於該小組班成員且 sessions > 0 的上課紀錄（按日期由舊到新排序）
+      const grpLogs = state.logs
+        .filter(l => l.category === 'group' && memberIds.has(l.memberId) && Number(l.sessions) > 0 && l.date)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      // 建立每位成員在每個日期的累計堂數對照表
+      const runningMap = {};
+      members.forEach(m => { runningMap[m.id] = 0; });
+
+      const dateSet = new Set();
+      const dateMemberCell = {}; // dateMemberCell[date][memberId] = cumulative session number
+      grpLogs.forEach(l => {
+        const d = l.date;
+        dateSet.add(d);
+        if (!dateMemberCell[d]) dateMemberCell[d] = {};
+        const ses = Number(l.sessions) || 1;
+        runningMap[l.memberId] = (runningMap[l.memberId] || 0) + ses;
+        dateMemberCell[d][l.memberId] = runningMap[l.memberId];
+      });
+
+      const dates = Array.from(dateSet).sort((a, b) => a.localeCompare(b));
+      const fmtShortDate = iso => {
+        const p = String(iso || '').split('-');
+        return p.length === 3 ? (Number(p[2]) + '/' + Number(p[1])) : iso;
+      };
+
+      const colSpan = members.length + 1;
+      let html = '<table class="matrix-table"><thead>';
+      html += '<tr class="matrix-top-head"><th colspan="' + colSpan + '">' + escapeHtml(groupName) + '</th></tr>';
+      html += '<tr class="matrix-member-head"><th class="matrix-sticky-col">日期</th>' +
+        members.map(m => '<th>' + escapeHtml(m.name) + '</th>').join('') +
+        '</tr></thead><tbody>';
+
+      if (dates.length === 0) {
+        html += '<tr><td colspan="' + colSpan + '" style="padding:24px;color:var(--muted);">暫時未有上課日期紀錄</td></tr>';
+      } else {
+        dates.forEach(d => {
+          html += '<tr><td class="matrix-sticky-col">' + escapeHtml(fmtShortDate(d)) + '</td>';
+          members.forEach(m => {
+            const val = dateMemberCell[d] ? dateMemberCell[d][m.id] : undefined;
+            if (val !== undefined) {
+              html += '<td class="matrix-cell-present">' + val + '</td>';
+            } else {
+              html += '<td class="matrix-cell-absent"></td>';
+            }
+          });
+          html += '</tr>';
+        });
+      }
+
+      // 底部統計列 1：已上 / 總堂數
+      html += '<tr class="matrix-sum-row"><td class="matrix-sticky-col">進度</td>';
+      members.forEach(m => {
+        const att = Number(m.attended) || 0;
+        const pkg = Number(m.totalPackage) || 0;
+        html += '<td>' + (m.billingMode === 'pay_as_you_go' ? (att + ' 堂') : (att + '/' + pkg)) + '</td>';
+      });
+      html += '</tr>';
+
+      // 底部統計列 2：剩餘 / 差額 (totalPackage - attended；0=已滿，負數=超上)
+      html += '<tr class="matrix-diff-row"><td class="matrix-sticky-col">差額</td>';
+      members.forEach(m => {
+        if (m.billingMode === 'pay_as_you_go') {
+          html += '<td style="color:var(--muted);">逐堂</td>';
+          return;
+        }
+        const att = Number(m.attended) || 0;
+        const pkg = Number(m.totalPackage) || 0;
+        const diff = pkg - att;
+        const cls = diff === 0 ? 'matrix-diff-zero' : (diff > 0 ? 'matrix-diff-pos' : 'matrix-diff-neg');
+        html += '<td class="' + cls + '">' + (diff > 0 ? ('+' + diff) : diff) + '</td>';
+      });
+      html += '</tr>';
+
+      html += '</tbody></table>';
+      container.innerHTML = html;
+      openModal('modal-group-matrix');
+    }
+
     /* ============================
        打卡、Renew 與最新期數偵測
        ============================ */
@@ -2574,8 +2810,6 @@
       currentHistoryTarget = { type: targetType, id: targetId };
       document.getElementById('btn-copy-whatsapp').classList.remove('hidden');
       document.getElementById('btn-other-year-overview').classList.add('hidden');
-      const recalcBtn = document.getElementById('btn-recalc-single-group');
-      if (recalcBtn) recalcBtn.classList.add('hidden');
 
       if (targetType === 'pt') {
         const s = state.students.find(x => x.id === targetId);
@@ -2583,13 +2817,7 @@
         list = state.logs.filter(l => l.category === 'pt' && l.studentId === targetId);
       } else {
         const m = state.groupMembers.find(x => x.id === targetId);
-        const logAtt = m ? recalcGroupAttendedFromLogs(m.id) : 0;
-        const cardAtt = m ? (Number(m.attended) || 0) : 0;
-        const hasDiff = m && cardAtt !== logAtt;
-        title = m
-          ? ('📋 ' + m.name + ' 上課日子' + (hasDiff ? '（⚠️ 紀錄 ' + logAtt + ' 堂 ≠ 卡片 ' + cardAtt + ' 堂）' : ''))
-          : '📋 上課日子';
-        if (recalcBtn && hasDiff) recalcBtn.classList.remove('hidden');
+        title = m ? ('📋 ' + m.name + ' 上課日子') : '📋 上課日子';
         list = state.logs.filter(l => l.category === 'group' && l.memberId === targetId);
       }
       document.getElementById('history-title').textContent = title;
@@ -2947,7 +3175,6 @@
             logs: Array.isArray(parsed.logs) ? parsed.logs : []
           };
           saveState(); renderAll(); showToast('已成功還原 JSON 備份', 'success');
-          checkAndNotifyGroupDiscrepancies();
         } catch (err) { showToast('讀取 JSON 失敗', 'error'); }
       };
       reader.readAsText(file); event.target.value = '';
@@ -3024,7 +3251,6 @@
       loadState();
       renderAll();
       initSyncStatus();
-      checkAndNotifyGroupDiscrepancies();
       document.querySelectorAll('.modal-overlay').forEach(overlay => {
         overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
       });
