@@ -524,11 +524,132 @@
        ============================ */
     .matrix-wrap {
       width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow-x: hidden;
       border: 1px solid #2a2a2a;
       border-radius: 10px;
       background: #050505;
+    }
+    .matrix-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.78rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border-right: 1px solid #262626;
+      border-bottom: 1px solid #262626;
+      padding: 6px 2px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .matrix-table th:last-child, .matrix-table td:last-child {
+      border-right: none;
+    }
+    .matrix-table tr.matrix-top-head th {
+      background: rgba(59, 130, 246, 0.22);
+      color: #bfdbfe;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      padding: 8px 6px;
+    }
+    .matrix-table tr.matrix-member-head th {
+      background: #0f0f0f;
+      color: #f3f4f6;
+      font-weight: 700;
+      font-size: 0.74rem;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 7px 2px;
+    }
+    .matrix-table th.matrix-sticky-col,
+    .matrix-table td.matrix-sticky-col {
+      background: #0b0b0b;
+      color: #d1d5db;
+      font-weight: 700;
+      border-right: 2px solid #333;
+      width: 48px;
+      padding: 6px 2px;
+      font-size: 0.72rem;
+    }
+    .matrix-table tr.matrix-member-head th.matrix-sticky-col {
+      z-index: 4;
+      background: #121212;
+    }
+    .matrix-cell-present {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .matrix-cell-absent {
+      background: rgba(239, 68, 68, 0.22);
+      color: transparent;
+    }
+    .matrix-table tr.matrix-sum-row td {
+      background: #0d0d0d;
+      font-weight: 800;
+      color: #f3f4f6;
+      border-top: 2px solid #333;
+      font-size: 0.72rem;
+    }
+    .matrix-table tr.matrix-diff-row td {
+      background: #0a0a0a;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+    .matrix-diff-zero {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14) !important;
+    }
+    .matrix-diff-pos {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14) !important;
+    }
+    .matrix-diff-neg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16) !important;
+    }
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .matrix-legend-box {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .matrix-pager {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: auto;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .matrix-pager .btn {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    @media (max-width: 480px) {
+      .matrix-table { font-size: 0.72rem; }
+      .matrix-table th.matrix-sticky-col,
+      .matrix-table td.matrix-sticky-col { width: 44px; font-size: 0.68rem; }
+      .matrix-table tr.matrix-member-head th { font-size: 0.68rem; }
+      .matrix-table tr.matrix-sum-row td { font-size: 0.66rem; }
+      .matrix-table tr.matrix-diff-row td { font-size: 0.68rem; }
+      #modal-group-matrix .modal-body { padding: 10px 8px; }
     }
     .matrix-table {
       width: 100%;
@@ -1292,13 +1413,17 @@
       </div>
       <div class="modal-body">
         <div class="matrix-legend">
-          <span><span class="matrix-legend-box" style="background:rgba(255,255,255,0.12);border:1px solid #444;"></span>有上堂（顯示累計堂數）</span>
+          <span><span class="matrix-legend-box" style="background:rgba(255,255,255,0.12);border:1px solid #444;"></span>有上堂（累計堂數）</span>
           <span><span class="matrix-legend-box" style="background:rgba(239,68,68,0.22);border:1px solid rgba(239,68,68,0.4);"></span>缺席／無紀錄</span>
-          <span style="margin-left:auto;">日期欄已固定，手機可左右滑動</span>
         </div>
         <div class="matrix-wrap" id="group-matrix-container"></div>
       </div>
       <div class="modal-footer">
+        <div class="matrix-pager hidden" id="group-matrix-pager">
+          <button type="button" class="btn" id="matrix-prev-btn" onclick="shiftGroupMatrixPage(-1)">‹ 上一頁</button>
+          <span id="matrix-page-info">第 1 / 1 頁</span>
+          <button type="button" class="btn" id="matrix-next-btn" onclick="shiftGroupMatrixPage(1)">下一頁 ›</button>
+        </div>
         <button class="btn" onclick="closeModal('modal-group-matrix')">關閉</button>
       </div>
     </div>
@@ -1380,7 +1505,7 @@
     const CLOUD_URL_KEY = 'CoachProHK_CloudUrl';
     const CLOUD_LAST_SYNC_KEY = 'CoachProHK_LastSyncTime';
     const LOGS_PER_PAGE = 8;
-
+    const MATRIX_PAGE_SIZE = 5;
     const INITIAL_STUDENTS = [
       { id: 'stu-jason', name: 'Jason', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 2, completedInCycle: 8, note: '第2期已上8堂' },
       { id: 'stu-douglas', name: 'Douglas', billingType: 'package', rate: 600, totalSessions: 10, remainingSessions: 7, completedInCycle: 3, note: '第2期已上3堂' },
@@ -1485,16 +1610,123 @@
     let logsCurrentPage = 1;
     let cloudPushTimer = null;
     let currentMatrixGroupName = null;
+    let currentMatrixPage = 1;
+    /** 打開小組班橫向出席總表 (Matrix)，手機一頁顯示 5 位成員免左右捲動 */
+    function openGroupMatrixModal(groupName, pageOverride) {
+      currentMatrixGroupName = groupName;
+      const members = (state.groupMembers || []).filter(m => (m.groupName || '健身小組班') === groupName);
+      const totalPages = Math.max(1, Math.ceil(members.length / MATRIX_PAGE_SIZE));
+      currentMatrixPage = pageOverride ? Math.min(Math.max(1, pageOverride), totalPages) : 1;
 
-    /* ============================
-       共用工具函式
-       ============================ */
-    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
-    function genId(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
-    function fmtMoney(n) { return 'HK$' + (Number(n) || 0).toLocaleString('en-HK'); }
-    function escapeHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      document.getElementById('group-matrix-title').textContent = '📊 ' + groupName + '｜出席總表';
+      const container = document.getElementById('group-matrix-container');
+      const pagerEl = document.getElementById('group-matrix-pager');
+
+      if (members.length === 0) {
+        if (pagerEl) pagerEl.classList.add('hidden');
+        container.innerHTML = '<div style="padding:28px;text-align:center;color:var(--muted);">此小組班暫時未有學員</div>';
+        openModal('modal-group-matrix');
+        return;
+      }
+
+      const startIdx = (currentMatrixPage - 1) * MATRIX_PAGE_SIZE;
+      const visibleMembers = members.slice(startIdx, startIdx + MATRIX_PAGE_SIZE);
+
+      // 更新分頁按鈕狀態（超過 5 人先顯示）
+      if (pagerEl) {
+        if (totalPages > 1) {
+          pagerEl.classList.remove('hidden');
+          document.getElementById('matrix-page-info').textContent = '第 ' + currentMatrixPage + ' / ' + totalPages + ' 頁';
+          document.getElementById('matrix-prev-btn').disabled = currentMatrixPage <= 1;
+          document.getElementById('matrix-next-btn').disabled = currentMatrixPage >= totalPages;
+        } else {
+          pagerEl.classList.add('hidden');
+        }
+      }
+
+      const memberIds = new Set(members.map(m => m.id));
+      // 收集所有屬於該小組班成員且 sessions > 0 的上課紀錄（按日期由舊到新排序）
+      const grpLogs = state.logs
+        .filter(l => l.category === 'group' && memberIds.has(l.memberId) && Number(l.sessions) > 0 && l.date)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      // 建立每位成員在每個日期的累計堂數對照表
+      const runningMap = {};
+      members.forEach(m => { runningMap[m.id] = 0; });
+
+      const dateSet = new Set();
+      const dateMemberCell = {};
+      grpLogs.forEach(l => {
+        const d = l.date;
+        dateSet.add(d);
+        if (!dateMemberCell[d]) dateMemberCell[d] = {};
+        const ses = Number(l.sessions) || 1;
+        runningMap[l.memberId] = (runningMap[l.memberId] || 0) + ses;
+        dateMemberCell[d][l.memberId] = runningMap[l.memberId];
+      });
+
+      const dates = Array.from(dateSet).sort((a, b) => a.localeCompare(b));
+      const fmtShortDate = iso => {
+        const p = String(iso || '').split('-');
+        return p.length === 3 ? (Number(p[2]) + '/' + Number(p[1])) : iso;
+      };
+
+      const colSpan = visibleMembers.length + 1;
+      let html = '<table class="matrix-table"><thead>';
+      html += '<tr class="matrix-top-head"><th colspan="' + colSpan + '">' + escapeHtml(groupName) + (totalPages > 1 ? ' (' + currentMatrixPage + '/' + totalPages + ')' : '') + '</th></tr>';
+      html += '<tr class="matrix-member-head"><th class="matrix-sticky-col">日期</th>' +
+        visibleMembers.map(m => '<th title="' + escapeHtml(m.name) + '">' + escapeHtml(m.name) + '</th>').join('') +
+        '</tr></thead><tbody>';
+
+      if (dates.length === 0) {
+        html += '<tr><td colspan="' + colSpan + '" style="padding:24px;color:var(--muted);">暫時未有上課日期紀錄</td></tr>';
+      } else {
+        dates.forEach(d => {
+          html += '<tr><td class="matrix-sticky-col">' + escapeHtml(fmtShortDate(d)) + '</td>';
+          visibleMembers.forEach(m => {
+            const val = dateMemberCell[d] ? dateMemberCell[d][m.id] : undefined;
+            if (val !== undefined) {
+              html += '<td class="matrix-cell-present">' + val + '</td>';
+            } else {
+              html += '<td class="matrix-cell-absent"></td>';
+            }
+          });
+          html += '</tr>';
+        });
+      }
+
+      // 底部統計列 1：已上 / 總堂數
+      html += '<tr class="matrix-sum-row"><td class="matrix-sticky-col">進度</td>';
+      visibleMembers.forEach(m => {
+        const att = Number(m.attended) || 0;
+        const pkg = Number(m.totalPackage) || 0;
+        html += '<td>' + (m.billingMode === 'pay_as_you_go' ? (att + '堂') : (att + '/' + pkg)) + '</td>';
+      });
+      html += '</tr>';
+
+      // 底部統計列 2：剩餘 / 差額 (totalPackage - attended；0=已滿，負數=超上)
+      html += '<tr class="matrix-diff-row"><td class="matrix-sticky-col">差額</td>';
+      visibleMembers.forEach(m => {
+        if (m.billingMode === 'pay_as_you_go') {
+          html += '<td style="color:var(--muted);">逐堂</td>';
+          return;
+        }
+        const att = Number(m.attended) || 0;
+        const pkg = Number(m.totalPackage) || 0;
+        const diff = pkg - att;
+        const cls = diff === 0 ? 'matrix-diff-zero' : (diff > 0 ? 'matrix-diff-pos' : 'matrix-diff-neg');
+        html += '<td class="' + cls + '">' + (diff > 0 ? ('+' + diff) : diff) + '</td>';
+      });
+      html += '</tr>';
+
+      html += '</tbody></table>';
+      container.innerHTML = html;
+      openModal('modal-group-matrix');
+    }
+
+    function shiftGroupMatrixPage(delta) {
+      if (!currentMatrixGroupName) return;
+      openGroupMatrixModal(currentMatrixGroupName, currentMatrixPage + delta);
     }
 
     function getTodayISO() {
@@ -1608,6 +1840,13 @@
     /* ============================
        狀態儲存、Undo 與雲端同步
        ============================ */
+    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+    function genId(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function fmtMoney(n) { return 'HK$' + (Number(n) || 0).toLocaleString('en-HK'); }
+
     function normalizeStudents(list) {
       return list.map(s => (s && s.billingType === 'onetime') ? Object.assign({}, s, { billingType: 'pay_as_you_go' }) : s);
     }
