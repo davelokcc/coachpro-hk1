@@ -534,12 +534,12 @@
       table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
     }
     .matrix-table th, .matrix-table td {
       border-right: 1px solid #262626;
       border-bottom: 1px solid #262626;
-      padding: 6px 2px;
+      padding: 4px 1px;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -552,19 +552,19 @@
       background: rgba(59, 130, 246, 0.22);
       color: #bfdbfe;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       letter-spacing: 0.02em;
-      padding: 8px 6px;
+      padding: 6px 4px;
     }
     .matrix-table tr.matrix-member-head th {
       background: #0f0f0f;
       color: #f3f4f6;
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       position: sticky;
       top: 0;
       z-index: 2;
-      padding: 7px 2px;
+      padding: 5px 1px;
     }
     .matrix-table th.matrix-sticky-col,
     .matrix-table td.matrix-sticky-col {
@@ -572,9 +572,9 @@
       color: #d1d5db;
       font-weight: 700;
       border-right: 2px solid #333;
-      width: 48px;
-      padding: 6px 2px;
-      font-size: 0.72rem;
+      width: 42px;
+      padding: 4px 1px;
+      font-size: 0.68rem;
     }
     .matrix-table tr.matrix-member-head th.matrix-sticky-col {
       z-index: 4;
@@ -594,12 +594,12 @@
       font-weight: 800;
       color: #f3f4f6;
       border-top: 2px solid #333;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
     }
     .matrix-table tr.matrix-diff-row td {
       background: #0a0a0a;
       font-weight: 800;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
     }
     .matrix-diff-zero {
       color: #6ee7b7;
@@ -643,111 +643,13 @@
       font-size: 0.78rem;
     }
     @media (max-width: 480px) {
-      .matrix-table { font-size: 0.72rem; }
+      .matrix-table { font-size: 0.68rem; }
       .matrix-table th.matrix-sticky-col,
-      .matrix-table td.matrix-sticky-col { width: 44px; font-size: 0.68rem; }
-      .matrix-table tr.matrix-member-head th { font-size: 0.68rem; }
-      .matrix-table tr.matrix-sum-row td { font-size: 0.66rem; }
-      .matrix-table tr.matrix-diff-row td { font-size: 0.68rem; }
-      #modal-group-matrix .modal-body { padding: 10px 8px; }
-    }
-    .matrix-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.86rem;
-      min-width: 420px;
-    }
-    .matrix-table th, .matrix-table td {
-      border-right: 1px solid #262626;
-      border-bottom: 1px solid #262626;
-      padding: 8px 10px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .matrix-table th:last-child, .matrix-table td:last-child {
-      border-right: none;
-    }
-    .matrix-table tr.matrix-top-head th {
-      background: rgba(59, 130, 246, 0.22);
-      color: #bfdbfe;
-      font-weight: 800;
-      font-size: 0.96rem;
-      letter-spacing: 0.02em;
-      padding: 10px;
-    }
-    .matrix-table tr.matrix-member-head th {
-      background: #0f0f0f;
-      color: #f3f4f6;
-      font-weight: 700;
-      font-size: 0.84rem;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-    .matrix-table th.matrix-sticky-col,
-    .matrix-table td.matrix-sticky-col {
-      position: sticky;
-      left: 0;
-      z-index: 3;
-      background: #0b0b0b;
-      color: #d1d5db;
-      font-weight: 700;
-      border-right: 2px solid #333;
-      min-width: 68px;
-    }
-    .matrix-table tr.matrix-member-head th.matrix-sticky-col {
-      z-index: 4;
-      background: #121212;
-    }
-    .matrix-cell-present {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-weight: 700;
-    }
-    .matrix-cell-absent {
-      background: rgba(239, 68, 68, 0.22);
-      color: transparent;
-    }
-    .matrix-table tr.matrix-sum-row td {
-      background: #0d0d0d;
-      font-weight: 800;
-      color: #f3f4f6;
-      border-top: 2px solid #333;
-    }
-    .matrix-table tr.matrix-diff-row td {
-      background: #0a0a0a;
-      font-weight: 800;
-      font-size: 0.84rem;
-    }
-    .matrix-diff-zero {
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14) !important;
-    }
-    .matrix-diff-pos {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.14) !important;
-    }
-    .matrix-diff-neg {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.16) !important;
-    }
-    .matrix-legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .matrix-legend-box {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      margin-right: 4px;
-      vertical-align: middle;
+      .matrix-table td.matrix-sticky-col { width: 38px; font-size: 0.64rem; }
+      .matrix-table tr.matrix-member-head th { font-size: 0.64rem; padding: 4px 1px; }
+      .matrix-table tr.matrix-sum-row td { font-size: 0.62rem; }
+      .matrix-table tr.matrix-diff-row td { font-size: 0.64rem; }
+      #modal-group-matrix .modal-body { padding: 8px 6px; }
     }
 
     /* ============================
